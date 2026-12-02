@@ -35,78 +35,92 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
   class:list={['hero', `hero--${variant}`]}
   style={`--focus:${focus};--focus-m:${focusMobile}`}
 >
-  {
-    variant === 'cinema' ? (
-      <>
-        <div class="hero__media">
+  {variant === 'cinema' ? (
+    <>
+      <div class="hero__media">
+        <Picture
+          src={image}
+          alt={alt}
+          widths={widths}
+          sizes="100vw"
+          formats={['avif', 'webp']}
+          quality={78}
+          priority
+          class="hero__img"
+        />
+        {video && (
+          <video
+            class="hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+          >
+            {video.webm && <source src={video.webm} type="video/webm" />}
+            <source src={video.mp4} type="video/mp4" />
+          </video>
+        )}
+        {ai && <span class="ai-label">AI concept</span>}
+      </div>
+      <div class="hero__scrim" />
+      <div class="hero__content">
+        <p class="hero__kicker">{site.production}</p>
+        <Wordmark as="h1" class="hero__title" />
+        <p class="hero__tagline">{site.tagline}</p>
+        <p class="hero__meta">
+          <span>Shooting {site.shoot.whereEn}</span>
+          <span aria-hidden="true">·</span>
+          <span>{site.shoot.labelEn}</span>
+        </p>
+        <div class="hero__ctas">
+          <a class="btn" href="#come-aboard">
+            Become a partner
+          </a>
+          <a class="btn btn--ghost" href="#the-idea">
+            Discover the film
+          </a>
+        </div>
+      </div>
+      {curtain && <Curtain variant={curtain} />}
+    </>
+  ) : (
+    <div class="wrap program">
+      <div class="program__top">
+        <span>{site.production}</span>
+        <span class="program__top-r">
+          Shooting {site.shoot.whereEn} · {site.shoot.labelEn}
+        </span>
+      </div>
+      <Wordmark as="h1" class="program__title" />
+      <p class="program__tagline">{site.tagline}</p>
+      <figure class="stage">
+        <div class="stage__frame">
           <Picture
             src={image}
             alt={alt}
             widths={widths}
-            sizes="100vw"
+            sizes="(min-width: 76rem) 76rem, calc(100vw - 2rem)"
             formats={['avif', 'webp']}
-            quality={78}
+            quality={80}
             priority
             class="hero__img"
           />
-          {video && (
-            <video class="hero__video" autoplay muted loop playsinline preload="none" aria-hidden="true">
-              {video.webm && <source src={video.webm} type="video/webm" />}
-              <source src={video.mp4} type="video/mp4" />
-            </video>
-          )}
           {ai && <span class="ai-label">AI concept</span>}
+          {curtain && <Curtain variant={curtain} />}
         </div>
-        <div class="hero__scrim" />
-        <div class="hero__content">
-          <p class="hero__kicker">{site.production}</p>
-          <Wordmark as="h1" class="hero__title" />
-          <p class="hero__tagline">{site.tagline}</p>
-          <p class="hero__meta">
-            <span>Shooting {site.shoot.whereEn}</span>
-            <span aria-hidden="true">·</span>
-            <span>{site.shoot.labelEn}</span>
-          </p>
-          <div class="hero__ctas">
-            <a class="btn" href="#come-aboard">Become a partner</a>
-            <a class="btn btn--ghost" href="#the-idea">Discover the film</a>
-          </div>
-        </div>
-        {curtain && <Curtain variant={curtain} />}
-      </>
-    ) : (
-      <div class="wrap program">
-        <div class="program__top">
-          <span>{site.production}</span>
-          <span class="program__top-r">
-            Shooting {site.shoot.whereEn} · {site.shoot.labelEn}
-          </span>
-        </div>
-        <Wordmark as="h1" class="program__title" />
-        <p class="program__tagline">{site.tagline}</p>
-        <figure class="stage">
-          <div class="stage__frame">
-            <Picture
-              src={image}
-              alt={alt}
-              widths={widths}
-              sizes="(min-width: 76rem) 76rem, calc(100vw - 2rem)"
-              formats={['avif', 'webp']}
-              quality={80}
-              priority
-              class="hero__img"
-            />
-            {ai && <span class="ai-label">AI concept</span>}
-            {curtain && <Curtain variant={curtain} />}
-          </div>
-        </figure>
-        <div class="program__ctas">
-          <a class="btn" href="#come-aboard">Become a partner</a>
-          <a class="btn btn--ghost" href="#the-idea">Discover the film</a>
-        </div>
+      </figure>
+      <div class="program__ctas">
+        <a class="btn" href="#come-aboard">
+          Become a partner
+        </a>
+        <a class="btn btn--ghost" href="#the-idea">
+          Discover the film
+        </a>
       </div>
-    )
-  }
+    </div>
+  )}
 </header>
 
 <style>
@@ -124,6 +138,12 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
     position: absolute;
     inset: 0;
     z-index: -2;
+  }
+  .hero__media :global(picture),
+  .stage__frame :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .hero__media :global(img),
   .hero__video {
@@ -162,13 +182,23 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(180deg, rgb(15 13 11 / 0.55) 0%, rgb(15 13 11 / 0.1) 32%, rgb(15 13 11 / 0) 50%),
-      linear-gradient(0deg, rgb(15 13 11 / 0.85) 0%, rgb(15 13 11 / 0.45) 28%, rgb(15 13 11 / 0) 55%);
+      linear-gradient(
+        180deg,
+        rgb(15 13 11 / 0.55) 0%,
+        rgb(15 13 11 / 0.1) 32%,
+        rgb(15 13 11 / 0) 50%
+      ),
+      linear-gradient(
+        0deg,
+        rgb(15 13 11 / 0.85) 0%,
+        rgb(15 13 11 / 0.45) 28%,
+        rgb(15 13 11 / 0) 55%
+      );
   }
   .hero__content {
     display: grid;
     justify-items: center;
-    align-content: space-between;
+    grid-template-rows: auto auto 1fr auto auto auto;
     gap: var(--s-5);
     padding: calc(var(--s-7) + env(safe-area-inset-top)) var(--gutter)
       calc(var(--s-7) + env(safe-area-inset-bottom));
@@ -181,13 +211,18 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
     letter-spacing: 0.3em;
     text-transform: uppercase;
   }
-  .hero__title {
+  .hero__content :global(.wordmark.hero__title) {
     --wm-accent: var(--c-gold);
+    /* sits in the sky, leaves the ring between the boats visible */
+    font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.6rem);
     text-shadow: 0 2px 30px rgb(15 13 11 / 0.35);
-    margin-top: clamp(0rem, 4vh, 3rem);
-    margin-bottom: auto;
+    margin-top: clamp(-1rem, 1vh, 1rem);
+  }
+  .hero__content > .hero__kicker {
+    margin-bottom: calc(-1 * var(--s-3));
   }
   .hero__tagline {
+    align-self: end;
     max-width: 34rem;
     font-family: var(--f-display);
     font-size: var(--t-lg);
@@ -218,8 +253,7 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
   .hero--program {
     padding-block: calc(var(--s-5) + env(safe-area-inset-top)) var(--s-7);
     background:
-      radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.55), transparent 70%),
-      var(--c-paper);
+      radial-gradient(120% 60% at 50% 0%, rgb(255 255 255 / 0.55), transparent 70%), var(--c-paper);
   }
   .program {
     display: grid;
@@ -240,7 +274,7 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
   .program__top-r {
     text-align: right;
   }
-  .program__title {
+  .program :global(.wordmark.program__title) {
     --wm-accent: var(--c-red);
     margin-top: var(--s-4);
     font-size: clamp(2.5rem, 1.2rem + 6.6vw, 7rem);

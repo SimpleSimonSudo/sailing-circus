@@ -80,16 +80,18 @@ const others = (['cinema', 'program'] as const).flatMap((v) =>
   <nav class="dz-switch" aria-label="Design variants">
     <a href="/design">← Overview</a>
     <span>Hero:</span>
-    {
-      others.map((s) => (
-        <a href={`/design/hero/${s}`} aria-current={s === `${variant}-${img}` ? 'page' : undefined}>
-          {s}
-        </a>
-      ))
-    }
+    {others.map((s) => (
+      <a href={`/design/hero/${s}`} aria-current={s === `${variant}-${img}` ? 'page' : undefined}>
+        {s}
+      </a>
+    ))}
     <span>Font:</span>
-    <a href="?font=a">A</a><a href="?font=b">B</a><a href="?font=c">C</a>
-    <button type="button" id="replay">▶ Replay curtain</button>
+    <a href="?font=a">A</a>
+    <a href="?font=b">B</a>
+    <a href="?font=c">C</a>
+    <button type="button" id="replay">
+      ▶ Replay curtain
+    </button>
   </nav>
 
   <script>
@@ -128,7 +130,9 @@ const others = (['cinema', 'program'] as const).flatMap((v) =>
       border-radius: 10px;
       background: rgb(15 13 11 / 0.85);
       color: #fff;
-      font: 600 11px/1.4 system-ui, sans-serif;
+      font:
+        600 11px/1.4 system-ui,
+        sans-serif;
       opacity: 0.35;
       transition: opacity 0.2s;
     }

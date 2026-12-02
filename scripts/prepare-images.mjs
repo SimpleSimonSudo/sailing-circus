@@ -21,18 +21,25 @@ const MAX = 2560;
 // "pptx:imageN.ext" = media embedded in the partnership presentation
 const MAP = {
   // --- AI concept visuals (marked "AI" in the presentation) ---
-  'ai/boats-aerial-ring.jpg': 'STILLS/magnific__image-type-cinematic-film-photographysubjectextrem__72192.png',
-  'ai/boats-aerial-ring-wide.jpg': 'STILLS/magnific__rotate-the-camera-to-the-front-wide-shot-far-away-__72193.png',
+  'ai/boats-aerial-ring.jpg':
+    'STILLS/magnific__image-type-cinematic-film-photographysubjectextrem__72192.png',
+  'ai/boats-aerial-ring-wide.jpg':
+    'STILLS/magnific__rotate-the-camera-to-the-front-wide-shot-far-away-__72193.png',
   'ai/jugglers-on-bows.jpg': 'STILLS/magnific_po_LwmlReoswO.png',
-  'ai/jugglers-on-bows-alt.jpg': 'STILLS/magnific_image-type-cinematic-film-photography_iG1R1093uK.png',
+  'ai/jugglers-on-bows-alt.jpg':
+    'STILLS/magnific_image-type-cinematic-film-photography_iG1R1093uK.png',
   'ai/clown-fisheye-fist.jpg': 'STILLS/magnific_image-type-cinematic-film-still_BhiGhIwoQR.png',
   'ai/clown-pointing-deck.jpg': 'STILLS/magnific_image-type-cinematic-film-still_lJh57eRgv9.png',
-  'ai/clown-handshake-harbour.jpg': 'STILLS/magnific_image-type-cinematic-film-still_lJh5Yeugv9.png',
-  'ai/clown-underwater-fish.jpg': 'STILLS/magnific__image-type-cinematic-underwater-film-photographysu__72196.png',
+  'ai/clown-handshake-harbour.jpg':
+    'STILLS/magnific_image-type-cinematic-film-still_lJh5Yeugv9.png',
+  'ai/clown-underwater-fish.jpg':
+    'STILLS/magnific__image-type-cinematic-underwater-film-photographysu__72196.png',
   'ai/clown-underwater-juggling.jpg': 'STILLS/magnific_cam_lJh5dTegv9.png',
   'ai/clowns-torch-night.jpg': 'STILLS/magnific_camera-lens-shot_nVg6dLtYQD.png',
-  'ai/hippie-boat-yachts.jpg': 'STILLS/magnific__image-type-cinematic-film-photographysubject-a-sta__72197.png',
-  'ai/clowns-dinghy-beach.jpg': 'STILLS/magnific_image-type-cinematic-film-photography_O6QjwaIynm.png',
+  'ai/hippie-boat-yachts.jpg':
+    'STILLS/magnific__image-type-cinematic-film-photographysubject-a-sta__72197.png',
+  'ai/clowns-dinghy-beach.jpg':
+    'STILLS/magnific_image-type-cinematic-film-photography_O6QjwaIynm.png',
   'ai/acro-sup-sailboat.jpg': 'STILLS/AcroyogaOnSurfboat.png',
   'ai/fire-torch-sup.jpg': 'STILLS/FireOnSurfboat.png',
   'ai/cinema-screening.jpg': 'STILLS/Cinema.png',

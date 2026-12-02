@@ -15,16 +15,14 @@ const { variant = 'split' } = Astro.props;
 ---
 
 <div class:list={['curtain', `curtain--${variant}`]} aria-hidden="true" data-curtain>
-  {
-    variant === 'split' ? (
-      <>
-        <div class="curtain__panel curtain__panel--l" />
-        <div class="curtain__panel curtain__panel--r" />
-      </>
-    ) : (
-      <div class="curtain__panel curtain__panel--full" />
-    )
-  }
+  {variant === 'split' ? (
+    <>
+      <div class="curtain__panel curtain__panel--l" />
+      <div class="curtain__panel curtain__panel--r" />
+    </>
+  ) : (
+    <div class="curtain__panel curtain__panel--full" />
+  )}
   <div class="curtain__valance"></div>
 </div>
 
@@ -106,8 +104,7 @@ const { variant = 'split' } = Astro.props;
     height: clamp(44px, 7vh, 72px);
     background:
       linear-gradient(180deg, rgb(15 13 11 / 0.25), rgb(0 0 0 / 0) 40%),
-      linear-gradient(0deg, var(--c-gold) 0 3px, transparent 3px),
-      var(--c-red-deep);
+      linear-gradient(0deg, var(--c-gold) 0 3px, transparent 3px), var(--c-red-deep);
     -webkit-mask:
       radial-gradient(28px 18px at 28px 0, #000 98%, transparent) 0 100% / 56px 18px repeat-x,
       linear-gradient(#000, #000) 0 0 / 100% calc(100% - 17px) no-repeat;

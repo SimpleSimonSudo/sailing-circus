@@ -39,30 +39,28 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    {
-      curtain && (
-        <script is:inline>
-          // Curtain only when ENTERING the site (no same-origin referrer, not a
-          // reload/back navigation) and no reduced-motion preference.
-          // Deliberately no cookies / storage.
-          (function () {
-            try {
-              var nav = performance.getEntriesByType('navigation')[0];
-              var type = nav && nav.type;
-              var internal = document.referrer && new URL(document.referrer).origin === location.origin;
-              var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-              if (!reduce && !internal && type !== 'reload' && type !== 'back_forward') {
-                document.documentElement.classList.add('curtain-on');
-              }
-            } catch (e) {}
-          })();
-        </script>
-      )
-    }
+    {curtain && <script is:inline>
+      // Curtain only when ENTERING the site (no same-origin referrer, not a
+      // reload/back navigation) and no reduced-motion preference.
+      // Deliberately no cookies / storage.
+      (function () {
+        try {
+          var nav = performance.getEntriesByType('navigation')[0];
+          var type = nav && nav.type;
+          var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reduce && !internal && type !== 'reload' && type !== 'back_forward') {
+            document.documentElement.classList.add('curtain-on');
+          }
+        } catch (e) {}
+      })();
+    </script>}
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

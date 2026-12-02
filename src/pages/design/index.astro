@@ -50,41 +50,36 @@ const heroes = [
       <h1>Design system · Variants to choose from</h1>
       <p>
         Internal page (noindex). Please choose: <strong>1)</strong> font pairing,
-        <strong>2)</strong> hero concept and image, <strong>3)</strong> wordmark, <strong
-          >4)</strong
-        > palette OK?
+        <strong>2)</strong> hero concept and image, <strong>3)</strong> wordmark,{' '}
+        <strong>4)</strong> palette OK?
       </p>
     </header>
 
     <section>
       <h2 class="dz-h">1 · Font pairings</h2>
       <div class="pairs">
-        {
-          pairs.map((p) => (
-            <article class={`pair pair-${p.id}`}>
-              <p class="pair__name">{p.name}</p>
-              <Wordmark class="pair__wm" />
-              <p class="act-mark">Act III — The Story</p>
-              <h3 class="pair__h">Behind the curtain</h3>
-              <p class="pair__lead">
-                A hippie sailboat full of clowns arriving in a harbor of luxury yachts.
-              </p>
-              <p class="pair__body">
-                The Sailing Circus is a hybrid documentary. Real stunts meet scripted scenes with a
-                narrator. One overarching story ties it all together: a clown troupe on its voyage
-                to bring the circus ring out to sea.
-              </p>
-              <div class="mini-ticket">
-                <span class="mini-ticket__admit">Admit one</span>
-                <span class="mini-ticket__title">Main partner</span>
-                <span class="mini-ticket__meta">
-                  Departure {site.shoot.ticketDate} · Nº 0001
-                </span>
-              </div>
-              <p class="pair__note">{p.note}</p>
-            </article>
-          ))
-        }
+        {pairs.map((p) => (
+          <article class={`pair pair-${p.id}`}>
+            <p class="pair__name">{p.name}</p>
+            <Wordmark class="pair__wm" />
+            <p class="act-mark">Act III — The Story</p>
+            <h3 class="pair__h">Behind the curtain</h3>
+            <p class="pair__lead">
+              A hippie sailboat full of clowns arriving in a harbor of luxury yachts.
+            </p>
+            <p class="pair__body">
+              The Sailing Circus is a hybrid documentary. Real stunts meet scripted scenes with a
+              narrator. One overarching story ties it all together: a clown troupe on its voyage to
+              bring the circus ring out to sea.
+            </p>
+            <div class="mini-ticket">
+              <span class="mini-ticket__admit">Admit one</span>
+              <span class="mini-ticket__title">Main partner</span>
+              <span class="mini-ticket__meta">Departure {site.shoot.ticketDate} · Nº 0001</span>
+            </div>
+            <p class="pair__note">{p.note}</p>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -95,28 +90,36 @@ const heroes = [
         variants, fonts (A/B/C) and replay the curtain. Check on your phone too!
       </p>
       <ul class="hero-links">
-        {
-          heroes.map(([slug, label]) => (
-            <li>
-              <a href={`/design/hero/${slug}`}>{label}</a>
-            </li>
-          ))
-        }
+        {heroes.map(([slug, label]) => (
+          <li>
+            <a href={`/design/hero/${slug}`}>{label}</a>
+          </li>
+        ))}
       </ul>
     </section>
 
     <section>
       <h2 class="dz-h">3 · Wordmark & sign</h2>
       <div class="wm-grid">
-        <div class="wm-tile wm-tile--paper"><Wordmark /></div>
-        <div class="wm-tile wm-tile--night"><Wordmark /></div>
+        <div class="wm-tile wm-tile--paper">
+          <Wordmark />
+        </div>
+        <div class="wm-tile wm-tile--night">
+          <Wordmark />
+        </div>
         <div class="wm-tile wm-tile--paper">
           <Wordmark variant="inline" />
         </div>
         <div class="wm-tile wm-tile--icons">
-          <span class="fav fav--paper"><RingMark size={44} /></span>
-          <span class="fav fav--red"><RingMark size={44} /></span>
-          <span class="fav fav--night"><RingMark size={44} /></span>
+          <span class="fav fav--paper">
+            <RingMark size={44} />
+          </span>
+          <span class="fav fav--red">
+            <RingMark size={44} />
+          </span>
+          <span class="fav fav--night">
+            <RingMark size={44} />
+          </span>
           <img src="/favicon.svg" width="32" height="32" alt="Favicon preview" />
         </div>
       </div>
@@ -129,16 +132,14 @@ const heroes = [
     <section>
       <h2 class="dz-h">4 · Palette</h2>
       <div class="swatches">
-        {
-          colors.map((c) => (
-            <div class="swatch" style={`--sw: var(${c.v})`} data-dark={c.dark ? '' : undefined}>
-              <span class="swatch__chip" />
-              <strong>{c.name}</strong>
-              <code>{c.hex}</code>
-              <span>{c.note}</span>
-            </div>
-          ))
-        }
+        {colors.map((c) => (
+          <div class="swatch" style={`--sw: var(${c.v})`} data-dark={c.dark ? '' : undefined}>
+            <span class="swatch__chip" />
+            <strong>{c.name}</strong>
+            <code>{c.hex}</code>
+            <span>{c.note}</span>
+          </div>
+        ))}
       </div>
       <div class="stripes-demo" aria-hidden="true"></div>
       <p class="dz-p">
@@ -179,6 +180,8 @@ const heroes = [
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
     }
     .pair {
+      min-width: 0;
+      overflow: hidden;
       display: grid;
       gap: var(--s-4);
       align-content: start;
@@ -195,13 +198,13 @@ const heroes = [
       text-transform: uppercase;
       color: var(--c-ink-soft);
     }
-    .pair__wm {
-      font-size: 2.9rem;
+    .pair :global(.wordmark.pair__wm) {
+      font-size: clamp(2rem, 1.4rem + 1.6vw, 2.6rem);
       --wm-accent: var(--c-red);
       margin-block: var(--s-4);
     }
     .pair__h {
-      font-size: var(--t-2xl);
+      font-size: var(--t-xl);
     }
     .pair__lead {
       font-family: var(--f-display);
