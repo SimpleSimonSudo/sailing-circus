@@ -2,7 +2,7 @@
 //
 // - Originals in Sailing_Circus_Pics/ (and media embedded in the partnership
 //   .pptx) are only READ, never modified.
-// - Copies are DOWNSCALED to max. 2560 px on the long edge (never upscaled),
+// - Copies are DOWNSCALED to max. 3200 px on the long edge (never upscaled),
 //   re-encoded as high-quality JPEG (Astro generates AVIF/WebP + srcset later).
 // - Run: npm run images   (requires the originals to be present locally)
 import { execFileSync } from 'node:child_process';
@@ -15,7 +15,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const PICS = join(ROOT, 'Sailing_Circus_Pics');
 const PPTX = join(ROOT, 'Sailing Circus - Partnership Proposal.pptx');
 const OUT = join(ROOT, 'src/assets/images');
-const MAX = 2560;
+const MAX = 3200;
 
 // target (relative to OUT)  ->  source
 // "pptx:imageN.ext" = media embedded in the partnership presentation
@@ -26,8 +26,6 @@ const MAP = {
   'ai/boats-aerial-ring-wide.jpg':
     'STILLS/magnific__rotate-the-camera-to-the-front-wide-shot-far-away-__72193.png',
   'ai/jugglers-on-bows.jpg': 'STILLS/magnific_po_LwmlReoswO.png',
-  'ai/jugglers-on-bows-alt.jpg':
-    'STILLS/magnific_image-type-cinematic-film-photography_iG1R1093uK.png',
   'ai/clown-fisheye-fist.jpg': 'STILLS/magnific_image-type-cinematic-film-still_BhiGhIwoQR.png',
   'ai/clown-pointing-deck.jpg': 'STILLS/magnific_image-type-cinematic-film-still_lJh57eRgv9.png',
   'ai/clown-handshake-harbour.jpg':
@@ -61,7 +59,6 @@ const MAP = {
   'crew/johy.jpg': 'CrewPics/Johy.jpg',
   'crew/laura.jpg': 'CrewPics/Laura_1.jpeg',
   'crew/simon.jpg': 'CrewPics/Simon.jpg',
-  'crew/unnamed-sunset-selfie.jpg': 'CrewPics/WhatsApp Image 2026-11-30 at 16.55.10.jpeg',
 
   // --- Our work (stills from the presentation) ---
   'work/ignis-1-fire-mirror.jpg': 'pptx:image5.jpg',
@@ -99,7 +96,7 @@ for (const [target, source] of Object.entries(MAP)) {
   const info = await sharp(src)
     .rotate() // honour EXIF orientation
     .resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' })
+    .jpeg({ quality: 90, mozjpeg: true, chromaSubsampling: '4:4:4' })
     .withIccProfile('srgb')
     .toFile(dest);
   done++;

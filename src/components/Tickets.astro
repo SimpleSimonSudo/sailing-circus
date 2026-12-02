@@ -1,0 +1,249 @@
+---
+/**
+ * Partner options as admission tickets (signature element 3).
+ * `data-admit-name` is filled server-side by the worker for /partner?for=<slug>
+ * (whitelist only) – the static default is "You".
+ */
+import RingMark from './RingMark.astro';
+import type { Dict } from '../content/en';
+import { site } from '../content/site';
+
+interface Props {
+  t: Dict;
+  ctaHref?: string;
+}
+const { t, ctaHref = '#proposal' } = Astro.props;
+const a = t.aboard;
+---
+
+<div class="tickets">
+  {a.tickets.map((tk, i) => (
+    <article
+      class:list={['ticket', { 'ticket--main': i === 0 }]}
+      aria-labelledby={`ticket-${tk.no}`}
+    >
+      <div class="ticket__main">
+        <p class="ticket__admit">
+          {a.admit} — <span data-admit-name>{a.you}</span>
+        </p>
+        <h3 class="ticket__name" id={`ticket-${tk.no}`}>
+          <span class="ticket__opt">Option {i + 1}</span>
+          {tk.name}
+        </h3>
+        <p class="ticket__sub">{tk.sub}</p>
+        <ul class="ticket__perks">
+          {tk.perks.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+        <a class:list={['btn', { 'btn--ghost': i !== 0 }]} href={ctaHref} data-interest="boats">
+          {a.ticketCta}
+        </a>
+      </div>
+      <div class="ticket__stub" aria-hidden="true">
+        <RingMark size={38} class="ticket__stamp" />
+        <span class="ticket__k">{a.departure}</span>
+        <span class="ticket__date">{site.shoot.ticketDate}</span>
+        <span class="ticket__serial">Nº {tk.no}</span>
+        <span class="ticket__brand">The Sailing Circus</span>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .tickets {
+    --hole: var(--section-bg, var(--c-paper));
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    align-items: start;
+  }
+  .ticket {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    background: #fffaf0;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-paper);
+    color: var(--c-ink);
+    isolation: isolate;
+  }
+  .ticket--main {
+    background:
+      linear-gradient(#fffaf0, #fffaf0) padding-box,
+      #fffaf0;
+  }
+  .ticket--main::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8px;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    background: var(--stripes);
+    background-size: 22px 100%;
+  }
+  .ticket__main {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    padding: var(--s-6) var(--s-5) var(--s-5);
+  }
+  .ticket__admit {
+    font-size: var(--t-xs);
+    font-weight: 800;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--c-red);
+  }
+  .ticket__name {
+    display: grid;
+    gap: 0.2em;
+    font-size: var(--t-2xl);
+  }
+  .ticket__opt {
+    font-family: var(--f-text);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-ink-soft);
+  }
+  .ticket__sub {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-lg);
+    color: var(--c-sea-deep);
+  }
+  .ticket__perks {
+    list-style: none;
+    padding: var(--s-3) 0 var(--s-4);
+    margin-top: var(--s-2);
+    border-top: 1px solid var(--c-paper-3);
+    display: grid;
+    gap: 0.55rem;
+    font-size: var(--t-sm);
+    line-height: 1.5;
+  }
+  .ticket__perks li {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    gap: 0.5rem;
+  }
+  .ticket__perks li::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-top: 0.42em;
+    border: 1.5px solid var(--c-red);
+    border-radius: 50%;
+  }
+  .ticket .btn {
+    justify-self: start;
+  }
+  .ticket .btn--ghost {
+    color: var(--c-ink);
+  }
+  .ticket .btn--ghost:hover {
+    color: var(--c-red);
+  }
+
+  /* Stub with perforation – at the bottom on mobile, at the right on desktop */
+  .ticket__stub {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'stamp k serial' 'stamp date brand';
+    align-items: center;
+    column-gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    border-top: 2px dashed var(--c-paper-3);
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--c-ink-soft);
+  }
+  .ticket__stub::before,
+  .ticket__stub::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--hole);
+  }
+  .ticket__stub::before {
+    left: -11px;
+  }
+  .ticket__stub::after {
+    right: -11px;
+  }
+  .ticket__stamp {
+    grid-area: stamp;
+    color: var(--c-red);
+    opacity: 0.85;
+  }
+  .ticket__k {
+    grid-area: k;
+    text-transform: uppercase;
+  }
+  .ticket__date {
+    grid-area: date;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+  .ticket__serial {
+    grid-area: serial;
+    justify-self: end;
+    color: var(--c-red);
+  }
+  .ticket__brand {
+    grid-area: brand;
+    justify-self: end;
+    font-family: var(--f-text);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 64rem) {
+    .ticket {
+      grid-template-columns: 1fr 8.5rem;
+    }
+    .ticket__stub {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'stamp' 'k' 'date' 'serial' 'brand';
+      align-content: center;
+      justify-items: center;
+      row-gap: var(--s-2);
+      text-align: center;
+      border-top: 0;
+      border-left: 2px dashed var(--c-paper-3);
+      padding: var(--s-5) var(--s-3);
+    }
+    .ticket__stub::before,
+    .ticket__stub::after {
+      left: -12px;
+      right: auto;
+    }
+    .ticket__stub::before {
+      top: -11px;
+    }
+    .ticket__stub::after {
+      top: auto;
+      bottom: -11px;
+    }
+    .ticket__serial,
+    .ticket__brand {
+      justify-self: center;
+    }
+    .ticket__brand {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      margin-top: var(--s-3);
+    }
+  }
+</style>

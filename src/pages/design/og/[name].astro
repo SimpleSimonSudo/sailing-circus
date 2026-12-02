@@ -1,0 +1,108 @@
+---
+/** 1200×630 Open Graph cards – rendered once by scripts/og.mjs into /public/og/ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Wordmark from '../../../components/Wordmark.astro';
+import { Image } from 'astro:assets';
+import { site } from '../../../content/site';
+import boats from '../../../assets/images/ai/boats-aerial-ring.jpg';
+import jugglers from '../../../assets/images/ai/jugglers-on-bows.jpg';
+
+export function getStaticPaths() {
+  return [
+    { params: { name: 'og-home' }, props: { img: 'boats', kicker: site.production } },
+    {
+      params: { name: 'og-partner' },
+      props: { img: 'jugglers', kicker: 'Partnership proposal · Admit one' },
+    },
+  ];
+}
+const { img, kicker } = Astro.props as { img: 'boats' | 'jugglers'; kicker: string };
+---
+
+<BaseLayout title="OG" noindex>
+  <div class="og">
+    <Image
+      src={img === 'boats' ? boats : jugglers}
+      alt=""
+      width={1376}
+      format="webp"
+      quality={90}
+      priority
+      class="og__img"
+    />
+    <div class="og__shade"></div>
+    <div class="og__text">
+      <p class="og__k">{kicker}</p>
+      <Wordmark class="og__wm" />
+      <p class="og__meta">Shooting at sea · {site.shoot.labelEn}</p>
+    </div>
+    <span class="og__ai">AI concept</span>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body) {
+    margin: 0;
+    background: #000;
+  }
+  :global(.skip-link) {
+    display: none;
+  }
+  .og {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    color: var(--c-on-night);
+  }
+  .og :global(.og__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  .og__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 70% at 50% 38%, rgb(15 13 11 / 0.55), transparent 75%),
+      linear-gradient(0deg, rgb(15 13 11 / 0.6), transparent 45%);
+  }
+  .og__text {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding-top: 70px;
+    text-align: center;
+  }
+  .og__k,
+  .og__meta {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .og__meta {
+    color: var(--c-on-night);
+    margin-top: 6px;
+    text-shadow: 0 1px 12px rgb(15 13 11 / 0.9);
+  }
+  .og :global(.wordmark.og__wm) {
+    --wm-accent: var(--c-gold);
+    font-size: 104px;
+    text-shadow: 0 2px 30px rgb(15 13 11 / 0.5);
+  }
+  .og__ai {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.8);
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import SimpleLayout from '../layouts/SimpleLayout.astro';
+import RingMark from '../components/RingMark.astro';
+---
+
+<SimpleLayout title="Man overboard" noindex>
+  <div class="lost">
+    <RingMark size={88} class="lost__ring" />
+    <p class="act-mark">Error 404</p>
+    <h1>This clown fell overboard.</h1>
+    <p>The page you were looking for has drifted off. Let's get you back on deck.</p>
+    <div class="lost__ctas">
+      <a class="btn" href="/">
+        Back on board
+      </a>
+      <a class="btn btn--ghost" href="/partner/">
+        For partners
+      </a>
+    </div>
+  </div>
+</SimpleLayout>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--s-4);
+  }
+  .lost :global(.lost__ring) {
+    color: var(--c-red);
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(8px) rotate(-6deg);
+    }
+  }
+  .lost__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+    margin-top: var(--s-3);
+  }
+  .lost .btn--ghost:hover {
+    color: var(--c-red);
+  }
+</style>

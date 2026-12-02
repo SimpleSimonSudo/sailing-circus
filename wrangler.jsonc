@@ -2,11 +2,22 @@
   // Cloudflare Workers + Static Assets. See docs/DEPLOY.md
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sailing-circus",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // the worker only runs for these paths – everything else is pure static
+    "run_worker_first": ["/api/*", "/partner", "/partner/"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "MAIL_TO": "contact@sailing-circus.at",
+    "MAIL_FROM": "The Sailing Circus <website@sailing-circus.at>",
+    "SEND_CONFIRMATION": "false"
   }
-  // Phase 2: "main": "worker/index.ts" + "run_worker_first": ["/api/*"] for the form endpoint
+  // Secrets (Dashboard → Settings → Variables and Secrets, never in git):
+  //   RESEND_API_KEY, TURNSTILE_SECRET_KEY
 }

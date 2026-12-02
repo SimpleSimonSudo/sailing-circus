@@ -1,0 +1,153 @@
+---
+import Wordmark from './Wordmark.astro';
+import RingMark from './RingMark.astro';
+import type { Dict } from '../content/en';
+import { site } from '../content/site';
+
+interface Props {
+  t: Dict;
+  base?: string;
+}
+const { t, base = '/' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="foot__stripes" aria-hidden="true"></div>
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <RingMark size={34} class="foot__ring" />
+      <Wordmark variant="inline" as="div" />
+      <p class="foot__tag">{site.tagline}</p>
+      <p class="foot__prod">{site.production}</p>
+    </div>
+    <nav class="foot__col" aria-label="Programme">
+      <ol>
+        {t.nav.acts.map((a) => (
+          <li>
+            <a href={`${base}#${a.id}`}>
+              <span>{a.num}</span> {a.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="foot__col">
+      <p class="foot__h">Contact</p>
+      <p>
+        {site.contact.person}
+        <br />
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      </p>
+      <p class="foot__h">Info</p>
+      <ul>
+        <li>
+          <a href="/partner/">{t.footer.partner}</a>
+        </li>
+        <li>
+          <a href="/impressum/">{t.footer.legal}</a>
+        </li>
+        <li>
+          <a href="/datenschutz/">{t.footer.privacy}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>{t.footer.aiNote}</p>
+    <p>
+      © {year} {site.contact.person} · The Sailing Circus
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    background: var(--c-night);
+    color: var(--c-on-night-soft);
+    font-size: var(--t-sm);
+  }
+  .foot__stripes {
+    height: 10px;
+    background: var(--stripes);
+    opacity: 0.9;
+  }
+  .foot__grid {
+    display: grid;
+    gap: var(--s-7);
+    padding-block: var(--s-8) var(--s-7);
+  }
+  @media (min-width: 52rem) {
+    .foot__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+  .foot__brand {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    color: var(--c-on-night);
+  }
+  .foot__ring {
+    color: var(--c-gold);
+  }
+  .foot__tag {
+    max-width: 24rem;
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-base);
+    color: var(--c-on-night-soft);
+  }
+  .foot__prod,
+  .foot__h {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+  }
+  .foot__h:not(:first-child) {
+    margin-top: var(--s-5);
+  }
+  .foot__col {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+  .foot ol,
+  .foot ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .foot a {
+    color: var(--c-on-night);
+    text-decoration-color: rgb(243 236 224 / 0.35);
+  }
+  .foot a:hover {
+    color: var(--c-gold);
+  }
+  .foot ol a {
+    text-decoration: none;
+  }
+  .foot ol span {
+    display: inline-block;
+    min-width: 2.2em;
+    font-family: var(--f-display);
+    font-style: italic;
+    color: var(--c-gold);
+  }
+  .foot__base {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-5) calc(var(--s-6) + env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(243 236 224 / 0.14);
+    font-size: var(--t-xs);
+  }
+  @media (min-width: 52rem) {
+    .foot__base {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

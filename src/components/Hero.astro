@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Wordmark from './Wordmark.astro';
 import Curtain from './Curtain.astro';
@@ -28,7 +28,8 @@ const {
   video,
   curtain = 'split',
 } = Astro.props;
-const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width);
+const widths = [480, 768, 1024, 1280, 1600, 1920, 2560].filter((w) => w < image.width);
+widths.push(image.width);
 ---
 
 <header
@@ -38,13 +39,13 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
   {variant === 'cinema' ? (
     <>
       <div class="hero__media">
-        <Picture
+        <Image
           src={image}
           alt={alt}
           widths={widths}
           sizes="100vw"
-          formats={['avif', 'webp']}
-          quality={78}
+          format="webp"
+          quality={84}
           priority
           class="hero__img"
         />
@@ -97,13 +98,13 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
       <p class="program__tagline">{site.tagline}</p>
       <figure class="stage">
         <div class="stage__frame">
-          <Picture
+          <Image
             src={image}
             alt={alt}
             widths={widths}
             sizes="(min-width: 76rem) 76rem, calc(100vw - 2rem)"
-            formats={['avif', 'webp']}
-            quality={80}
+            format="webp"
+            quality={84}
             priority
             class="hero__img"
           />
@@ -139,8 +140,8 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
     inset: 0;
     z-index: -2;
   }
-  .hero__media :global(picture),
-  .stage__frame :global(picture) {
+  .hero__media :global(img),
+  .stage__frame :global(img) {
     display: block;
     width: 100%;
     height: 100%;
@@ -200,7 +201,7 @@ const widths = [480, 768, 1024, 1376, 1920, 2560].filter((w) => w <= image.width
     justify-items: center;
     grid-template-rows: auto auto 1fr auto auto auto;
     gap: var(--s-5);
-    padding: calc(var(--s-7) + env(safe-area-inset-top)) var(--gutter)
+    padding: calc(5.5rem + env(safe-area-inset-top)) var(--gutter)
       calc(var(--s-7) + env(safe-area-inset-bottom));
     text-align: center;
   }

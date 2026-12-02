@@ -1,0 +1,4 @@
+{
+  "_comment": "slug -> display name for /partner?for=<slug>. Only public company names. Bundled into the worker, never shipped to browsers.",
+  "test-charter": "Test Charter GmbH"
+}

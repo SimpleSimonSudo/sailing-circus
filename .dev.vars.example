@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `npm run dev:worker` (never commit .dev.vars)
+RESEND_API_KEY=re_xxx
+# Turnstile test keys (always pass): https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

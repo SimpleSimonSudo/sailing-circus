@@ -1,0 +1,53 @@
+---
+import SimpleLayout from '../layouts/SimpleLayout.astro';
+import { site } from '../content/site';
+const l = site.legal;
+---
+
+<SimpleLayout title="Impressum / Legal notice" lang="de" draft={l.draft}>
+  <p class="act-mark">Legal notice</p>
+  <h1>Impressum</h1>
+  <p>Offenlegung gemäß § 25 MedienG und Angaben gemäß § 5 ECG / § 5 DDG.</p>
+
+  <h2>Medieninhaber & Diensteanbieter</h2>
+  <address>
+    <p>
+      {l.owner}
+      <br />
+      {l.ownerNote}
+      <br />
+      {l.careOf}
+      <br />
+      {l.street}
+      <br />
+      {l.city}
+      <br />
+      {l.country}
+    </p>
+  </address>
+
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+    <br />
+    Telefon: <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
+  </p>
+  {l.vatId && <p>UID-Nummer: {l.vatId}</p>}
+
+  <h2>Grundlegende Richtung (Blattlinie)</h2>
+  <p>{l.purpose}</p>
+
+  <h2>Bildnachweis & KI-Bilder</h2>
+  <p>
+    Mit „AI concept“ gekennzeichnete Bilder sind KI-generierte Konzeptbilder, die den geplanten Look
+    des Films zeigen. Alle übrigen Fotos und Film-Stills stammen aus Arbeiten des Teams; alle Rechte
+    liegen bei den jeweiligen Urheberinnen und Urhebern.
+  </p>
+
+  <h2>Haftung für Links</h2>
+  <p>
+    Für Inhalte externer Websites, auf die wir verlinken, sind ausschließlich deren Betreiber
+    verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir entsprechende Links
+    umgehend.
+  </p>
+</SimpleLayout>

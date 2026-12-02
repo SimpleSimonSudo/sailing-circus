@@ -1,0 +1,18 @@
+---
+import SimpleLayout from '../../layouts/SimpleLayout.astro';
+import { en as t } from '../../content/en';
+import { site } from '../../content/site';
+---
+
+<SimpleLayout title="Something went overboard" noindex>
+  <p class="act-mark">Oops</p>
+  <h1>Something went overboard.</h1>
+  <p>
+    {t.form.errorText} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+  </p>
+  <p>
+    <a class="btn btn--ghost" href="/partner/#proposal">
+      Try again
+    </a>
+  </p>
+</SimpleLayout>

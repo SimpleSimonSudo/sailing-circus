@@ -14,3 +14,12 @@
 | 2026-12-03 | Fonts **selbst gehostet über Fontsource-Pakete** (gebündelt im Build) | DSGVO (keine Google-CDN), OFL-Lizenzen | Google Fonts CDN |
 | 2026-12-03 | Design-Vergleich unter **`/design`** statt `/_design` | Astro ignoriert Routen mit `_`-Präfix; Seite ist `noindex`, in `robots.txt` gesperrt, nicht in der Sitemap; wird vor Produktion entfernt | – |
 | 2026-12-03 | i18n: `en` unter `/`, `de` unter `/de/` konfiguriert; HR/IT später ergänzbar | Lt. Freigabe; Struktur erlaubt weitere Sprachen | – |
+| 2026-12-03 | **Freigabe Phase 1**: Fonts A (Fraunces + Manrope), Hero A „Cinema“ (Startseite), Programmheft-Stil für `/partner`, Wortmarke + Palette wie vorgeschlagen | Auftraggeber | B, C |
+| 2026-12-03 | **Vorhang in Produktion aus** (`site.features.curtain = false`), Varianten bleiben auf `/design` | Auftraggeber noch nicht überzeugt – lieber kein Signature-Element als ein mittelmäßiges | – |
+| 2026-12-03 | Arbeitskopien jetzt **max. 3200 px, JPEG q90**; ausgeliefert als **WebP (q82–84)** in bis zu 8 Breiten | Höhere Qualität auf großen/Retina-Screens; AVIF verworfen: Encoding ~10× langsamer → Cloudflare-Build würde > 15 min dauern | AVIF |
+| 2026-12-03 | **Personalisierung `/partner?for=` im Worker** (HTMLRewriter, Whitelist `worker/partners.json`) | Partnerliste (Firmennamen der Akquise) landet nie im Browser/Quelltext; Name wird als escaped Text gesetzt; `noindex` per Header + Meta | Client-JS mit eingebetteter Liste (würde alle angeschriebenen Firmen offenlegen) |
+| 2026-12-03 | Worker läuft **nur** für `/api/*` und `/partner` (`run_worker_first`), Rest rein statisch | Minimale Kosten/Latenz, Free-Tier reicht weit | Worker vor allen Requests |
+| 2026-12-03 | Formular: Versand per **Resend** vorbereitet; ohne API-Key antwortet der Endpoint 503 und die Seite zeigt Mail-Fallback | Seite kann vor Mail-Setup live gehen | – |
+| 2026-12-03 | Inhalte in `src/content/en.ts` (typisiert), DE folgt als `de.ts` gleicher Form | Ein Ort für Texte, Typprüfung verhindert fehlende Übersetzungen | Markdown-Collections (für kurze UI-Texte unhandlich) |
+| 2026-12-03 | Szenen-Bildunterschriften (z. B. „Down below, the show goes on.“) als Mikrotexte | Humor in Mikrotexten lt. 6.1; beschreiben nur die Konzeptbilder, keine Fakten | – |
+| 2026-12-03 | OG-Bilder 1200×630 per Playwright aus `/design/og/*` gerendert (`scripts/og.mjs`) | Exakt gleiche Typo wie die Website | sharp+SVG (Fonts unzuverlässig) |

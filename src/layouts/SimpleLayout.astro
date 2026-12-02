@@ -1,0 +1,73 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { en as t } from '../content/en';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  lang?: 'en' | 'de';
+  draft?: boolean;
+}
+const { title, description, noindex = false, lang = 'en', draft = false } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex} lang={lang}>
+  <Nav t={t} base="/" ctaHref="/partner/#proposal" overHero={false} />
+  <main id="main" class="simple">
+    <div class="wrap simple__inner">
+      {draft && (
+        <p class="simple__draft" role="note">
+          Entwurf – wird vor Veröffentlichung geprüft. / Draft – under review.
+        </p>
+      )}
+      <slot />
+    </div>
+  </main>
+  <Footer t={t} base="/" />
+</BaseLayout>
+
+<style>
+  .simple {
+    padding-block: calc(7rem + env(safe-area-inset-top)) var(--s-section);
+  }
+  .simple__inner {
+    max-width: 46rem;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .simple__inner :global(h1) {
+    font-size: var(--t-3xl);
+    margin-bottom: var(--s-4);
+  }
+  .simple__inner :global(h2) {
+    font-size: var(--t-xl);
+    margin-top: var(--s-6);
+  }
+  .simple__inner :global(h3) {
+    font-size: var(--t-lg);
+    margin-top: var(--s-4);
+  }
+  .simple__inner :global(p),
+  .simple__inner :global(li) {
+    color: var(--c-ink-soft);
+  }
+  .simple__inner :global(ul) {
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .simple__inner :global(address) {
+    font-style: normal;
+  }
+  .simple__draft {
+    padding: var(--s-3) var(--s-4);
+    border-left: 3px solid var(--c-gold);
+    background: #fff6e0;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--c-ink) !important;
+  }
+</style>
