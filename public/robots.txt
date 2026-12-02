@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /design
+
+Sitemap: https://sailing-circus.at/sitemap-index.xml

@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { site } from '../content/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: 'en' | 'de';
+  noindex?: boolean;
+  /** enable the curtain intro (home page only) */
+  curtain?: boolean;
+}
+const {
+  title,
+  description = site.tagline,
+  lang = 'en',
+  noindex = false,
+  curtain = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} – a short documentary`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {
+      curtain && (
+        <script is:inline>
+          // Curtain only when ENTERING the site (no same-origin referrer, not a
+          // reload/back navigation) and no reduced-motion preference.
+          // Deliberately no cookies / storage.
+          (function () {
+            try {
+              var nav = performance.getEntriesByType('navigation')[0];
+              var type = nav && nav.type;
+              var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+              var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+              if (!reduce && !internal && type !== 'reload' && type !== 'back_forward') {
+                document.documentElement.classList.add('curtain-on');
+              }
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

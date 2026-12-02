@@ -1,0 +1,77 @@
+/*
+ * Design tokens – "Das Programmheft"
+ * Contrast (WCAG) on --c-paper: ink 12.9 · ink-soft 6.8 · red 4.8 · red-deep 6.0 · sea 5.1
+ * --c-gold is decorative on light backgrounds (2.3) – text only on --c-night (7.5)
+ * or as a surface with --c-ink on top (5.6).
+ */
+:root {
+  /* Colour */
+  --c-paper: #f6f1e7;
+  --c-paper-2: #ede4d3; /* slightly darker paper for panels / tickets */
+  --c-paper-3: #e2d6c0; /* rules, hairlines on paper */
+  --c-ink: #1c2b36;
+  --c-ink-soft: #4a5560;
+  --c-red: #b5452f;
+  --c-red-deep: #9e3a27; /* buttons: paper text on it = 6.0 */
+  --c-sea: #2f6f73;
+  --c-sea-deep: #25595c;
+  --c-gold: #c99a3a;
+  --c-night: #0f0d0b;
+  --c-night-2: #1a1612;
+  --c-on-night: #f3ece0;
+  --c-on-night-soft: #b9ad9c;
+
+  /* Fonts (overridable per pairing on /design) */
+  --f-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --f-text: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --display-weight: 600;
+  --display-tracking: 0.04em;
+  --display-variation: 'SOFT' 50, 'WONK' 0;
+
+  /* Fluid type scale (375 → 1440 px) */
+  --t-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --t-sm: clamp(0.85rem, 0.82rem + 0.12vw, 0.92rem);
+  --t-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-lg: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --t-xl: clamp(1.4rem, 1.25rem + 0.7vw, 1.9rem);
+  --t-2xl: clamp(1.9rem, 1.6rem + 1.4vw, 2.9rem);
+  --t-3xl: clamp(2.4rem, 1.9rem + 2.6vw, 4.4rem);
+  --t-hero: clamp(2.6rem, 1.4rem + 6.2vw, 7.5rem);
+
+  /* Spacing (4px base, fluid for section rhythm) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-section: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --max-w: 76rem;
+  --max-text: 38rem;
+
+  /* Shape & depth */
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 12px;
+  --shadow-paper: 0 1px 0 rgb(28 43 54 / 0.06), 0 12px 30px -12px rgb(28 43 54 / 0.25);
+  --shadow-lift: 0 2px 0 rgb(28 43 54 / 0.06), 0 24px 50px -20px rgb(28 43 54 / 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.25, 1);
+  --d-fast: 160ms;
+  --d-med: 420ms;
+  --d-slow: 900ms;
+
+  /* Motif: circus stripes */
+  --stripe-w: 22px;
+  --stripes: repeating-linear-gradient(
+    90deg,
+    var(--c-red) 0 var(--stripe-w),
+    var(--c-paper) var(--stripe-w) calc(var(--stripe-w) * 2)
+  );
+}

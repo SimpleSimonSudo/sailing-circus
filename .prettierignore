@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+Sailing_Circus_Pics
+package-lock.json
+src/assets/images
+CLAUDE.md

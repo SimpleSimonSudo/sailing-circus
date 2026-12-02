@@ -1,0 +1,147 @@
+---
+/**
+ * Curtain intro (signature element 1).
+ * - Pure CSS animation, total ≤ 1.15 s, pointer-events: none → never blocks.
+ * - Shown only when <html> has class "curtain-on", which the inline head script
+ *   in BaseLayout sets on the first page view per session and only if the
+ *   visitor does not prefer reduced motion. No JS → no curtain.
+ * - Content (incl. the LCP hero image) is already rendered underneath.
+ *   Background gradients are no LCP candidates → LCP is not affected.
+ */
+interface Props {
+  variant?: 'split' | 'rise';
+}
+const { variant = 'split' } = Astro.props;
+---
+
+<div class:list={['curtain', `curtain--${variant}`]} aria-hidden="true" data-curtain>
+  {
+    variant === 'split' ? (
+      <>
+        <div class="curtain__panel curtain__panel--l" />
+        <div class="curtain__panel curtain__panel--r" />
+      </>
+    ) : (
+      <div class="curtain__panel curtain__panel--full" />
+    )
+  }
+  <div class="curtain__valance"></div>
+</div>
+
+<script>
+  // Remove the overlay after the animation; expose a replay hook for /design.
+  const curtains = document.querySelectorAll<HTMLElement>('[data-curtain]');
+  curtains.forEach((el) => {
+    el.addEventListener('animationend', (e) => {
+      if ((e.target as HTMLElement).classList.contains('curtain__valance')) {
+        document.documentElement.classList.remove('curtain-on');
+      }
+    });
+  });
+</script>
+
+<style>
+  .curtain {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  :global(html.curtain-on) .curtain {
+    display: block;
+  }
+
+  /* Fabric: red/cream stripes + soft fold shading + bottom shadow */
+  .curtain__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 0) 70%, rgb(15 13 11 / 0.35) 100%),
+      repeating-linear-gradient(
+        90deg,
+        rgb(15 13 11 / 0.18) 0,
+        rgb(255 255 255 / 0.06) calc(var(--stripe-w) * 0.5),
+        rgb(15 13 11 / 0.18) var(--stripe-w)
+      ),
+      repeating-linear-gradient(
+        90deg,
+        var(--c-red) 0 var(--stripe-w),
+        #efe4cf var(--stripe-w) calc(var(--stripe-w) * 2)
+      );
+    will-change: transform;
+  }
+  .curtain__panel--l {
+    left: 0;
+    width: 50.5%;
+    transform-origin: left center;
+    animation: curtain-gather 1s var(--ease-curtain) 0.15s both;
+  }
+  .curtain__panel--r {
+    right: 0;
+    width: 50.5%;
+    transform-origin: right center;
+    animation: curtain-gather 1s var(--ease-curtain) 0.15s both;
+  }
+  .curtain__panel--full {
+    inset: 0;
+    animation: curtain-rise 1s var(--ease-curtain) 0.15s both;
+    /* scalloped hem */
+    -webkit-mask:
+      radial-gradient(22px 16px at 22px 0, #000 98%, transparent) 0 100% / 44px 16px repeat-x,
+      linear-gradient(#000, #000) 0 0 / 100% calc(100% - 15px) no-repeat;
+    mask:
+      radial-gradient(22px 16px at 22px 0, #000 98%, transparent) 0 100% / 44px 16px repeat-x,
+      linear-gradient(#000, #000) 0 0 / 100% calc(100% - 15px) no-repeat;
+  }
+
+  /* Valance (pelmet) across the top, scalloped, with a gold trim */
+  .curtain__valance {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: clamp(44px, 7vh, 72px);
+    background:
+      linear-gradient(180deg, rgb(15 13 11 / 0.25), rgb(0 0 0 / 0) 40%),
+      linear-gradient(0deg, var(--c-gold) 0 3px, transparent 3px),
+      var(--c-red-deep);
+    -webkit-mask:
+      radial-gradient(28px 18px at 28px 0, #000 98%, transparent) 0 100% / 56px 18px repeat-x,
+      linear-gradient(#000, #000) 0 0 / 100% calc(100% - 17px) no-repeat;
+    mask:
+      radial-gradient(28px 18px at 28px 0, #000 98%, transparent) 0 100% / 56px 18px repeat-x,
+      linear-gradient(#000, #000) 0 0 / 100% calc(100% - 17px) no-repeat;
+    animation: valance-up 0.45s var(--ease-curtain) 0.7s both;
+  }
+
+  @keyframes curtain-gather {
+    0% {
+      transform: scaleX(1);
+    }
+    100% {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes curtain-rise {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-104%);
+    }
+  }
+  @keyframes valance-up {
+    to {
+      transform: translateY(-110%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .curtain {
+      display: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// Temporary holding page until Phase 2 (MVP) replaces it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { site } from '../content/site';
+---
+
+<BaseLayout noindex>
+  <main id="main" class="hold">
+    <Wordmark as="h1" />
+    <p>{site.tagline}</p>
+    <p class="hold__meta">Shooting {site.shoot.whereEn} · {site.shoot.labelEn}</p>
+    <a class="btn" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+  </main>
+  <style>
+    .hold {
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: var(--s-5);
+      padding: var(--gutter);
+      text-align: center;
+      --wm-accent: var(--c-red);
+    }
+    .hold p {
+      max-width: 30rem;
+      font-family: var(--f-display);
+      font-style: italic;
+      font-size: var(--t-lg);
+    }
+    .hold__meta {
+      font-family: var(--f-text) !important;
+      font-style: normal !important;
+      font-size: var(--t-xs) !important;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--c-red);
+    }
+  </style>
+</BaseLayout>

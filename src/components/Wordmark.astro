@@ -1,0 +1,85 @@
+---
+import RingMark from './RingMark.astro';
+
+interface Props {
+  /** stacked = hero / poster; inline = navigation, footer */
+  variant?: 'stacked' | 'inline';
+  as?: 'h1' | 'div' | 'span';
+  class?: string;
+  mark?: boolean;
+}
+const { variant = 'stacked', as: Tag = 'div', class: className, mark = true } = Astro.props;
+---
+
+<Tag class:list={['wordmark', `wordmark--${variant}`, className]}>
+  {mark && variant === 'stacked' && <RingMark class="wordmark__mark" size="1em" />}
+  <span class="wordmark__the">The</span>
+  <span class="wordmark__name">
+    <span>Sailing</span>
+    <span>Circus</span>
+  </span>
+</Tag>
+
+<style>
+  .wordmark {
+    font-family: var(--f-display);
+    font-weight: var(--display-weight);
+    font-variation-settings: var(--display-variation);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: var(--display-tracking);
+    color: inherit;
+  }
+  /* stacked: small "THE" flanked by rules, name on two lines */
+  .wordmark--stacked {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    font-size: var(--t-hero);
+  }
+  .wordmark__mark {
+    width: 0.55em;
+    height: 0.55em;
+    margin-bottom: 0.12em;
+    color: var(--wm-accent, var(--c-gold));
+  }
+  .wordmark--stacked .wordmark__the {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-family: var(--f-text);
+    font-size: 0.16em;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    margin-bottom: 0.45em;
+    padding-left: 0.5em; /* optical: compensate trailing tracking */
+  }
+  .wordmark--stacked .wordmark__the::before,
+  .wordmark--stacked .wordmark__the::after {
+    content: '';
+    width: 2.4em;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .wordmark--stacked .wordmark__name {
+    display: grid;
+  }
+
+  /* inline: one line for nav / footer */
+  .wordmark--inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .wordmark--inline .wordmark__the {
+    font-size: 0.7em;
+  }
+  .wordmark--inline .wordmark__name {
+    display: inline-flex;
+    gap: 0.35em;
+  }
+</style>

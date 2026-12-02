@@ -1,0 +1,33 @@
+/* Font pairing candidates – only loaded on /design */
+@import '@fontsource/gloock/400.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/* A · Fraunces (soft) + Manrope  → default in tokens.css */
+.pair-a,
+html[data-font='a'] {
+  --f-display: 'Fraunces Variable', Georgia, serif;
+  --f-text: 'Manrope Variable', system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: 0.04em;
+  --display-variation: 'SOFT' 50, 'WONK' 0;
+}
+/* B · Gloock + Inter → high-contrast poster serif, circus playbill */
+.pair-b,
+html[data-font='b'] {
+  --f-display: 'Gloock', Georgia, serif;
+  --f-text: 'Inter Variable', system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0.03em;
+  --display-variation: normal;
+}
+/* C · Instrument Serif + Manrope → slim, editorial, festival / A24 feel */
+.pair-c,
+html[data-font='c'] {
+  --f-display: 'Instrument Serif', Georgia, serif;
+  --f-text: 'Manrope Variable', system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0.02em;
+  --display-variation: normal;
+}

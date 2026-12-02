@@ -1,0 +1,29 @@
+---
+/**
+ * The little sign of the wordmark: an aerial ring hanging from two lines –
+ * exactly the picture of the film (a ring rigged between two masts).
+ */
+interface Props {
+  size?: number | string;
+  class?: string;
+  title?: string;
+}
+const { size = 40, class: className, title } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+>
+  {title && <title>{title}</title>}
+  <path d="M3 4 L20.6 25.6 M45 4 L27.4 25.6" stroke-width="1.6"></path>
+  <circle cx="24" cy="33" r="8" stroke-width="2.6"></circle>
+  <path d="M1 4 h4 M43 4 h4" stroke-width="2.2"></path>
+</svg>

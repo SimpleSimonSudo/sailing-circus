@@ -1,0 +1,154 @@
+---
+/**
+ * Hero comparison pages for the Phase-1 checkpoint (noindex, not in sitemap).
+ * /design/hero/<variant>-<image>   ·   add ?font=a|b|c to switch the pairing.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import '../../../styles/design-pairings.css';
+import boats from '../../../assets/images/ai/boats-aerial-ring.jpg';
+import jugglers from '../../../assets/images/ai/jugglers-on-bows.jpg';
+import fisheye from '../../../assets/images/ai/clown-fisheye-fist.jpg';
+
+export function getStaticPaths() {
+  const variants = ['cinema', 'program'] as const;
+  const imgs = ['boats', 'jugglers', 'clown'] as const;
+  return variants.flatMap((variant) =>
+    imgs.map((img) => ({ params: { slug: `${variant}-${img}` }, props: { variant, img } })),
+  );
+}
+
+const { variant, img } = Astro.props as {
+  variant: 'cinema' | 'program';
+  img: 'boats' | 'jugglers' | 'clown';
+};
+
+const IMAGES = {
+  boats: {
+    image: boats,
+    alt: 'Two sailboats side by side on calm water at golden hour; between their masts an aerial artist hangs in a ring above the sea.',
+    focus: '50% 55%',
+    focusMobile: '50% 50%',
+  },
+  jugglers: {
+    image: jugglers,
+    alt: 'Two jugglers in striped costumes stand on the bows of two sailboats and throw clubs to each other against the setting sun.',
+    focus: '50% 50%',
+    focusMobile: '50% 50%',
+  },
+  clown: {
+    image: fisheye,
+    alt: 'A clown with a red nose and ruffled collar punches towards the camera on the deck of a sailboat; the crew works on the rigging behind her.',
+    focus: '55% 40%',
+    focusMobile: '57% 40%',
+  },
+} as const;
+const pick = IMAGES[img];
+const others = (['cinema', 'program'] as const).flatMap((v) =>
+  (['boats', 'jugglers', 'clown'] as const).map((i) => `${v}-${i}`),
+);
+---
+
+<BaseLayout title={`Design · Hero ${variant} / ${img}`} noindex curtain>
+  <script is:inline slot="head">
+    (function () {
+      var f = new URLSearchParams(location.search).get('font');
+      if (f === 'a' || f === 'b' || f === 'c') document.documentElement.dataset.font = f;
+    })();
+  </script>
+  <main id="main">
+    <Hero
+      variant={variant}
+      image={pick.image}
+      alt={pick.alt}
+      ai
+      focus={pick.focus}
+      focusMobile={pick.focusMobile}
+      curtain={variant === 'cinema' ? 'split' : 'rise'}
+    />
+    <section class="dz-next wrap" id="the-idea">
+      <p class="act-mark">Act I — The Idea</p>
+      <h2>A circus ring, out at sea.</h2>
+      <p>
+        (Placeholder section so you can see the transition below the hero.) A stylized documentary
+        about our troupe of circus artists sailing out to sea and turning their boats into a circus
+        ring.
+      </p>
+    </section>
+  </main>
+
+  <nav class="dz-switch" aria-label="Design variants">
+    <a href="/design">← Overview</a>
+    <span>Hero:</span>
+    {
+      others.map((s) => (
+        <a href={`/design/hero/${s}`} aria-current={s === `${variant}-${img}` ? 'page' : undefined}>
+          {s}
+        </a>
+      ))
+    }
+    <span>Font:</span>
+    <a href="?font=a">A</a><a href="?font=b">B</a><a href="?font=c">C</a>
+    <button type="button" id="replay">▶ Replay curtain</button>
+  </nav>
+
+  <script>
+    document.getElementById('replay')?.addEventListener('click', () => {
+      const root = document.documentElement;
+      root.classList.remove('curtain-on');
+      // restart CSS animations
+      void root.offsetWidth;
+      root.classList.add('curtain-on');
+    });
+  </script>
+
+  <style>
+    .dz-next {
+      padding-block: var(--s-section);
+      display: grid;
+      gap: var(--s-4);
+      max-width: var(--max-text);
+    }
+    .dz-next h2 {
+      font-size: var(--t-3xl);
+    }
+    .dz-switch {
+      position: fixed;
+      z-index: 1000;
+      left: 50%;
+      bottom: 10px;
+      translate: -50% 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: center;
+      justify-content: center;
+      max-width: calc(100vw - 20px);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgb(15 13 11 / 0.85);
+      color: #fff;
+      font: 600 11px/1.4 system-ui, sans-serif;
+      opacity: 0.35;
+      transition: opacity 0.2s;
+    }
+    .dz-switch:hover,
+    .dz-switch:focus-within {
+      opacity: 1;
+    }
+    .dz-switch a[aria-current] {
+      color: var(--c-gold);
+    }
+    .dz-switch button {
+      background: var(--c-red-deep);
+      border: 0;
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    :global(html.shot) .dz-switch {
+      display: none;
+    }
+  </style>
+</BaseLayout>
