@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // internal / personalised pages never go into the sitemap
-      filter: (page) => !page.includes('/design'),
+      filter: (page) => !/\/(design|thank-you)\//.test(page),
       i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de-AT' } },
     }),
   ],

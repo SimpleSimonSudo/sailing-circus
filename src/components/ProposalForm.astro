@@ -1,0 +1,442 @@
+---
+/**
+ * "Send me the full proposal" – the main conversion.
+ * - Works without JS (POST → 303 redirect to /thank-you/).
+ * - With JS: inline validation, fetch submit, charming success state,
+ *   mailto fallback on errors.
+ * - Spam: honeypot + Cloudflare Turnstile (script loaded only when the form
+ *   scrolls into view, and only if a site key is configured at build time).
+ * - `data-for-slug` input is filled server-side by the worker (whitelist).
+ */
+import type { Dict } from '../content/en';
+import { site } from '../content/site';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const f = t.form;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const CONSENT_VERSION = '2026-12-03';
+const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent('Partnership proposal – The Sailing Circus')}`;
+---
+
+<form
+  class="pform"
+  action="/api/proposal"
+  method="post"
+  novalidate
+  data-proposal-form
+  data-sitekey={siteKey}
+  data-msg-required={f.required}
+  data-msg-email={f.invalidEmail}
+  data-msg-consent={f.consentRequired}
+>
+  <input type="hidden" name="lang" value={t.lang} />
+  <input type="hidden" name="for" value="" data-for-slug />
+  <input type="hidden" name="consent_version" value={`${CONSENT_VERSION}-${t.lang}`} />
+  <input type="hidden" name="consent_text" value={f.consent} />
+
+  <div class="pform__grid">
+    <div class="field">
+      <label for="pf-name">
+        {f.name} <span aria-hidden="true">*</span>
+      </label>
+      <input id="pf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+      <p class="field__error" id="pf-name-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="pf-company">
+        {f.company} <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id="pf-company"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        required
+        maxlength="160"
+      />
+      <p class="field__error" id="pf-company-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="pf-email">
+        {f.email} <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id="pf-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        maxlength="200"
+      />
+      <p class="field__error" id="pf-email-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="pf-role">
+        {f.role} <span class="field__opt">({f.optional})</span>
+      </label>
+      <input
+        id="pf-role"
+        name="role"
+        type="text"
+        autocomplete="organization-title"
+        maxlength="120"
+      />
+    </div>
+  </div>
+
+  <fieldset class="field field--choices">
+    <legend>{f.interest}</legend>
+    <div class="choices">
+      {f.interests.map((o, i) => (
+        <label class="choice">
+          <input type="radio" name="interest" value={o.value} checked={i === 0} />
+          <span>{o.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="pf-msg">
+      {f.message} <span class="field__opt">({f.optional})</span>
+    </label>
+    <textarea id="pf-msg" name="message" rows="4" maxlength="3000"></textarea>
+  </div>
+
+  <!-- honeypot: humans never see or fill this -->
+  <div class="hp" aria-hidden="true">
+    <label for="pf-website">Website</label>
+    <input id="pf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field field--consent">
+    <label class="consent">
+      <input id="pf-consent" type="checkbox" name="consent" value="yes" required />
+      <span>
+        {f.consent} <span aria-hidden="true">*</span>
+        <small>
+          {f.privacyHint} <a href="/datenschutz/">{f.privacyLink}</a>.
+        </small>
+      </span>
+    </label>
+    <p class="field__error" id="pf-consent-err" aria-live="polite"></p>
+  </div>
+
+  {siteKey && <div class="turnstile" data-turnstile></div>}
+
+  <div class="pform__actions">
+    <button class="btn pform__submit" type="submit" data-label={f.submit} data-sending={f.sending}>
+      {f.submit}
+    </button>
+  </div>
+
+  <div class="pform__status" role="status" aria-live="polite" data-status hidden>
+    <p class="pform__error-text">
+      {f.errorText} <a href={mailto}>{site.contact.email}</a>
+    </p>
+  </div>
+</form>
+
+<div class="pform-success" data-success hidden tabindex="-1">
+  <p class="pform-success__stamp" aria-hidden="true">
+    Admit one
+  </p>
+  <h3>{f.successTitle}</h3>
+  <p>{f.successText}</p>
+</div>
+
+<script>
+  type Msgs = { required: string; email: string; consent: string };
+  const form = document.querySelector<HTMLFormElement>('[data-proposal-form]');
+  if (form) {
+    const success = document.querySelector<HTMLElement>('[data-success]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('.pform__submit')!;
+    const msgs: Msgs = {
+      required: form.dataset.msgRequired!,
+      email: form.dataset.msgEmail!,
+      consent: form.dataset.msgConsent!,
+    };
+
+    // preselect interest from ticket buttons (e.g. data-interest="boats")
+    document.querySelectorAll<HTMLElement>('[data-interest]').forEach((el) =>
+      el.addEventListener('click', () => {
+        const r = form.querySelector<HTMLInputElement>(
+          `input[name="interest"][value="${el.dataset.interest}"]`,
+        );
+        if (r) r.checked = true;
+      }),
+    );
+
+    const errorFor = (input: HTMLInputElement) => {
+      if (input.validity.valueMissing)
+        return input.type === 'checkbox' ? msgs.consent : msgs.required;
+      if (input.validity.typeMismatch) return msgs.email;
+      return '';
+    };
+    const check = (input: HTMLInputElement) => {
+      const out = form.querySelector<HTMLElement>(`#${input.id || 'pf-' + input.name}-err`);
+      const msg =
+        input.value.trim() === '' && input.required && input.type !== 'checkbox'
+          ? msgs.required
+          : errorFor(input);
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (out) {
+        out.textContent = msg;
+        if (msg) input.setAttribute('aria-describedby', out.id);
+      }
+      return !msg;
+    };
+    const required = Array.from(form.querySelectorAll<HTMLInputElement>('input[required]'));
+    required.forEach((i) => {
+      i.addEventListener('blur', () => i.value && check(i));
+      i.addEventListener('input', () => i.getAttribute('aria-invalid') === 'true' && check(i));
+      i.addEventListener('change', () => i.type === 'checkbox' && check(i));
+    });
+
+    // Turnstile: load only when the form approaches the viewport
+    const tsBox = form.querySelector<HTMLElement>('[data-turnstile]');
+    if (tsBox && form.dataset.sitekey) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          (window as any).onTurnstileLoad = () =>
+            (window as any).turnstile.render(tsBox, {
+              sitekey: form.dataset.sitekey,
+              appearance: 'interaction-only',
+              language: document.documentElement.lang,
+            });
+          const s = document.createElement('script');
+          s.src =
+            'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+          s.async = true;
+          document.head.append(s);
+        },
+        { rootMargin: '600px 0px' },
+      );
+      io.observe(form);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ok = required.map(check).every(Boolean);
+      if (!ok) {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = btn.dataset.sending!;
+      status.hidden = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (!res.ok || !data.ok) throw new Error('send failed');
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        status.hidden = false;
+        (window as any).turnstile?.reset?.();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.label!;
+      }
+    });
+  }
+</script>
+
+<style>
+  .pform {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .pform__grid {
+    display: grid;
+    gap: var(--s-5);
+  }
+  @media (min-width: 40rem) {
+    .pform__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .field {
+    display: grid;
+    gap: var(--s-2);
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  label,
+  legend {
+    font-size: var(--t-sm);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  legend {
+    margin-bottom: var(--s-2);
+  }
+  .field__opt {
+    font-weight: 400;
+    color: var(--c-ink-soft);
+  }
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #b9ae9b;
+    border-radius: var(--r-md);
+    background: #fffdf8;
+    font-size: 1rem; /* ≥16px: no iOS zoom */
+    transition:
+      border-color var(--d-fast),
+      box-shadow var(--d-fast);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--c-sea);
+    box-shadow: 0 0 0 3px rgb(47 111 115 / 0.25);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--c-red) !important;
+  }
+  .field__error {
+    min-height: 0;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--c-red-deep);
+  }
+  .field__error:empty {
+    display: none;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .choice {
+    position: relative;
+    font-weight: 600;
+  }
+  .choice input {
+    position: absolute;
+    opacity: 0;
+  }
+  .choice span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #b9ae9b;
+    border-radius: 999px;
+    background: #fffdf8;
+    cursor: pointer;
+    transition:
+      background var(--d-fast),
+      color var(--d-fast),
+      border-color var(--d-fast);
+  }
+  .choice input:checked + span {
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: var(--c-paper);
+  }
+  .choice input:focus-visible + span {
+    outline: 2px solid var(--c-red);
+    outline-offset: 2px;
+  }
+  .consent {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: var(--s-3);
+    align-items: start;
+    font-weight: 400;
+    font-size: var(--t-sm);
+    line-height: 1.55;
+    cursor: pointer;
+  }
+  .consent input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15em;
+    accent-color: var(--c-red-deep);
+  }
+  .consent small {
+    display: block;
+    margin-top: var(--s-1);
+    color: var(--c-ink-soft);
+    font-size: var(--t-xs);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .pform__submit {
+    width: 100%;
+    min-height: 54px;
+  }
+  @media (min-width: 40rem) {
+    .pform__submit {
+      width: auto;
+    }
+  }
+  .pform__submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .pform__status {
+    padding: var(--s-4);
+    border-left: 3px solid var(--c-red);
+    background: #fff4ef;
+    font-size: var(--t-sm);
+  }
+  .pform-success {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    padding: var(--s-6) var(--s-5);
+    border-radius: var(--r-lg);
+    background: #fffaf0;
+    box-shadow: var(--shadow-paper);
+    outline: none;
+  }
+  .pform-success h3 {
+    font-size: var(--t-2xl);
+  }
+  .pform-success__stamp {
+    padding: 0.3em 0.8em;
+    border: 2px solid var(--c-red);
+    border-radius: var(--r-sm);
+    color: var(--c-red);
+    font-size: var(--t-xs);
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+    animation: stamp 0.5s var(--ease-out) both;
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-4deg) scale(1.6);
+    }
+  }
+</style>

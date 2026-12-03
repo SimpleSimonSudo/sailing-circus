@@ -1,0 +1,270 @@
+---
+/**
+ * Responsive timetable: Gantt grid on desktop, vertical list on mobile.
+ * "You are here" marker from the build date.
+ */
+import { MONTHS, YEAR_OF, timeline, monthIndex } from '../content/timeline';
+import type { Dict } from '../content/en';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const now = monthIndex();
+const cols = MONTHS.length;
+// mobile: show the "You are here" badge only once (first active row)
+let badgeShown = false;
+---
+
+<div class="tl" style={`--cols:${cols}`}>
+  <!-- Desktop Gantt -->
+  <div class="gantt" role="table" aria-label={t.voyage.timetable}>
+    <div class="gantt__head" role="row">
+      <span class="gantt__corner" role="columnheader">
+        <span class="visually-hidden">Item</span>
+      </span>
+      {MONTHS.map((m, i) => (
+        <span class="gantt__month" role="columnheader">
+          {m}
+          {(i === 0 || i === 1) && <small>{YEAR_OF(i)}</small>}
+        </span>
+      ))}
+    </div>
+    {timeline.map((g) => (
+      <div class="gantt__group" role="rowgroup" data-phase={g.phase}>
+        <div class="gantt__phase" role="row">
+          <span role="rowheader">{g.title}</span>
+        </div>
+        {g.rows.map((r) => (
+          <div class="gantt__row" role="row">
+            <span class="gantt__label" role="rowheader">
+              {r.label}
+            </span>
+            <span class="gantt__track" role="cell">
+              <span class="visually-hidden">{r.when}</span>
+              {r.spans.map(([a, b]) => (
+                <span class="gantt__bar" style={`grid-column:${a + 1} / ${b + 2}`} title={r.when} />
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+    ))}
+    {now !== null && (
+      <span class="gantt__now" style={`--now:${now}`} aria-hidden="true">
+        <span>{t.voyage.youAreHere}</span>
+      </span>
+    )}
+  </div>
+
+  <!-- Mobile list -->
+  <ol class="vlist">
+    {timeline.map((g) => (
+      <li class="vlist__group" data-phase={g.phase}>
+        <h3 class="vlist__phase">{g.title}</h3>
+        <ul>
+          {g.rows.map((r) => {
+            const active = now !== null && r.spans.some(([a, b]) => now >= a && now <= b);
+            const badge = active && !badgeShown;
+            if (badge) badgeShown = true;
+            return (
+              <li class:list={['vlist__row', { 'is-now': active }]}>
+                <span class="vlist__when">{r.when}</span>
+                <span class="vlist__label">{r.label}</span>
+                {badge && <span class="vlist__now">{t.voyage.youAreHere}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .tl {
+    --label-w: 17rem;
+  }
+  [data-phase='pre'] {
+    --ph: var(--c-red);
+  }
+  [data-phase='shoot'] {
+    --ph: var(--c-sea);
+  }
+  [data-phase='post'] {
+    --ph: var(--c-gold);
+  }
+  [data-phase='release'] {
+    --ph: var(--c-ink);
+  }
+
+  /* ---------- Gantt ---------- */
+  .gantt {
+    display: none;
+    position: relative;
+    font-size: var(--t-sm);
+  }
+  .gantt__head,
+  .gantt__row {
+    display: grid;
+    grid-template-columns: var(--label-w) 1fr;
+  }
+  .gantt__head {
+    grid-template-columns: var(--label-w) repeat(var(--cols), 1fr);
+    padding-bottom: var(--s-2);
+    border-bottom: 1px solid var(--c-ink);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .gantt__month {
+    display: grid;
+    padding-left: 6px;
+    border-left: 1px solid var(--c-paper-3);
+  }
+  .gantt__month small {
+    font-weight: 500;
+    color: var(--c-ink-soft);
+  }
+  .gantt__phase {
+    padding: var(--s-4) 0 var(--s-1);
+    font-size: var(--t-xs);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ph);
+  }
+  [data-phase='post'] .gantt__phase {
+    color: #8a6420;
+  }
+  .gantt__row {
+    align-items: center;
+    min-height: 1.9rem;
+  }
+  .gantt__label {
+    padding-right: var(--s-4);
+    line-height: 1.3;
+  }
+  .gantt__track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    height: 100%;
+    align-items: center;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--c-paper-3) 0 1px,
+      transparent 1px calc(100% / var(--cols))
+    );
+  }
+  .gantt__bar {
+    grid-row: 1;
+    height: 10px;
+    margin-inline: 3px;
+    border-radius: 999px;
+    background: var(--ph);
+  }
+  .gantt__now {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label-w) + (100% - var(--label-w)) / var(--cols) * (var(--now) + 0.5));
+    width: 0;
+    border-left: 1.5px dashed var(--c-red);
+    pointer-events: none;
+  }
+  .gantt__now span {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    translate: -50% -0.4rem;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    background: var(--c-red-deep);
+    color: var(--c-paper);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ---------- Vertical list (mobile) ---------- */
+  .vlist {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-6);
+  }
+  .vlist__phase {
+    font-family: var(--f-text);
+    font-size: var(--t-xs);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ph);
+    margin-bottom: var(--s-3);
+  }
+  [data-phase='post'] .vlist__phase {
+    color: #8a6420;
+  }
+  .vlist ul {
+    list-style: none;
+    padding: 0 0 0 var(--s-5);
+    border-left: 2px solid var(--ph);
+    display: grid;
+    gap: var(--s-4);
+  }
+  .vlist__row {
+    position: relative;
+    display: grid;
+    gap: 2px;
+  }
+  .vlist__row::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--s-5) - 6px);
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-paper);
+    border: 2px solid var(--ph);
+  }
+  .vlist__row.is-now::before {
+    background: var(--c-red);
+    border-color: var(--c-red);
+    box-shadow: 0 0 0 4px rgb(181 69 47 / 0.2);
+  }
+  .vlist__when {
+    font-family: var(--f-mono);
+    font-size: 0.74rem;
+    color: var(--c-ink-soft);
+  }
+  .vlist__label {
+    font-weight: 600;
+  }
+  .vlist__now {
+    justify-self: start;
+    margin-top: 2px;
+    padding: 0.1em 0.6em;
+    border-radius: 999px;
+    background: var(--c-red-deep);
+    color: var(--c-paper);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 60rem) {
+    .gantt {
+      display: block;
+      padding-top: var(--s-6);
+    }
+    .vlist {
+      display: none;
+    }
+  }
+</style>

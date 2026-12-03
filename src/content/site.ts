@@ -62,6 +62,29 @@ export const site = {
     phoneHref: '+4915233829712',
   },
 
+  // Legal notice (Offenlegung § 25 MedienG / Anbieterkennzeichnung). CONFIRM before production.
+  legal: {
+    owner: 'Manuel Schneider',
+    ownerNote: 'A Manuel Visual Production',
+    careOf: 'c/o Simon Schneider',
+    street: 'Pappelweg 8',
+    city: '86391 Stadtbergen',
+    country: 'Deutschland',
+    // UID / VAT ID: only if one exists – leave empty otherwise.
+    vatId: '',
+    purpose:
+      'Informationen über das Filmprojekt „The Sailing Circus“ und Anbahnung von Partnerschaften.',
+    // shows a visible "draft" banner on the legal pages until reviewed
+    draft: true,
+  },
+
+  features: {
+    // Curtain intro on the home page – off until a variant is approved (see /design)
+    curtain: false,
+    // third ticket "Crew partner / Supplier" – awaiting approval
+    supplierTicket: false,
+  },
+
   videos: {
     ignis: { provider: 'youtube', id: 'fAwlCypYBWE', title: 'IGNIS' },
     kindling: { provider: 'vimeo', id: '1214282101', title: 'KINDLING' },

@@ -8,6 +8,9 @@
 * {
   margin: 0;
 }
+[hidden] {
+  display: none !important;
+}
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -179,7 +182,7 @@ a:hover {
   bottom: 0.6rem;
   padding: 0.25em 0.55em;
   border-radius: var(--r-sm);
-  background: rgb(15 13 11 / 0.55);
+  background: rgb(15 13 11 / 0.66);
   color: #fff;
   font-family: var(--f-text);
   font-size: 0.625rem;
@@ -190,4 +193,70 @@ a:hover {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   pointer-events: none;
+}
+
+/* Scroll reveal – only hidden when JS runs, never with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.9s var(--ease-out),
+      translate 0.9s var(--ease-out);
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Sections ("acts") */
+.act {
+  --section-bg: var(--c-paper);
+  padding-block: var(--s-section);
+  background: var(--section-bg);
+}
+.act--night {
+  --section-bg: var(--c-night);
+  color: var(--c-on-night);
+}
+.act--night .act-mark {
+  color: var(--c-gold);
+}
+.act--night a:hover {
+  color: var(--c-gold);
+}
+.act--paper2 {
+  --section-bg: var(--c-paper-2);
+}
+.act-head {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+.act-head h2 {
+  font-size: var(--t-3xl);
+  max-width: 18ch;
+}
+.lead {
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  font-style: italic;
+  line-height: 1.35;
+  max-width: 34rem;
+}
+.prose {
+  display: grid;
+  gap: var(--s-4);
+  max-width: var(--max-text);
+}
+.act--night .prose,
+.act--night .muted {
+  color: var(--c-on-night-soft);
+}
+.muted {
+  color: var(--c-ink-soft);
+}
+.bleed {
+  width: 100%;
 }

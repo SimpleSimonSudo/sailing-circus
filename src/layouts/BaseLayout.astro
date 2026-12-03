@@ -12,6 +12,8 @@ interface Props {
   noindex?: boolean;
   /** enable the curtain intro (home page only) */
   curtain?: boolean;
+  /** absolute path of the Open Graph image in /public */
+  ogImage?: string;
 }
 const {
   title,
@@ -19,6 +21,7 @@ const {
   lang = 'en',
   noindex = false,
   curtain = false,
+  ogImage = '/og/og-home.jpg',
 } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : `${site.title} – a short documentary`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -39,6 +42,16 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_AT' : 'en_GB'} />
+    <meta property="og:image" content={new URL(ogImage, site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.title} – ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     {curtain && <script is:inline>
       // Curtain only when ENTERING the site (no same-origin referrer, not a
       // reload/back navigation) and no reduced-motion preference.
@@ -62,5 +75,22 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       Skip to content
     </a>
     <slot />
+    <script>
+      // gentle scroll reveal (opacity + small translate), once per element
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window && els.length) {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }),
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('is-in'));
+    </script>
   </body>
 </html>

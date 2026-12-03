@@ -31,4 +31,6 @@ npm run shots -- http://localhost:4321 / /design   # → screenshots/
 ```
 
 ## Doku
+**Aktueller Stand & nächste Schritte: [`docs/STATUS.md`](docs/STATUS.md)**
+
 `docs/DECISIONS.md` · `docs/OPEN_QUESTIONS.md` · `docs/IMAGE_INVENTORY.md` · `docs/DEPLOY.md`
