@@ -41,6 +41,14 @@ const { title, description, noindex = false, lang = 'en', draft = false } = Astr
   .simple__inner :global(h1) {
     font-size: var(--t-3xl);
     margin-bottom: var(--s-4);
+    /* long German compounds ("Datenschutzerklärung") must not push the page sideways */
+    overflow-wrap: break-word;
+  }
+  .simple__inner :global(h1:lang(de)) {
+    hyphens: auto;
+  }
+  .simple__inner {
+    min-width: 0;
   }
   .simple__inner :global(h2) {
     font-size: var(--t-xl);

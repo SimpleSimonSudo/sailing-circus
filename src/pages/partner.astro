@@ -124,9 +124,6 @@ import handshake from '../assets/images/ai/clown-handshake-harbour.jpg';
             <p>
               <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
             </p>
-            <p>
-              <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
-            </p>
           </div>
         </div>
         <ProposalForm t={t} />
@@ -250,7 +247,8 @@ import handshake from '../assets/images/ai/clown-handshake-harbour.jpg';
     padding-top: 10px;
     background: var(--stripes);
     background-size: 44px 10px;
-    background-repeat: repeat-x;
+    /* round: whole stripes only, so the edge ends cleanly at both sides */
+    background-repeat: round no-repeat;
   }
   .stage :global(.photo__frame) {
     box-shadow: var(--shadow-lift);
@@ -317,7 +315,7 @@ import handshake from '../assets/images/ai/clown-handshake-harbour.jpg';
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--c-red);
+    color: var(--c-red-deep); /* AA on the beige band */
     margin-bottom: var(--s-2);
   }
   .more__inner {

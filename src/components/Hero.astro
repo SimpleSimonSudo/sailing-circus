@@ -63,9 +63,9 @@ widths.push(image.width);
             <source src={video.mp4} type="video/mp4" />
           </video>
         )}
-        {ai && <span class="ai-label">AI concept</span>}
       </div>
       <div class="hero__scrim" />
+      {ai && <span class="ai-label">AI concept</span>}
       <div class="hero__content">
         <p class="hero__kicker">{site.production}</p>
         <Wordmark as="h1" class="hero__title" />
@@ -293,8 +293,9 @@ widths.push(image.width);
     margin-top: var(--s-3);
     padding-top: 10px;
     background: var(--stripes);
-    background-size: auto 10px;
-    background-repeat: repeat-x;
+    background-size: 44px 10px;
+    /* round: whole stripes only, so the edge ends cleanly at both sides */
+    background-repeat: round no-repeat;
     border-radius: var(--r-sm) var(--r-sm) 0 0;
   }
   .stage__frame {

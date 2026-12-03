@@ -34,7 +34,6 @@ DNS-Soll-Zustand in Cloudflare (8 Einträge, alle „DNS only“, keine A-Eintr�
      Danach `site.legal.draft = false` (entfernt Entwurfs-Banner).
    - Einwilligungstext im Formular (`src/content/en.ts` → `form.consent`).
    - Datenschutz-Entwurf prüfen (`/datenschutz`) – Mail-Hoster ist **Variomedia** → ergänzen.
-   - Telefonnummer öffentlich ja/nein.
    - `worker/partners.json` mit echten Slugs/Firmennamen für die Briefe befüllen
      (Testeintrag `test-charter` dann entfernen).
 6. **Analytics** (DEPLOY.md E), dann **Launch** + Mitteilung an den Auftraggeber.

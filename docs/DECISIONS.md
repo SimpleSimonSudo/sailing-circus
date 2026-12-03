@@ -23,3 +23,14 @@
 | 2026-12-03 | Inhalte in `src/content/en.ts` (typisiert), DE folgt als `de.ts` gleicher Form | Ein Ort für Texte, Typprüfung verhindert fehlende Übersetzungen | Markdown-Collections (für kurze UI-Texte unhandlich) |
 | 2026-12-03 | Szenen-Bildunterschriften (z. B. „Down below, the show goes on.“) als Mikrotexte | Humor in Mikrotexten lt. 6.1; beschreiben nur die Konzeptbilder, keine Fakten | – |
 | 2026-12-03 | OG-Bilder 1200×630 per Playwright aus `/design/og/*` gerendert (`scripts/og.mjs`) | Exakt gleiche Typo wie die Website | sharp+SVG (Fonts unzuverlässig) |
+
+## 2026-12-03 – Live-Audit nach Domain-Umzug
+- **Keine Telefonnummer auf der Website** (Auftraggeber): Manuels Handynummer aus Startseite, /partner,
+  Impressum und `site.ts` entfernt. Impressum nennt E-Mail als direkten Kontakt (ECG § 5: rasche,
+  unmittelbare Kontaktaufnahme – E-Mail + Formular).
+- Mobile Fixes: Crew-Zeile umbrach nicht (horizontales Scrollen, mobiles Herauszoomen → schlechtes LCP);
+  „Datenschutzerklärung“ als H1 zu breit (Silbentrennung DE); Sticky-Nav < 480 px zeigt nur das Ring-Zeichen,
+  CTA bleibt sichtbar; Finale-Bild auf Handys gestapelt als Quadrat (beide Jongleure sichtbar).
+- Hero-„AI concept“-Label über den Scrim gelegt (war kaum lesbar); dichterer Scrim hinter „Who we are“ auf Handys.
+- Scroll-Spy entfernt die Markierung beim Verlassen eines Akts; Wortmarke mit echten Leerzeichen (a11y/SEO).
+- `interest-cohort` aus Permissions-Policy entfernt (veraltet, Konsolenwarnung).

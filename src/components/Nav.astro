@@ -87,9 +87,14 @@ const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          links.forEach((l) => l.removeAttribute('aria-current'));
-          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+          const link = links.get(e.target.id);
+          if (e.isIntersecting) {
+            links.forEach((l) => l.removeAttribute('aria-current'));
+            link?.setAttribute('aria-current', 'true');
+          } else {
+            // leaving an act (e.g. scrolling back up into the hero) clears its mark
+            link?.removeAttribute('aria-current');
+          }
         });
       },
       { rootMargin: '-45% 0px -50% 0px' },
@@ -263,6 +268,23 @@ const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
   }
   .nav__burger-lines::after {
     top: 5px;
+  }
+  .nav__cta {
+    white-space: nowrap;
+  }
+  /* Phones, sticky bar: wordmark + CTA + burger don't fit side by side →
+     keep the ring mark as brand, the CTA stays visible (conversion first). */
+  @media (max-width: 29.99rem) {
+    .nav.is-stuck .nav__bar {
+      gap: var(--s-3);
+    }
+    .nav.is-stuck .nav__brand :global(.wordmark) {
+      display: none;
+    }
+    .nav.is-stuck .nav__ring {
+      width: 30px;
+      height: 30px;
+    }
   }
   @media (min-width: 40rem) {
     .nav__cta {

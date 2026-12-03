@@ -57,9 +57,7 @@ export const site = {
     person: 'Manuel Schneider',
     role: 'Head of Film',
     email: 'contact@sailing-circus.at',
-    // CONFIRM: publish phone number on the website?
-    phone: '+49 152 33 82 97 12',
-    phoneHref: '+4915233829712',
+    // No phone number on the website (private mobile – decision 2026-12-03).
   },
 
   // Legal notice (Offenlegung § 25 MedienG / Anbieterkennzeichnung). CONFIRM before production.
