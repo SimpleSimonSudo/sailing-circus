@@ -50,8 +50,8 @@ Reihenfolge: **A → B → C** bringt die Seite auf eine `*.workers.dev`-Adresse
    Region **EU (Frankfurt)**.
 2. Resend zeigt DNS-Einträge (TXT für DKIM/SPF und ein MX auf der **Subdomain** `send.`).
    Diese **betreffen nicht** die Mail-Zustellung an `contact@sailing-circus.at` (die läuft weiter
-   über All-Inkl; das MX von Resend liegt nur auf `send.sailing-circus.at`).
-   → Einträge dort anlegen, wo die DNS-Zone gerade liegt (All-Inkl KAS → Tools → DNS-Einstellungen),
+   über den bisherigen Mail-Hoster; das MX von Resend liegt nur auf `send.sailing-circus.at`).
+   → Einträge dort anlegen, wo die DNS-Zone gerade liegt (Variomedia → Domain → DNS-Einstellungen),
    bzw. nach Schritt D in Cloudflare. **Bestehende Einträge nicht ändern, nur ergänzen.**
    Wenn schon ein SPF-TXT (`v=spf1 …`) auf der Hauptdomain existiert: **nicht** einen zweiten
    anlegen – kurz melden, dann kombinieren wir.
@@ -65,12 +65,12 @@ Reihenfolge: **A → B → C** bringt die Seite auf eine `*.workers.dev`-Adresse
 Workers-Custom-Domains brauchen die **DNS-Zone bei Cloudflare**. Die Domain bleibt registriert, wo
 sie ist – nur die Nameserver zeigen dann auf Cloudflare.
 
-1. Bei All-Inkl **alle DNS-Einträge sichern** (Screenshot/Export): A, AAAA, CNAME, **MX**,
+1. Bei Variomedia (Domain-Registrar) **alle DNS-Einträge sichern** (Screenshot/Export): A, AAAA, CNAME, **MX**,
    **TXT (SPF, DKIM, DMARC)**, Autodiscover/SRV. → Schick mir die Liste, ich prüfe sie.
 2. Cloudflare → **Add a domain** → `sailing-circus.at` → Plan **Free**. Cloudflare importiert die
    Einträge → **mit der Liste aus 1. abgleichen**. Mail-Einträge (MX, `mail.`, `autodiscover`) auf
    **DNS only** (graue Wolke).
-3. Cloudflare zeigt 2 Nameserver. Bei All-Inkl (bzw. Registrar/nic.at) die Nameserver umstellen.
+3. Cloudflare zeigt 2 Nameserver. Bei Variomedia → Domain → Nameserver auf „eigene/externe Nameserver“ umstellen.
    Umstellung dauert Minuten bis Stunden. Danach: Testmail an contact@ senden/empfangen.
 4. Worker → **Settings → Domains & Routes → Add → Custom domain**: `sailing-circus.at`.
    Nochmal für `www.sailing-circus.at`.
