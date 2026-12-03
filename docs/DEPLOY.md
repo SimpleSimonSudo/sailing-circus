@@ -77,6 +77,25 @@ sie ist – nur die Nameserver zeigen dann auf Cloudflare.
 5. www → ohne www: **Rules → Redirect Rules → Create** → Vorlage „Redirect from WWW to root“
    (301, Query-String beibehalten).
 
+### D1. Soll-Zustand der DNS-Zone in Cloudflare (Stand Variomedia, 2026-12-03)
+Alle Einträge **DNS only (graue Wolke)**. Die Inhalte der DKIM-Einträge 1:1 aus Variomedia kopieren.
+
+| Typ | Name | Inhalt | Hinweis |
+|---|---|---|---|
+| MX | `@` | `mail.variomedia.de`, Priorität 10 | Postfach bleibt bei Variomedia |
+| TXT | `@` | `v=spf1 include:spf.variomedia.de ?all` | SPF, unverändert |
+| TXT | `vrmd-ed25519._domainkey` | `v=DKIM1; k=ed25519; p=…` | DKIM |
+| TXT | `vrmd-rsa._domainkey` | `v=DKIM1; k=rsa; p=…` | DKIM (langer Schlüssel) |
+| CNAME | `autoconfig` | `autoconfig.variomedia.de` | Mail-Client-Setup |
+| SRV | `_autodiscover._tcp` | 10 0 443 `autodiscover.variomedia.de` | Mail-Client-Setup |
+| SRV | `_caldavs._tcp` | 10 0 443 `dav.variomedia.de` | Kalender |
+| SRV | `_carddavs._tcp` | 10 0 443 `dav.variomedia.de` | Kontakte |
+| ~~A~~ | ~~`@`, `www` → 81.28.232.158~~ | **nicht übernehmen** | werden durch die Worker-Custom-Domain ersetzt |
+| ~~NS~~ | ~~ns1/ns2.variomedia.de~~ | **nicht übernehmen** | Cloudflare setzt eigene |
+
+Vor dem Nameserver-Wechsel: **DNSSEC bei Variomedia deaktivieren** (falls aktiv), sonst ist die
+Domain nach dem Wechsel nicht erreichbar. In Cloudflare kann DNSSEC danach neu aktiviert werden.
+
 ## E. Statistik: Cloudflare Web Analytics (cookielos)
 
 Dashboard → **Analytics & Logs → Web Analytics** → **Add a site** → `sailing-circus.at` →
