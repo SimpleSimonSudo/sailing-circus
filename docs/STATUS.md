@@ -11,7 +11,8 @@ Stand: **2026-12-03** (Ende Session 1). Beim nächsten Start zuerst diese Datei 
 | Phase 2 – MVP (EN) | ✅ gebaut & auf `main`: Startseite (7 Akte), `/partner` (+ Personalisierung), Formular + Worker, Impressum/Datenschutz (Entwurf), 404, OG-Bilder |
 | Deploy Cloudflare Worker | ✅ läuft auf der `*.workers.dev`-Adresse (Git-Integration mit GitLab, Auto-Deploy von `main`) |
 | Turnstile (Spam-Schutz) | ⏳ noch nicht eingerichtet → DEPLOY.md Schritt B |
-| Domain → Cloudflare | ⏳ **wartet auf Variomedia**: Zone in Cloudflare angelegt (Nameserver `donovan.ns.cloudflare.com`, `megan.ns.cloudflare.com`); Nameserver-Änderung per Support-Mail an Variomedia beantragt (geht im Kundenmenü nicht selbst) |
+| Domain → Cloudflare | ✅ Nameserver zeigen auf Cloudflare (geprüft 2026-12-03), Mail-Einträge (MX, SPF, DKIM, SRV, autoconfig) vorhanden |
+| Domain → Worker | ⏳ Custom Domains in `wrangler.jsonc` eingetragen (apex + www), werden beim Deploy von `main` angelegt; danach Redirect Rule www → apex (DEPLOY.md D5) |
 | Mailversand (Resend) | ⏳ nach Domain-Umzug → DEPLOY.md Schritt C. Bis dahin zeigt das Formular einen Mail-Fallback |
 | Vorhang-Intro | ⏸ in Produktion aus (`site.features.curtain`), Auftraggeber noch nicht überzeugt |
 

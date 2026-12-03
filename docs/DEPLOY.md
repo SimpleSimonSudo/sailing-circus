@@ -72,8 +72,10 @@ sie ist – nur die Nameserver zeigen dann auf Cloudflare.
    **DNS only** (graue Wolke).
 3. Cloudflare zeigt 2 Nameserver. Bei Variomedia → Domain → Nameserver auf „eigene/externe Nameserver“ umstellen.
    Umstellung dauert Minuten bis Stunden. Danach: Testmail an contact@ senden/empfangen.
-4. Worker → **Settings → Domains & Routes → Add → Custom domain**: `sailing-circus.at`.
-   Nochmal für `www.sailing-circus.at`.
+4. Custom Domains stehen in `wrangler.jsonc` (`routes`, `custom_domain: true`) für
+   `sailing-circus.at` und `www.sailing-circus.at`. Der nächste Deploy von `main` legt die
+   DNS-Einträge (proxied) und das Zertifikat automatisch an – nichts im Dashboard nötig.
+   Kontrolle: Worker → **Settings → Domains & Routes** zeigt beide Domains.
 5. www → ohne www: **Rules → Redirect Rules → Create** → Vorlage „Redirect from WWW to root“
    (301, Query-String beibehalten).
 
