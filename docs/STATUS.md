@@ -12,7 +12,7 @@ Stand: **2026-12-03** (Ende Session 1). Beim nächsten Start zuerst diese Datei 
 | Deploy Cloudflare Worker | ✅ läuft auf der `*.workers.dev`-Adresse (Git-Integration mit GitLab, Auto-Deploy von `main`) |
 | Turnstile (Spam-Schutz) | ⏳ noch nicht eingerichtet → DEPLOY.md Schritt B |
 | Domain → Cloudflare | ✅ Nameserver zeigen auf Cloudflare (geprüft 2026-12-03), Mail-Einträge (MX, SPF, DKIM, SRV, autoconfig) vorhanden |
-| Domain → Worker | ⏳ Custom Domains in `wrangler.jsonc` eingetragen (apex + www), werden beim Deploy von `main` angelegt; danach Redirect Rule www → apex (DEPLOY.md D5) |
+| Domain → Worker | ⏳ Custom Domains in `wrangler.jsonc` eingetragen (apex + www), werden beim Deploy von `main` angelegt; danach Redirect Rule www → apex (DEPLOY.md D5). Hinweis: Cloudflare baute anfangs noch vom alten Feature-Branch → Production branch in den Build-Einstellungen muss `main` sein |
 | Mailversand (Resend) | ⏳ nach Domain-Umzug → DEPLOY.md Schritt C. Bis dahin zeigt das Formular einen Mail-Fallback |
 | Vorhang-Intro | ⏸ in Produktion aus (`site.features.curtain`), Auftraggeber noch nicht überzeugt |
 
