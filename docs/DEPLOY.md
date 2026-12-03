@@ -1,6 +1,7 @@
 # Deploy – Schritt für Schritt (Cloudflare Workers + Static Assets)
 
-Stand 2026-12-03. Die Seite ist statisch (Astro → `dist/`); ein kleiner Worker (`worker/index.ts`)
+Stand 2026-12-04 – **alle Schritte A–D erledigt, Seite live auf https://sailing-circus.at.**
+Offen: D5 (www-Redirect), DMARC (D1), E (Analytics). Die Seite ist statisch (Astro → `dist/`); ein kleiner Worker (`worker/index.ts`)
 läuft nur für das Formular (`/api/proposal`) und die Ticket-Personalisierung (`/partner?for=…`).
 Konfiguration: `wrangler.jsonc`.
 
@@ -16,14 +17,14 @@ Reihenfolge: **A → B → C** bringt die Seite auf eine `*.workers.dev`-Adresse
 2. **GitLab** verbinden (Cloudflare kann GitLab direkt – ein GitHub-Mirror ist nicht nötig) →
    Repo `SimppleSimon/sailing-circus` wählen.
 3. Einstellungen:
-   | Feld | Wert |
-   |---|---|
-   | Project name | `sailing-circus` (muss zu `name` in `wrangler.jsonc` passen) |
-   | Production branch | `main` |
-   | Build command | `npm run build` |
-   | Deploy command | `npx wrangler deploy` |
-   | Non-production branch deploy command | `npx wrangler versions upload` |
-   | Root directory | `/` (leer lassen) |
+   | Feld                                 | Wert                                                         |
+   | ------------------------------------ | ------------------------------------------------------------ |
+   | Project name                         | `sailing-circus` (muss zu `name` in `wrangler.jsonc` passen) |
+   | Production branch                    | `main`                                                       |
+   | Build command                        | `npm run build`                                              |
+   | Deploy command                       | `npx wrangler deploy`                                        |
+   | Non-production branch deploy command | `npx wrangler versions upload`                               |
+   | Root directory                       | `/` (leer lassen)                                            |
 4. **Save and Deploy**. Erster Build dauert ~2–3 min. Danach ist die Seite unter
    `https://sailing-circus.<dein-subdomain>.workers.dev` erreichbar.
 5. Prüfen: Startseite, `/partner`, `/partner?for=test-charter` (zeigt „Test Charter GmbH“), `/impressum`.
@@ -39,26 +40,30 @@ Reihenfolge: **A → B → C** bringt die Seite auf eine `*.workers.dev`-Adresse
    - Widget mode: **Managed**
 2. Du bekommst **Site Key** (öffentlich) und **Secret Key** (geheim).
 3. Worker `sailing-circus` → **Settings**:
-   - **Build → Variables and secrets** → Add: `PUBLIC_TURNSTILE_SITE_KEY` = *Site Key*
+   - **Build → Variables and secrets** → Add: `PUBLIC_TURNSTILE_SITE_KEY` = _Site Key_
      (Build-Variable, weil der Key beim Bauen in die Seite geschrieben wird)
-   - **Variables and Secrets** (Runtime) → Add → Type **Secret**: `TURNSTILE_SECRET_KEY` = *Secret Key*
-4. **Deployments** → neuen Build auslösen (*Retry/Redeploy* oder einen Commit pushen).
+   - **Variables and Secrets** (Runtime) → Add → Type **Secret**: `TURNSTILE_SECRET_KEY` = _Secret Key_
+4. **Deployments** → neuen Build auslösen (_Retry/Redeploy_ oder einen Commit pushen).
 
 ## C. Mailversand: Resend (≈ 15 min, Free-Tier 3.000 Mails/Monat)
 
 1. https://resend.com → Konto anlegen → **Domains** → **Add Domain** → `sailing-circus.at`,
    Region **EU (Frankfurt)**.
-2. Resend zeigt DNS-Einträge (TXT für DKIM/SPF und ein MX auf der **Subdomain** `send.`).
-   Diese **betreffen nicht** die Mail-Zustellung an `contact@sailing-circus.at` (die läuft weiter
-   über den bisherigen Mail-Hoster; das MX von Resend liegt nur auf `send.sailing-circus.at`).
-   → Einträge dort anlegen, wo die DNS-Zone gerade liegt (Variomedia → Domain → DNS-Einstellungen),
-   bzw. nach Schritt D in Cloudflare. **Bestehende Einträge nicht ändern, nur ergänzen.**
-   Wenn schon ein SPF-TXT (`v=spf1 …`) auf der Hauptdomain existiert: **nicht** einen zweiten
-   anlegen – kurz melden, dann kombinieren wir.
-3. Nach „Verified“: **API Keys** → Create (Permission: *Sending access*, Domain `sailing-circus.at`).
-4. Worker → **Settings → Variables and Secrets** → Secret `RESEND_API_KEY` = Key.
+2. Resend zeigt DNS-Einträge: TXT `resend._domainkey` (DKIM) sowie zwei CNAMEs `send` und `rsend`
+   (Stand 2026-12: CNAMEs statt des früheren MX/TXT auf `send.`). In Cloudflare → DNS anlegen,
+   **DNS only**. Sie **betreffen nicht** die Mail-Zustellung an `contact@sailing-circus.at`
+   (MX + SPF der Hauptdomain bleiben bei Variomedia). **Bestehende Einträge nicht ändern, nur ergänzen.**
+3. Nach „Verified“: **API Keys** → Create (Permission: _Sending access_, Domain `sailing-circus.at`).
+4. Worker → **Settings → Variables and Secrets** (Runtime, _nicht_ Build) → Type **Secret**
+   `RESEND_API_KEY` = Key. Wirkt sofort, kein Build nötig.
    (Die Variablen `MAIL_TO`, `MAIL_FROM`, `SEND_CONFIRMATION` stehen schon in `wrangler.jsonc`.)
-5. Test: Formular auf der workers.dev-Adresse absenden → Mail in contact@sailing-circus.at.
+5. Test: Formular im Browser absenden → Mail in contact@sailing-circus.at. (Mit aktivem Turnstile
+   geht das nicht mehr per `curl` – der Worker lehnt Anfragen ohne Token mit `400 turnstile` ab.)
+
+**Fehlersuche Formular** – die Seite zeigt „Something went overboard“; der Grund steht in der
+API-Antwort (Browser-Devtools → Network → `/api/proposal`) bzw. Worker → Observability → Logs:
+`not_configured` = `RESEND_API_KEY` fehlt · `send_failed` = Resend lehnt ab (Domain nicht verifiziert?) ·
+`turnstile` = Token fehlt/ungültig · `invalid` = Pflichtfelder · `origin` = fremde Herkunft.
 
 ## D. Domain `sailing-circus.at` ⚠ E-Mail beachten (gemeinsam, mit Freigabe)
 
@@ -79,21 +84,27 @@ sie ist – nur die Nameserver zeigen dann auf Cloudflare.
 5. www → ohne www: **Rules → Redirect Rules → Create** → Vorlage „Redirect from WWW to root“
    (301, Query-String beibehalten).
 
-### D1. Soll-Zustand der DNS-Zone in Cloudflare (Stand Variomedia, 2026-12-03)
+### D1. DNS-Zone in Cloudflare (Stand 2026-12-04)
+
 Alle Einträge **DNS only (graue Wolke)**. Die Inhalte der DKIM-Einträge 1:1 aus Variomedia kopieren.
 
-| Typ | Name | Inhalt | Hinweis |
-|---|---|---|---|
-| MX | `@` | `mail.variomedia.de`, Priorität 10 | Postfach bleibt bei Variomedia |
-| TXT | `@` | `v=spf1 include:spf.variomedia.de ?all` | SPF, unverändert |
-| TXT | `vrmd-ed25519._domainkey` | `v=DKIM1; k=ed25519; p=…` | DKIM |
-| TXT | `vrmd-rsa._domainkey` | `v=DKIM1; k=rsa; p=…` | DKIM (langer Schlüssel) |
-| CNAME | `autoconfig` | `autoconfig.variomedia.de` | Mail-Client-Setup |
-| SRV | `_autodiscover._tcp` | 10 0 443 `autodiscover.variomedia.de` | Mail-Client-Setup |
-| SRV | `_caldavs._tcp` | 10 0 443 `dav.variomedia.de` | Kalender |
-| SRV | `_carddavs._tcp` | 10 0 443 `dav.variomedia.de` | Kontakte |
-| ~~A~~ | ~~`@`, `www` → 81.28.232.158~~ | **nicht übernehmen** | werden durch die Worker-Custom-Domain ersetzt |
-| ~~NS~~ | ~~ns1/ns2.variomedia.de~~ | **nicht übernehmen** | Cloudflare setzt eigene |
+| Typ    | Name                           | Inhalt                                  | Hinweis                                                       |
+| ------ | ------------------------------ | --------------------------------------- | ------------------------------------------------------------- |
+| MX     | `@`                            | `mail.variomedia.de`, Priorität 10      | Postfach bleibt bei Variomedia                                |
+| TXT    | `@`                            | `v=spf1 include:spf.variomedia.de ?all` | SPF, unverändert                                              |
+| TXT    | `vrmd-ed25519._domainkey`      | `v=DKIM1; k=ed25519; p=…`               | DKIM                                                          |
+| TXT    | `vrmd-rsa._domainkey`          | `v=DKIM1; k=rsa; p=…`                   | DKIM (langer Schlüssel)                                       |
+| CNAME  | `autoconfig`                   | `autoconfig.variomedia.de`              | Mail-Client-Setup                                             |
+| SRV    | `_autodiscover._tcp`           | 10 0 443 `autodiscover.variomedia.de`   | Mail-Client-Setup                                             |
+| SRV    | `_caldavs._tcp`                | 10 0 443 `dav.variomedia.de`            | Kalender                                                      |
+| SRV    | `_carddavs._tcp`               | 10 0 443 `dav.variomedia.de`            | Kontakte                                                      |
+| TXT    | `resend._domainkey`            | `p=MIGf…` (aus Resend)                  | Resend DKIM ✅                                                |
+| CNAME  | `send`                         | `send.forge.rmta.net`                   | Resend Versand ✅                                             |
+| CNAME  | `rsend`                        | `rsend-euw1.forge.rmta.net`             | Resend Versand ✅                                             |
+| TXT    | `_dmarc`                       | `v=DMARC1; p=none;`                     | **noch anlegen** (nur einer!)                                 |
+| A/AAAA | `@`, `www`                     | (automatisch, proxied)                  | von der Worker-Custom-Domain angelegt – nicht von Hand ändern |
+| ~~A~~  | ~~`@`, `www` → 81.28.232.158~~ | **nicht übernehmen**                    | alter Variomedia-Webspace                                     |
+| ~~NS~~ | ~~ns1/ns2.variomedia.de~~      | **nicht übernehmen**                    | Cloudflare setzt eigene                                       |
 
 Vor dem Nameserver-Wechsel: **DNSSEC bei Variomedia deaktivieren** (falls aktiv), sonst ist die
 Domain nach dem Wechsel nicht erreichbar. In Cloudflare kann DNSSEC danach neu aktiviert werden.
@@ -113,6 +124,7 @@ mit jeder Formularanfrage mit („Letter: …“).
 ---
 
 ## Lokal
+
 ```bash
 npm install
 npm run dev            # http://localhost:4321 (ohne Worker)
