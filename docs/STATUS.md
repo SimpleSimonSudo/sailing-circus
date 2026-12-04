@@ -22,15 +22,14 @@ bleibt bei Variomedia (Paket „Basic“ nicht kündigen).**
 
 ## Nächste Schritte (Reihenfolge)
 
-1. **Dashboard-Kleinigkeiten** (Auftraggeber, je 2 min):
-   - Redirect Rule `www` → ohne `www` (DEPLOY.md D5) – aktuell liefert `www` die Seite doppelt aus.
-   - DMARC-Eintrag `_dmarc` = `v=DMARC1; p=none;` (DEPLOY.md D1).
-   - Web Analytics aktivieren (DEPLOY.md E) → danach in `/datenschutz` prüfen, dass es erwähnt ist.
+1. **Web Analytics fertigstellen:** Token als Build-Variable `PUBLIC_CF_ANALYTICS_TOKEN` setzen,
+   neu bauen (DEPLOY.md E). www-Redirect, Always Use HTTPS und DMARC sind erledigt (2026-12-04).
 2. **Freigaben vom Auftraggeber einholen** (blockieren den offiziellen Launch):
    - Impressum-Daten: „Manuel Schneider, c/o Simon Schneider, Pappelweg 8, 86391 Stadtbergen“ ok?
      Kontakt nur per E-Mail (keine Telefonnummer). Danach `site.legal.draft = false` (entfernt Entwurfs-Banner).
    - Einwilligungstext im Formular (`src/content/en.ts` → `form.consent`).
-   - Datenschutz-Entwurf prüfen (`/datenschutz`) – Mail-Hoster **Variomedia** ergänzen.
+   - Datenschutz-Entwurf prüfen (`/datenschutz`) – Mail-Hoster **Variomedia** ergänzen; bei Web Analytics
+     erwähnen, dass das Skript von Cloudflare geladen wird (IP-Adresse wird dabei verarbeitet).
    - `worker/partners.json` mit echten Slugs/Firmennamen für die Briefe befüllen
      (Testeintrag `test-charter` dann entfernen).
 3. **Vor dem Launch:** `/design/` aus dem Produktions-Build nehmen (noch öffentlich erreichbar, noindex).
