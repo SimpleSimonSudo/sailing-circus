@@ -111,18 +111,11 @@ Domain nach dem Wechsel nicht erreichbar. In Cloudflare kann DNSSEC danach neu a
 
 ## E. Statistik: Cloudflare Web Analytics (cookielos)
 
-Die automatische Einbindung („automatic setup“) greift bei uns **nicht** (Seiten kommen aus dem
-Worker) – das Skript wird deshalb selbst eingebunden (`src/layouts/BaseLayout.astro`), sobald ein
-Token gesetzt ist. Kein Cookie-Banner nötig.
-
-1. Dashboard → **Analytics & Logs → Web Analytics** → Site `sailing-circus.at` → **Manage site**
-   → JS-Snippet anzeigen → den Wert von `"token": "…"` kopieren (öffentlich, kein Geheimnis).
-2. Worker → **Settings → Build → Variables**: `PUBLIC_CF_ANALYTICS_TOKEN` = Token.
-3. Neuen Build auslösen (Push oder Retry). Prüfen: im Browser Devtools → Network →
-   `beacon.min.js` wird geladen.
-
-Hinweis: Die Zahlen unter „Analytics & Logs → Traffic“ der Zone sind serverseitige Statistik
-(inkl. Bots) und laufen immer – das ist nicht Web Analytics.
+Dashboard → **Analytics & Logs → Web Analytics** → **Add a site** → `sailing-circus.at` →
+bei Zone auf Cloudflare: **Enable automatic setup**. Kein Code nötig, kein Cookie-Banner.
+✅ Aktiv seit 2026-12-04 – Cloudflare fügt `beacon.min.js` automatisch in die Seiten ein (funktioniert
+auch mit dem Worker). **Kein** zusätzliches Snippet einbauen, sonst wird doppelt gezählt.
+Hinweis: „Analytics & Logs → Traffic“ der Zone ist separate serverseitige Statistik (inkl. Bots).
 
 ## F. Partner-Links für die Briefe
 

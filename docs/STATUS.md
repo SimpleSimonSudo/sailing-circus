@@ -22,8 +22,8 @@ bleibt bei Variomedia (Paket „Basic“ nicht kündigen).**
 
 ## Nächste Schritte (Reihenfolge)
 
-1. **Web Analytics fertigstellen:** Token als Build-Variable `PUBLIC_CF_ANALYTICS_TOKEN` setzen,
-   neu bauen (DEPLOY.md E). www-Redirect, Always Use HTTPS und DMARC sind erledigt (2026-12-04).
+1. ✅ Erledigt 2026-12-04: www → Hauptdomain (Redirect Rule), Always Use HTTPS, DMARC (`p=none`),
+   Web Analytics (automatische Einbindung durch Cloudflare).
 2. **Freigaben vom Auftraggeber einholen** (blockieren den offiziellen Launch):
    - Impressum-Daten: „Manuel Schneider, c/o Simon Schneider, Pappelweg 8, 86391 Stadtbergen“ ok?
      Kontakt nur per E-Mail (keine Telefonnummer). Danach `site.legal.draft = false` (entfernt Entwurfs-Banner).
