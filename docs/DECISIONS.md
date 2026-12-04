@@ -89,3 +89,7 @@
   „Every stunt is real.“ entfernt. „For your brand“ nennt Brand-Film statt Sponsor-Cut (wie Option 1 auf Folie 9).
 - **Stunt-Bilder wieder KI**, passend zum Folientext: Ring zwischen den Masten, Fackel auf dem SUP, Clownin unter Wasser.
   Nur 1376 px → unbeschnitten nebeneinander (Desktop) bzw. untereinander (Handy), damit sie scharf bleiben.
+- **2026-12-04 (v2.3) 4k-Bilder:** Hero (`boats-aerial-ring`) aus `HeroBild_Close_4k.png` neu erzeugt (3200 px statt
+  1376 px, gleiches Motiv/gleicher Ausschnitt → Fokuspunkte bleiben). Erstes Stunts-Bild: statt der weiten
+  Boots-Ring-Totale (doppelte das Hero-Motiv) jetzt die **Luftartistin im Ring von oben** zwischen zwei Booten
+  (`aerial-hoop-above-boats`, 2560 px, KI). Die Totale ist ebenfalls in 4k neu erzeugt und bleibt als Reserve.

@@ -303,7 +303,7 @@ export const en = {
   alt: {
     hero: 'Two sailboats side by side on calm water at golden hour; between their masts an aerial artist hangs in a ring above the sea.',
     stunts: [
-      'Two sailboats sail side by side into the evening sun, an aerial artist in a ring rigged between their masts.',
+      'Seen from above: an aerial artist in a sequinned costume with black feather wings hangs in a hoop above the open sea, between two sailboats.',
       'A man on a paddle board holds a burning torch at dusk, towed by a sailboat.',
       'A clown in a striped costume swims under water among fish.',
     ],

@@ -21,10 +21,10 @@ const MAX = 3200;
 // "pptx:imageN.ext" = media embedded in the partnership presentation
 const MAP = {
   // --- AI concept visuals (marked "AI" in the presentation) ---
-  'ai/boats-aerial-ring.jpg':
-    'STILLS/magnific__image-type-cinematic-film-photographysubjectextrem__72192.png',
-  'ai/boats-aerial-ring-wide.jpg':
-    'STILLS/magnific__rotate-the-camera-to-the-front-wide-shot-far-away-__72193.png',
+  // hero + wide: 4k re-renders delivered 2026-12-04 (same motifs as the 1376 px originals)
+  'ai/boats-aerial-ring.jpg': 'STILLS/HeroBild_Close_4k.png',
+  'ai/boats-aerial-ring-wide.jpg': 'STILLS/HeroBild_4k.png',
+  'ai/aerial-hoop-above-boats.jpg': 'STILLS/magnific_text-to-image_eIiw9TWdqL (1).png',
   'ai/jugglers-on-bows.jpg': 'STILLS/magnific_po_LwmlReoswO.png',
   'ai/clown-fisheye-fist.jpg': 'STILLS/magnific_image-type-cinematic-film-still_BhiGhIwoQR.png',
   'ai/clown-pointing-deck.jpg': 'STILLS/magnific_image-type-cinematic-film-still_lJh57eRgv9.png',

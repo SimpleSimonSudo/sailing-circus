@@ -1,8 +1,8 @@
 # Image inventory
 
-Stand: 2026-12-03 · Originale: `Sailing_Circus_Pics/` (nicht im Git) + eingebettete Medien der
+Stand: 2026-12-04 · Originale: `Sailing_Circus_Pics/` (nicht im Git) + eingebettete Medien der
 Partnership-Präsentation (`.pptx`). Arbeitskopien: `src/assets/images/{ai,real,crew,work}/`,
-erzeugt mit `npm run images` (nur verkleinert auf max. 2560 px, **nie hochskaliert**).
+erzeugt mit `npm run images` (nur verkleinert auf max. 3200 px, **nie hochskaliert**).
 
 **Echt/KI:** „KI“ = in der Präsentation mit „AI“ markiert bzw. Generator-Datei (`magnific_*`,
 1376×768-PNG). „KI?“ = sehr wahrscheinlich KI, Bestätigung offen.
@@ -11,8 +11,9 @@ erzeugt mit `npm run images` (nur verkleinert auf max. 2560 px, **nie hochskalie
 
 | Arbeitskopie (`ai/…`)     | Original                                                   | Original-px | Motiv                                                   | Stimmung | Einsatz (Vorschlag)                                                     |
 | ------------------------- | ---------------------------------------------------------- | ----------- | ------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
-| boats-aerial-ring         | `magnific__…subjectextrem__72192.png`                      | 1376×768    | Zwei Boote, Artistin im Luftring dazwischen, Abendlicht | hell     | **Hero** (Desktop top). ⚠ nur 1376 px breit → auf >1440 px leicht weich |
-| boats-aerial-ring-wide    | `magnific__rotate-the-camera…72193.png`                    | 1376×768    | dasselbe, weit, Gegenlicht                              | hell     | „Your boats as the stage“                                               |
+| boats-aerial-ring         | `HeroBild_Close_4k.png` (seit 2026-12-04; vorher `…72192.png`) | 5504×3072 | Zwei Boote, Artistin im Luftring dazwischen, Abendlicht | hell     | **Hero** – Arbeitskopie 3200 px, jetzt auch auf großen Screens scharf   |
+| boats-aerial-ring-wide    | `HeroBild_4k.png` (seit 2026-12-04; vorher `…72193.png`)   | 5504×3072   | dasselbe, weit, Gegenlicht                              | hell     | Reserve (war erstes Stunts-Bild; doppelte das Hero-Motiv)               |
+| aerial-hoop-above-boats   | `magnific_text-to-image_eIiw9TWdqL (1).png`                | 2560×1440   | Luftartistin (Federflügel) im Ring von oben, zwei Boote | blau     | **Stunts** (erstes Bild, „hang from the masts“)                          |
 | jugglers-on-bows          | `magnific_po_LwmlReoswO.png`                               | 2048×1152   | Zwei Jongleure auf zwei Bugspitzen, Sonnenuntergang     | warm     | **Finale / Kontakt**, Hero-Alternative                                  |
 | jugglers-on-bows-alt      | `magnific_…iG1R1093uK.png`                                 | 2048×1152   | Variante desselben Motivs                               | warm     | Reserve / OG-Bild                                                       |
 | clown-fisheye-fist        | `magnific_…film-still_BhiGhIwoQR.png` (+ `_dark`-Variante) | 2048×1152   | Clownin, Faust in Fisheye-Kamera, Deck                  | hell     | **Behind the curtain** (Vollbild)                                       |

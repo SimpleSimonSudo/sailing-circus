@@ -16,7 +16,7 @@ import type { Dict } from '../content/en';
 import { site } from '../content/site';
 
 import heroImg from '../assets/images/ai/boats-aerial-ring.jpg';
-import ringWide from '../assets/images/ai/boats-aerial-ring-wide.jpg';
+import hoopAbove from '../assets/images/ai/aerial-hoop-above-boats.jpg';
 import torchSup from '../assets/images/ai/fire-torch-sup.jpg';
 import underwater from '../assets/images/ai/clown-underwater-fish.jpg';
 import hippie from '../assets/images/ai/hippie-boat-yachts.jpg';
@@ -82,9 +82,9 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
           </p>
         </header>
       </div>
-      <!-- masts · fire on a surfboard · under water: 3 uncropped AI stills (1376 px → shown ≤ 1/3 width) -->
+      <!-- masts · fire on a surfboard · under water: 3 uncropped AI stills (shown ≤ 1/3 width) -->
       <div class="wrap stunts">
-        {[ringWide, torchSup, underwater].map((src, i) => (
+        {[hoopAbove, torchSup, underwater].map((src, i) => (
           <Photo
             class="reveal"
             src={src}

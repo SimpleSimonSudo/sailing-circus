@@ -298,7 +298,7 @@ export const de: Dict = {
   alt: {
     hero: 'Zwei Segelboote liegen im goldenen Abendlicht nebeneinander auf ruhigem Wasser; zwischen ihren Masten hängt eine Luftartistin in einem Ring über dem Meer.',
     stunts: [
-      'Zwei Segelboote segeln Seite an Seite in die Abendsonne, zwischen ihren Masten eine Luftartistin im Ring.',
+      'Von oben gesehen: Eine Luftartistin im Paillettenkostüm mit schwarzen Federflügeln hängt in einem Ring über dem offenen Meer, zwischen zwei Segelbooten.',
       'Ein Mann auf einem Paddleboard hält in der Dämmerung eine brennende Fackel, gezogen von einem Segelboot.',
       'Eine Clownin im gestreiften Kostüm schwimmt unter Wasser zwischen Fischen.',
     ],
