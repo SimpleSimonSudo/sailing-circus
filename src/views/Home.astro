@@ -17,9 +17,8 @@ import { site } from '../content/site';
 
 import heroImg from '../assets/images/ai/boats-aerial-ring.jpg';
 import hoopAbove from '../assets/images/real/fire-hoop-from-above.jpg';
-import acroSup from '../assets/images/ai/acro-sup-sailboat.jpg';
 import shoulderStand from '../assets/images/real/acro-shoulder-stand-sails.jpg';
-import torchSup from '../assets/images/ai/fire-torch-sup.jpg';
+import hoopPortrait from '../assets/images/real/fire-hoop-portrait.jpg';
 import hippie from '../assets/images/ai/hippie-boat-yachts.jpg';
 import torchNight from '../assets/images/ai/clowns-torch-night.jpg';
 import underwaterJuggling from '../assets/images/ai/clown-underwater-juggling.jpg';
@@ -38,12 +37,6 @@ interface Props {
 }
 const { t } = Astro.props;
 
-const stunts = [
-  { src: hoopAbove, ai: false, focus: '45% 50%' },
-  { src: acroSup, ai: true, focus: '62% 60%' },
-  { src: shoulderStand, ai: false, focus: '22% 50%' },
-  { src: torchSup, ai: true, focus: '65% 50%' },
-];
 const scenes = [
   { src: hippie, focus: '50% 55%' },
   { src: torchNight, focus: '50% 45%' },
@@ -85,21 +78,36 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
           <h2 id="film-h">{t.film.title}</h2>
           <p class="lead">{t.film.text}</p>
         </header>
-        <div class="stunts">
-          {stunts.map((s, i) => (
-            <Photo
-              class="reveal"
-              src={s.src}
-              alt={t.alt.stunts[i]}
-              ai={s.ai}
-              focus={s.focus}
-              aspect="4 / 5"
-              sizes="(min-width: 64rem) 25vw, 50vw"
-            />
-          ))}
+      </div>
+      <!-- three real photos, each at full size and uncropped (v2.1) -->
+      <div class="stunts">
+        <Photo
+          class="stunts__a reveal"
+          src={hoopAbove}
+          alt={t.alt.stunts[0]}
+          sizes="100vw"
+          quality={90}
+        />
+        <Photo
+          class="stunts__b reveal"
+          src={shoulderStand}
+          alt={t.alt.stunts[1]}
+          focus="24% 50%"
+          sizes="100vw"
+          quality={90}
+        />
+        <div class="wrap stunts__pair">
+          <Photo
+            class="stunts__c reveal"
+            src={hoopPortrait}
+            alt={t.alt.stunts[2]}
+            sizes="(min-width: 56rem) 40vw, 100vw"
+            quality={90}
+          />
+          <p class="claim reveal">{t.film.claim}</p>
         </div>
-        <p class="claim reveal">{t.film.claim}</p>
-
+      </div>
+      <div class="wrap">
         <header class="head head--small reveal">
           <h3>{t.film.storyTitle}</h3>
           <p>{t.film.storyText}</p>
@@ -365,17 +373,33 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
   /* ---------- film ---------- */
   .stunts {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
     gap: var(--s-2);
   }
-  @media (min-width: 64rem) {
+  /* phones: the panorama gets a little more height, centred on the acrobat */
+  .stunts :global(.stunts__b .photo__frame) {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 40rem) {
+    .stunts :global(.stunts__b .photo__frame) {
+      aspect-ratio: auto;
+    }
+  }
+  .stunts__pair {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+    margin-top: var(--s-6);
+  }
+  @media (min-width: 56rem) {
     .stunts {
-      grid-template-columns: repeat(4, 1fr);
       gap: var(--s-3);
+    }
+    .stunts__pair {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--s-8);
     }
   }
   .claim {
-    margin-top: var(--s-7);
     font-family: var(--f-display);
     font-size: var(--t-3xl);
     font-style: italic;

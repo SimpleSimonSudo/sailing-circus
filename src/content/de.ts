@@ -275,9 +275,8 @@ export const de: Dict = {
     hero: 'Zwei Segelboote liegen im goldenen Abendlicht nebeneinander auf ruhigem Wasser; zwischen ihren Masten hängt eine Luftartistin in einem Ring über dem Meer.',
     stunts: [
       'Eine Feuerartistin von oben, sie lässt nachts einen brennenden Reifen kreisen.',
-      'Zwei Akrobaten balancieren auf einem Stand-up-Paddleboard vor einem ankernden Segelboot.',
       'Ein Akrobat steht zwischen weißen Sonnensegeln auf den Schultern seines Partners, die Arme erhoben.',
-      'Ein Mann auf einem Paddleboard hält in der Dämmerung eine brennende Fackel, gezogen von einem Segelboot.',
+      'Eine Artistin schwingt einen Feuerreifen in einem hellen Bogen durch die Nacht.',
     ],
     scenes: [
       'Clowns auf einem verwitterten Segelboot, das zwischen großen weißen Luxusyachten festgemacht hat.',

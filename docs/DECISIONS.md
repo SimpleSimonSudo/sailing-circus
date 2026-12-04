@@ -77,3 +77,7 @@
   Personalisierung entfällt damit; `partners.json` bleibt nur für das versteckte Formularfeld.
 - Texte: Headlines tragen, max. 1–2 Sätze, keine Floskeln. Filmlänge bleibt „around 15 minutes“
   (V2-Folie sagt noch 15–20).
+- **2026-12-04 (v2.1) Stunts:** Statt vier beschnittener Kacheln jetzt **drei echte Fotos**, jedes groß und
+  unbeschnitten (Feuer-Hoop von oben randlos 3:2, Schulterstand randlos als Panorama, Feuer-Hoop hoch neben
+  „Every stunt is real.“), WebP-Qualität 90. Raus: Acro-SUP (Auftraggeber) und Fackel-SUP (KI, nur 1376 px,
+  zu weich für Vollbreite). Nebeneffekt: Unter „Every stunt is real.“ stehen jetzt nur echte Bilder.

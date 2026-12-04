@@ -270,9 +270,8 @@ export const en = {
     hero: 'Two sailboats side by side on calm water at golden hour; between their masts an aerial artist hangs in a ring above the sea.',
     stunts: [
       'A fire artist seen from above, spinning a burning hoop at night.',
-      'Two acrobats balance on a stand-up paddle board in front of an anchored sailboat.',
       'An acrobat stands on a partner’s shoulders between white sun sails, arms raised.',
-      'A man on a paddle board holds a burning torch at dusk, towed by a sailboat.',
+      'A performer swings a fire hoop in a bright arc against the night.',
     ],
     scenes: [
       'Clowns on a weathered sailboat moored between large white luxury yachts.',
