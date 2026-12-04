@@ -167,6 +167,21 @@ export const en = {
         ],
       },
     ],
+    // third, smaller ticket for brands without boats (site.features.supplierTicket)
+    supplier: {
+      no: '0003',
+      kicker: 'For brands without boats',
+      name: 'Crew partner',
+      sub: 'Gear, props or support',
+      text: 'Rigging and sailing gear, fire and juggling props, camera equipment – or support of another kind. Come on board with what you do best, and we will put together a package that fits your contribution.',
+      perks: [
+        'Your gear in real use on board – in photos and footage from the shoot',
+        'Name in the end titles',
+        `Exposure through the crew's and artists' social channels (${site.reach.followers} followers)`,
+        'Exposure at our own screenings of the film',
+      ],
+      cta: "Let's talk",
+    },
     ticketCta: 'Request the proposal',
     safeTitle: 'Safe hands on board',
     safeLead: 'Your boats come back the way they left.',
@@ -242,7 +257,7 @@ export const en = {
     ],
     message: 'Message',
     consent:
-      "I'd like to receive the partnership proposal and be contacted about The Sailing Circus by email. I can withdraw this at any time.",
+      "I'd like to receive the partnership proposal and be contacted about The Sailing Circus by email. I understand that I can withdraw my consent at any time.",
     privacyHint: 'Details in our',
     privacyLink: 'privacy policy',
     submit: 'Send me the proposal',

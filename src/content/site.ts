@@ -73,14 +73,14 @@ export const site = {
     purpose:
       'Informationen über das Filmprojekt „The Sailing Circus“ und Anbahnung von Partnerschaften.',
     // shows a visible "draft" banner on the legal pages until reviewed
-    draft: true,
+    draft: false,
   },
 
   features: {
     // Curtain intro on the home page – off until a variant is approved (see /design)
     curtain: false,
-    // third ticket "Crew partner / Supplier" – awaiting approval
-    supplierTicket: false,
+    // third ticket "Crew partner" for brands without boats (approved 2026-12-04)
+    supplierTicket: true,
   },
 
   videos: {
