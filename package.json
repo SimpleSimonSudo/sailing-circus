@@ -17,7 +17,8 @@
     "shots": "node scripts/screenshots.mjs",
     "check:worker": "tsc -p worker",
     "dev:worker": "astro build && wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "shots:hero": "node scripts/hero-shots.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

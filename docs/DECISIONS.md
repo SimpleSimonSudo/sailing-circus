@@ -95,3 +95,8 @@
   (`aerial-hoop-above-boats`, 2560 px, KI). Die Totale ist ebenfalls in 4k neu erzeugt und bleibt als Reserve.
 - **2026-12-04 (v2.4) Narrated scenes:** Unterwasser-Jongleur durch **Truppe im Schlauchboot am Strand**
   (`clowns-dinghy-beach`) ersetzt – sonst zwei tauchende Clowns übereinander (Stunts + Scenes). Auftraggeber.
+- **2026-12-04 (v2.5) Hero-Titel frei vom Motiv:** Ring-Icon über dem Titel im Hero entfernt (Nav/Footer behalten es),
+  Titelgröße zusätzlich an die Viewport-Höhe gekoppelt (`min(…vw, 9svh)`), oberer Abstand leicht reduziert.
+  Gemessen mit `npm run shots:hero` (Titelunterkante vs. Oberkante Ring inkl. Ken-Burns-Zoom): vorher bei
+  1280×720 **37 px Überlappung**, bei 1440×900 nur 21 px Luft; jetzt ≥ 88 px auf allen Viewports (360 px – 2560 px).
+  Auftraggeber: „Titel genau über dem zentralen Motiv“.

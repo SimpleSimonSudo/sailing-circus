@@ -71,7 +71,7 @@ widths.push(image.width);
       {ai && <span class="ai-label">{t.ui.aiLabel}</span>}
       <div class="hero__content">
         <p class="hero__kicker">{site.production}</p>
-        <Wordmark as="h1" class="hero__title" />
+        <Wordmark as="h1" class="hero__title" mark={false} />
         <p class="hero__tagline">{t.meta.tagline}</p>
         <p class="hero__meta">
           <span>{t.hero.shooting}</span>
@@ -198,7 +198,7 @@ widths.push(image.width);
     justify-items: center;
     grid-template-rows: auto auto 1fr auto auto auto;
     gap: var(--s-5);
-    padding: calc(5.5rem + env(safe-area-inset-top)) var(--gutter)
+    padding: calc(clamp(4.5rem, 9svh, 5.5rem) + env(safe-area-inset-top)) var(--gutter)
       calc(var(--s-7) + env(safe-area-inset-bottom));
     text-align: center;
   }
@@ -211,13 +211,13 @@ widths.push(image.width);
   }
   .hero__content :global(.wordmark.hero__title) {
     --wm-accent: var(--c-gold);
-    /* sits in the sky, leaves the ring between the boats visible */
-    font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.6rem);
+    /* Sits in the sky, clear of the artist in the ring (≈ 46–56 % of the image height).
+       Capped by viewport height too, so short laptop screens (1280×720) keep the ring free. */
+    font-size: clamp(2.5rem, min(1.2rem + 4.6vw, 9svh), 5.6rem);
     text-shadow: 0 2px 30px rgb(15 13 11 / 0.35);
-    margin-top: clamp(-1rem, 1vh, 1rem);
   }
   .hero__content > .hero__kicker {
-    margin-bottom: calc(-1 * var(--s-3));
+    margin-bottom: calc(-1 * var(--s-2));
   }
   .hero__tagline {
     align-self: end;
