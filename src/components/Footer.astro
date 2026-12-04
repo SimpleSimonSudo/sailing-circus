@@ -7,10 +7,9 @@ import { altLangPath } from '../content/i18n';
 
 interface Props {
   t: Dict;
-  base?: string;
   langSwitch?: boolean;
 }
-const { t, base = '/', langSwitch = false } = Astro.props;
+const { t, langSwitch = false } = Astro.props;
 const altHref = langSwitch ? altLangPath(Astro.url.pathname) : null;
 const altLang = t.lang === 'de' ? 'en' : 'de';
 const year = new Date().getFullYear();
@@ -25,17 +24,6 @@ const year = new Date().getFullYear();
       <p class="foot__tag">{t.meta.tagline}</p>
       <p class="foot__prod">{site.production}</p>
     </div>
-    <nav class="foot__col" aria-label={t.nav.programme}>
-      <ol>
-        {t.nav.acts.map((a) => (
-          <li>
-            <a href={`${base}#${a.id}`}>
-              <span>{a.num}</span> {a.label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
     <div class="foot__col">
       <p class="foot__h">{t.footer.contact}</p>
       <p>
@@ -54,9 +42,6 @@ const year = new Date().getFullYear();
       </ul>
       <p class="foot__h">{t.footer.info}</p>
       <ul>
-        <li>
-          <a href={`${t.base}/partner/`}>{t.footer.partner}</a>
-        </li>
         <li>
           <a href="/impressum/">{t.footer.legal}</a>
         </li>
@@ -99,7 +84,7 @@ const year = new Date().getFullYear();
   }
   @media (min-width: 52rem) {
     .foot__grid {
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr;
     }
   }
   .foot__brand {

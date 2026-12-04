@@ -2,7 +2,9 @@
  * The Sailing Circus – Cloudflare Worker (runs only for /api/* and /partner,
  * everything else is served directly from static assets).
  *
- * 1. GET /partner?for=<slug>  → personalised ticket ("ADMIT ONE — <Company>")
+ * 1. GET /partner → 301 to /#partner (page merged into the home page, v2).
+ *    The slug whitelist (partners.json) is kept for the form's `for` field.
+ * (old) GET /partner?for=<slug>  → personalised ticket ("ADMIT ONE — <Company>")
  *    - slug must be in partners.json (whitelist); text is inserted as escaped
  *      text via HTMLRewriter – never raw URL input.
  *    - personalised variants get `X-Robots-Tag: noindex`.
@@ -51,48 +53,17 @@ export default {
 
     if (url.pathname === '/api/proposal') return handleProposal(request, env, url);
 
+    // v2 (Dec 2026): /partner is merged into the home page; old links + QR codes keep working
     if (/^\/(de\/)?partner\/?$/.test(url.pathname)) {
-      return handlePartner(request, env, url);
+      const de = url.pathname.startsWith('/de/');
+      return withHeaders(
+        Response.redirect(new URL(de ? '/de/#partner' : '/#partner', url.origin).href, 301),
+      );
     }
 
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;
-
-// ---------------------------------------------------------------------------
-// /partner personalisation
-// ---------------------------------------------------------------------------
-async function handlePartner(request: Request, env: Env, url: URL): Promise<Response> {
-  const slugParam = url.searchParams.get('for');
-  const de = url.pathname.startsWith('/de/');
-  const assetUrl = new URL(de ? '/de/partner/' : '/partner/', url.origin);
-  const asset = await env.ASSETS.fetch(new Request(assetUrl, { headers: request.headers }));
-  if (!slugParam) return withHeaders(asset);
-
-  const name = partnerName(slugParam.toLowerCase());
-  const extra = { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'private, max-age=0' };
-  if (!name || !asset.ok) return withHeaders(asset, extra);
-
-  const slug = slugParam.toLowerCase();
-  const rewritten = new HTMLRewriter()
-    .on('[data-admit-name]', {
-      element(el) {
-        el.setInnerContent(name); // escaped as text
-      },
-    })
-    .on('input[data-for-slug]', {
-      element(el) {
-        el.setAttribute('value', slug);
-      },
-    })
-    .on('head', {
-      element(el) {
-        el.append('<meta name="robots" content="noindex">', { html: true });
-      },
-    })
-    .transform(asset);
-  return withHeaders(rewritten, extra);
-}
 
 // ---------------------------------------------------------------------------
 // /api/proposal

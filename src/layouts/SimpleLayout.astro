@@ -13,11 +13,10 @@ interface Props {
 }
 const { title, description, noindex = false, lang = 'en', draft = false } = Astro.props;
 const t = dicts[lang];
-const home = `${t.base}/`;
 ---
 
 <BaseLayout title={title} description={description} noindex={noindex} lang={lang}>
-  <Nav t={t} base={home} ctaHref={`${t.base}/partner/#proposal`} overHero={false} />
+  <Nav t={t} ctaHref={`${t.base}/#partner`} overHero={false} />
   <main id="main" class="simple">
     <div class="wrap simple__inner">
       {draft && (
@@ -28,7 +27,7 @@ const home = `${t.base}/`;
       <slot />
     </div>
   </main>
-  <Footer t={t} base={home} />
+  <Footer t={t} />
 </BaseLayout>
 
 <style>

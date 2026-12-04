@@ -41,7 +41,7 @@ export const site = {
   },
 
   crew: {
-    skippers: 3,
+    skippers: 2, // V2 deck (2026-12-04)
     artists: 3,
     directors: 1,
     screenwriters: 1,
@@ -79,7 +79,7 @@ export const site = {
   features: {
     // Curtain intro on the home page – off until a variant is approved (see /design)
     curtain: false,
-    // third ticket "Crew partner" for brands without boats (approved 2026-12-04)
+    // "No boats?" line under the tickets for brands without boats
     supplierTicket: true,
   },
 

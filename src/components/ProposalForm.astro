@@ -74,31 +74,7 @@ const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(t.fina
       />
       <p class="field__error" id="pf-email-err" aria-live="polite"></p>
     </div>
-    <div class="field">
-      <label for="pf-role">
-        {f.role} <span class="field__opt">({f.optional})</span>
-      </label>
-      <input
-        id="pf-role"
-        name="role"
-        type="text"
-        autocomplete="organization-title"
-        maxlength="120"
-      />
-    </div>
   </div>
-
-  <fieldset class="field field--choices">
-    <legend>{f.interest}</legend>
-    <div class="choices">
-      {f.interests.map((o, i) => (
-        <label class="choice">
-          <input type="radio" name="interest" value={o.value} checked={i === 0} />
-          <span>{o.label}</span>
-        </label>
-      ))}
-    </div>
-  </fieldset>
 
   <div class="field">
     <label for="pf-msg">
@@ -143,7 +119,7 @@ const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(t.fina
 
 <div class="pform-success" data-success hidden tabindex="-1">
   <p class="pform-success__stamp" aria-hidden="true">
-    {t.aboard.admit}
+    {t.tickets.admit}
   </p>
   <h3>{f.successTitle}</h3>
   <p>{f.successText}</p>
@@ -161,16 +137,6 @@ const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(t.fina
       email: form.dataset.msgEmail!,
       consent: form.dataset.msgConsent!,
     };
-
-    // preselect interest from ticket buttons (e.g. data-interest="boats")
-    document.querySelectorAll<HTMLElement>('[data-interest]').forEach((el) =>
-      el.addEventListener('click', () => {
-        const r = form.querySelector<HTMLInputElement>(
-          `input[name="interest"][value="${el.dataset.interest}"]`,
-        );
-        if (r) r.checked = true;
-      }),
-    );
 
     const errorFor = (input: HTMLInputElement) => {
       if (input.validity.valueMissing)

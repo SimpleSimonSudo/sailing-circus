@@ -13,11 +13,11 @@ interface Props {
   ctaHref?: string;
 }
 const { t, ctaHref = '#proposal' } = Astro.props;
-const a = t.aboard;
+const a = t.tickets;
 ---
 
 <div class="tickets">
-  {a.tickets.map((tk, i) => (
+  {a.options.map((tk, i) => (
     <article
       class:list={['ticket', { 'ticket--main': i === 0 }]}
       aria-labelledby={`ticket-${tk.no}`}
@@ -27,7 +27,9 @@ const a = t.aboard;
           {a.admit} — <span data-admit-name>{a.you}</span>
         </p>
         <h3 class="ticket__name" id={`ticket-${tk.no}`}>
-          <span class="ticket__opt">Option {i + 1}</span>
+          <span class="ticket__opt">
+            {t.ui.option} {i + 1}
+          </span>
           {tk.name}
         </h3>
         <p class="ticket__sub">{tk.sub}</p>
@@ -36,9 +38,6 @@ const a = t.aboard;
             <li>{p}</li>
           ))}
         </ul>
-        <a class:list={['btn', { 'btn--ghost': i !== 0 }]} href={ctaHref} data-interest="boats">
-          {a.ticketCta}
-        </a>
       </div>
       <div class="ticket__stub" aria-hidden="true">
         <RingMark size={38} class="ticket__stamp" />
@@ -50,38 +49,10 @@ const a = t.aboard;
     </article>
   ))}
   {site.features.supplierTicket && (
-    <article class="ticket ticket--small" aria-labelledby={`ticket-${a.supplier.no}`}>
-      <div class="ticket__main ticket__main--split">
-        <div class="ticket__head">
-          <p class="ticket__admit">
-            {a.admit} — <span data-admit-name>{a.you}</span>
-          </p>
-          <h3 class="ticket__name" id={`ticket-${a.supplier.no}`}>
-            <span class="ticket__opt">{a.supplier.kicker}</span>
-            {a.supplier.name}
-          </h3>
-          <p class="ticket__sub">{a.supplier.sub}</p>
-          <p class="ticket__text">{a.supplier.text}</p>
-        </div>
-        <div class="ticket__body">
-          <ul class="ticket__perks">
-            {a.supplier.perks.map((p) => (
-              <li>{p}</li>
-            ))}
-          </ul>
-          <a class="btn btn--ghost" href={ctaHref} data-interest="gear">
-            {a.supplier.cta}
-          </a>
-        </div>
-      </div>
-      <div class="ticket__stub" aria-hidden="true">
-        <RingMark size={38} class="ticket__stamp" />
-        <span class="ticket__k">{a.departure}</span>
-        <span class="ticket__date">{site.shoot.ticketDate}</span>
-        <span class="ticket__serial">Nº {a.supplier.no}</span>
-        <span class="ticket__brand">The Sailing Circus</span>
-      </div>
-    </article>
+    <p class="supplier">
+      <strong>{a.supplier.name}</strong> <span>{a.supplier.text}</span>{' '}
+      <a href={ctaHref}>{a.supplier.cta} →</a>
+    </p>
   )}
 </div>
 
@@ -172,21 +143,21 @@ const a = t.aboard;
     border: 1.5px solid var(--c-red);
     border-radius: 50%;
   }
-  /* third ticket: full width, quieter */
-  .ticket--small {
+  .supplier {
     grid-column: 1 / -1;
-  }
-  .ticket__text {
-    font-size: var(--t-sm);
-    line-height: 1.6;
+    margin: 0;
+    padding: var(--s-4) 0 0;
+    font-size: var(--t-base);
     color: var(--c-ink-soft);
-    max-width: 34rem;
   }
-  .ticket__head,
-  .ticket__body {
-    display: grid;
-    gap: var(--s-3);
-    align-content: start;
+  .supplier strong {
+    font-family: var(--f-display);
+    font-size: var(--t-lg);
+    color: var(--c-ink);
+  }
+  .supplier a {
+    font-weight: 700;
+    white-space: nowrap;
   }
   .ticket .btn {
     justify-self: start;
@@ -262,18 +233,6 @@ const a = t.aboard;
   @media (min-width: 64rem) {
     .ticket {
       grid-template-columns: 1fr 8.5rem;
-    }
-    .ticket__main--split {
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--s-6);
-    }
-    .ticket__main--split .ticket__perks {
-      margin-top: 0;
-      border-top: 0;
-      padding-top: 0;
-    }
-    .ticket__main--split .ticket__body {
-      padding-top: calc(var(--t-xs) * 1.6 + var(--s-3));
     }
     .ticket__stub {
       grid-template-columns: 1fr;

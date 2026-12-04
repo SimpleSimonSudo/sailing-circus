@@ -60,3 +60,20 @@
 - Worker: `/de/partner` personalisiert ebenfalls; No-JS-Redirect nach Sprache (`/de/thank-you/`).
 - **`/design/` nicht mehr im Produktions-Build** (`scripts/strip-design.mjs`); OG-Bilder jetzt mit `npm run dev` rendern.
 - Instagram + Portfolio von Manu im Footer und an seiner Bio-Karte.
+
+## 2026-12-04 – v2 nach Feedback von Manu („zu viel, kürzer, mehr Sponsor-Benefit, GAIL“)
+
+- **Eine einzige Scroll-Seite** (EN `/`, DE `/de/`): Hero (1 Button) → Film → Ihre Boote als Bühne →
+  **Ihre Kampagne** (Brand-Film 60–90 s, Social, Fotos, gemeinsam entwickelt) → **Reichweite** (300+ Städte,
+  7k+, TV/Streaming, Social-Zeitstrahl) → 2 Tickets → Safe hands → Team + Arbeiten → Reise (4 Schritte) → Finale + Formular.
+- Inhalte aus **Partnership Proposal V2** (`slide_decs/`): Brand-Film ersetzt Sponsor-Cut in Option 1;
+  neu: Kampagnen-Block, Social-Media-Phasen, „Beyond festivals“ (Red Bull TV, ServusTV).
+  Zwei neue KI-Bilder: `brand-sail-handstand.jpg`, `phone-filming-juggler.jpg`.
+- **2 Skipper** (Auftraggeber; Folie „Safe hands“ sagte noch drei).
+- Navigation nur Wortmarke + Sprache + CTA (keine 7 Akte, kein Burger). Tickets ohne Buttons,
+  „No boats?“ als eine Zeile statt drittem Ticket. Formular ohne Rolle und Interesse.
+- Zeitplan: 4 Schritte statt Gantt mit 16 Zeilen; Festivals als eine Zeile unter den Kennzahlen.
+- **`/partner` → 301 auf `/#partner`** (bzw. `/de/#partner`), alte Links und QR-Codes funktionieren weiter.
+  Personalisierung entfällt damit; `partners.json` bleibt nur für das versteckte Formularfeld.
+- Texte: Headlines tragen, max. 1–2 Sätze, keine Floskeln. Filmlänge bleibt „around 15 minutes“
+  (V2-Folie sagt noch 15–20).

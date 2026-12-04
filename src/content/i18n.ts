@@ -8,11 +8,11 @@ import { de } from './de';
 export const dicts: Record<'en' | 'de', Dict> = { en, de };
 
 /** English paths (with trailing slash) that also exist under /de/ */
-export const BILINGUAL = ['/', '/partner/', '/thank-you/', '/thank-you/error/'];
+export const BILINGUAL = ['/', '/thank-you/', '/thank-you/error/'];
 
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 
-/** path without the /de prefix, e.g. "/de/partner/" → "/partner/" */
+/** path without the /de prefix, e.g. "/de/thank-you/" → "/thank-you/" */
 export function enPath(path: string): string {
   const p = norm(path);
   return p === '/de/' ? '/' : p.startsWith('/de/') ? p.slice(3) : p;

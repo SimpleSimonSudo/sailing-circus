@@ -29,10 +29,15 @@ bleibt bei Variomedia (Paket „Basic“ nicht kündigen).**
   hreflang + x-default, DE-OG-Bilder, Sitemap mit DE, Worker für `/de/partner` + DE-Redirects.
 - `/design/` aus dem Produktions-Build entfernt. Instagram/Portfolio im Footer.
 
+## v2 (2026-12-04, nach Manus Feedback)
+
+Startseite komplett neu: eine Seite, kurz, Sponsor-Benefit im Zentrum. `/partner` leitet auf `/#partner` um.
+Details: DECISIONS.md „v2 nach Feedback von Manu“. Inhalte aus `slide_decs/…_V2.pptx`.
+
 ## Nächste Schritte (Reihenfolge)
 
-1. Auftraggeber liest die DE-Texte gegen (`src/content/de.ts` bzw. https://sailing-circus.at/de/).
-2. **Phase 3b – HR + IT:** zuerst nur `/hr/partner/` und `/it/partner/` (Charterfirmen). Dafür `hr.ts`/`it.ts`
+1. Manu + Auftraggeber schauen v2 am Handy an; Texte gegenlesen (`src/content/en.ts`, `de.ts`).
+2. **Phase 3b – HR + IT:** komplette Seite `/hr/` und `/it/` (v2 ist kurz genug). Dafür `hr.ts`/`it.ts`
    als `Dict`, Locales in `astro.config.mjs`, Worker-Routen + `run_worker_first`, Rechtstexte bleiben DE.
    Die Übersetzungen sollte idealerweise eine Muttersprachlerin oder ein Muttersprachler gegenlesen.
 3. Phase 4 (`/press`), Phase 5 (Feinschliff): CSS inline, Font-Fallback-Metriken, CSP, Lighthouse ≥ 95,

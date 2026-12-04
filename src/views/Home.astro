@@ -1,154 +1,71 @@
 ---
+/**
+ * v2 home page (Dec 2026): one scroll, headlines carry, sponsor benefit first.
+ * Film → Your boats → Your campaign → Reach → Tickets → Safe hands → Team → Voyage → Finale.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Photo from '../components/Photo.astro';
 import Tickets from '../components/Tickets.astro';
 import SafeHands from '../components/SafeHands.astro';
-import Timeline from '../components/Timeline.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 import ProposalForm from '../components/ProposalForm.astro';
 import Footer from '../components/Footer.astro';
 import type { Dict } from '../content/en';
+import { site } from '../content/site';
+
+import heroImg from '../assets/images/ai/boats-aerial-ring.jpg';
+import hoopAbove from '../assets/images/real/fire-hoop-from-above.jpg';
+import acroSup from '../assets/images/ai/acro-sup-sailboat.jpg';
+import shoulderStand from '../assets/images/real/acro-shoulder-stand-sails.jpg';
+import torchSup from '../assets/images/ai/fire-torch-sup.jpg';
+import hippie from '../assets/images/ai/hippie-boat-yachts.jpg';
+import torchNight from '../assets/images/ai/clowns-torch-night.jpg';
+import underwaterJuggling from '../assets/images/ai/clown-underwater-juggling.jpg';
+import handshake from '../assets/images/ai/clown-handshake-harbour.jpg';
+import brandSail from '../assets/images/ai/brand-sail-handstand.jpg';
+import phone from '../assets/images/ai/phone-filming-juggler.jpg';
+import manu from '../assets/images/crew/manuel-schneider.jpg';
+import valeria from '../assets/images/crew/valeria-alegria.jpg';
+import ignis3 from '../assets/images/work/ignis-3-torches.jpg';
+import kin3 from '../assets/images/work/kindling-3-lake.jpg';
+import showreel from '../assets/images/work/showreel-2026.jpg';
+import jugglers from '../assets/images/ai/jugglers-on-bows.jpg';
 
 interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
-import { site } from '../content/site';
-
-// images
-import heroImg from '../assets/images/ai/boats-aerial-ring.jpg';
-import clownPointing from '../assets/images/ai/clown-pointing-deck.jpg';
-import hoopAbove from '../assets/images/real/fire-hoop-from-above.jpg';
-import hoopPortrait from '../assets/images/real/fire-hoop-portrait.jpg';
-import acroSup from '../assets/images/ai/acro-sup-sailboat.jpg';
-import torchSup from '../assets/images/ai/fire-torch-sup.jpg';
-import shoulderStand from '../assets/images/real/acro-shoulder-stand-sails.jpg';
-import juggling from '../assets/images/real/juggling-camp.jpg';
-import fisheye from '../assets/images/ai/clown-fisheye-fist.jpg';
-import hippie from '../assets/images/ai/hippie-boat-yachts.jpg';
-import torchNight from '../assets/images/ai/clowns-torch-night.jpg';
-import underwaterJuggling from '../assets/images/ai/clown-underwater-juggling.jpg';
-import smoke from '../assets/images/real/fire-smoke-night.jpg';
-import manu from '../assets/images/crew/manuel-schneider.jpg';
-import valeria from '../assets/images/crew/valeria-alegria.jpg';
-import ignis1 from '../assets/images/work/ignis-1-fire-mirror.jpg';
-import ignis2 from '../assets/images/work/ignis-2-face.jpg';
-import ignis3 from '../assets/images/work/ignis-3-torches.jpg';
-import ignis4 from '../assets/images/work/ignis-4-clouds.jpg';
-import kin1 from '../assets/images/work/kindling-1-forest.jpg';
-import kin2 from '../assets/images/work/kindling-2-hair.jpg';
-import kin3 from '../assets/images/work/kindling-3-lake.jpg';
-import kin4 from '../assets/images/work/kindling-4-paint.jpg';
-import kin5 from '../assets/images/work/kindling-5-fire.jpg';
-import showreel from '../assets/images/work/showreel-2026.jpg';
-import handshake from '../assets/images/ai/clown-handshake-harbour.jpg';
-import boatsWide from '../assets/images/ai/boats-aerial-ring-wide.jpg';
-import cinema from '../assets/images/ai/cinema-screening.jpg';
-import jugglers from '../assets/images/ai/jugglers-on-bows.jpg';
 
 const stunts = [
-  {
-    area: 'a',
-    src: hoopAbove,
-    alt: t.alt.stunts[0],
-    ai: false,
-    focus: '45% 50%',
-  },
-  {
-    area: 'b',
-    src: hoopPortrait,
-    alt: t.alt.stunts[1],
-    ai: false,
-    focus: '50% 35%',
-  },
-  {
-    area: 'c',
-    src: acroSup,
-    alt: t.alt.stunts[2],
-    ai: true,
-    focus: '62% 60%',
-  },
-  {
-    area: 'd',
-    src: torchSup,
-    alt: t.alt.stunts[3],
-    ai: true,
-    focus: '65% 50%',
-  },
-  {
-    area: 'e',
-    src: shoulderStand,
-    alt: t.alt.stunts[4],
-    ai: false,
-    focus: '22% 50%',
-  },
-  {
-    area: 'f',
-    src: juggling,
-    alt: t.alt.stunts[5],
-    ai: false,
-    focus: '50% 40%',
-  },
+  { src: hoopAbove, ai: false, focus: '45% 50%' },
+  { src: acroSup, ai: true, focus: '62% 60%' },
+  { src: shoulderStand, ai: false, focus: '22% 50%' },
+  { src: torchSup, ai: true, focus: '65% 50%' },
 ];
-const sceneImgs = [
-  {
-    src: hippie,
-    alt: t.alt.scenes[0],
-    focus: '50% 55%',
-  },
-  {
-    src: torchNight,
-    alt: t.alt.scenes[1],
-    focus: '50% 45%',
-  },
-  {
-    src: underwaterJuggling,
-    alt: t.alt.scenes[2],
-    focus: '45% 45%',
-  },
+const scenes = [
+  { src: hippie, focus: '50% 55%' },
+  { src: torchNight, focus: '50% 45%' },
+  { src: underwaterJuggling, focus: '45% 45%' },
 ];
 const works = [
-  {
-    ...t.troupe.works[0],
-    video: site.videos.ignis,
-    poster: ignis3,
-    posterAlt: t.alt.ignisPoster,
-    stills: [ignis1, ignis2, ignis4],
-    stillsAlt: t.alt.ignisStills,
-  },
-  {
-    ...t.troupe.works[1],
-    video: site.videos.kindling,
-    poster: kin3,
-    posterAlt: t.alt.kindlingPoster,
-    stills: [kin1, kin2, kin4, kin5],
-    stillsAlt: t.alt.kindlingStills,
-  },
-  {
-    ...t.troupe.works[2],
-    video: site.videos.showreel,
-    poster: showreel,
-    posterAlt: t.alt.showreelPoster,
-    stills: [],
-    stillsAlt: [] as string[],
-  },
+  { video: site.videos.ignis, poster: ignis3, alt: t.alt.ignisPoster },
+  { video: site.videos.kindling, poster: kin3, alt: t.alt.kindlingPoster },
+  { video: site.videos.showreel, poster: showreel, alt: t.alt.showreelPoster },
 ];
-const actMark = (i: number) => `${t.ui.act} ${t.nav.acts[i].num} — ${t.nav.acts[i].label}`;
 const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
 ---
 
 <BaseLayout
   curtain={site.features.curtain}
   lang={t.lang}
-  description={t.meta.tagline}
+  description={t.meta.description}
   ogImage={t.lang === 'de' ? '/og/og-home-de.jpg' : '/og/og-home.jpg'}
   i18n
 >
-  <Nav t={t} langSwitch base={t.base ? `${t.base}/` : ''} />
+  <Nav t={t} langSwitch />
   <main id="main">
-    <span id="top"></span>
     <Hero
       variant="cinema"
       image={heroImg}
@@ -160,137 +77,175 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
       t={t}
     />
 
-    <!-- ACT I · THE IDEA -->
-    <section class="act idea" id="the-idea" aria-labelledby="idea-h">
-      <div class="wrap idea__grid">
-        <div>
-          <header class="act-head reveal">
-            <p class="act-mark">{actMark(0)}</p>
-            <h2 id="idea-h">{t.idea.title}</h2>
-          </header>
-          <ol class="idea__blocks">
-            {t.idea.blocks.map((b, i) => (
-              <li class="reveal">
-                <span class="idea__no">0{i + 1}</span>
-                <h3>{b.title}</h3>
-                <p>{b.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <Photo
-          class="idea__img reveal"
-          src={clownPointing}
-          alt={t.alt.clownPointing}
-          ai
-          aspect="4 / 5"
-          focus="32% 45%"
-          sizes="(min-width: 64rem) 40vw, 100vw"
-        />
-      </div>
-    </section>
-
-    <!-- ACT II · THE STUNTS -->
-    <section class="act act--night stunts" id="the-stunts" aria-labelledby="stunts-h">
+    <!-- THE FILM -->
+    <section class="act act--night film" id="film" aria-labelledby="film-h">
       <div class="wrap">
-        <div class="stunts__intro">
-          <header class="act-head reveal">
-            <p class="act-mark">{actMark(1)}</p>
-            <h2 id="stunts-h">{t.stunts.title}</h2>
-          </header>
-          <div class="prose reveal">
-            <p class="lead">{t.stunts.lead}</p>
-            <p>{t.stunts.text}</p>
-          </div>
-        </div>
-        <div class="mosaic">
-          {stunts.map((s) => (
-            <Photo
-              class={`mosaic__item mosaic__item--${s.area} reveal`}
-              src={s.src}
-              alt={s.alt}
-              ai={s.ai}
-              focus={s.focus}
-              fill
-              sizes="(min-width: 64rem) 50vw, 100vw"
-            />
-          ))}
-        </div>
-        <p class="stunts__claim reveal">{t.stunts.claim}</p>
-      </div>
-    </section>
-
-    <!-- ACT III · THE STORY -->
-    <section class="act story" id="the-story" aria-labelledby="story-h">
-      <Photo
-        class="story__hero"
-        src={fisheye}
-        alt={t.alt.fisheye}
-        ai
-        focus="55% 38%"
-        sizes="100vw"
-        quality={84}
-      />
-      <div class="wrap story__curtain">
-        <header class="act-head reveal">
-          <p class="act-mark">{actMark(2)}</p>
-          <h2 id="story-h">{t.story.curtainTitle}</h2>
+        <header class="head reveal">
+          <p class="act-mark">{t.film.kicker}</p>
+          <h2 id="film-h">{t.film.title}</h2>
+          <p class="lead">{t.film.text}</p>
         </header>
-        <p class="lead reveal">{t.story.curtainText}</p>
-      </div>
-      <div class="wrap story__scenes">
-        <div class="prose reveal">
-          <h3 class="story__h3">{t.story.scenesTitle}</h3>
-          {t.story.scenesText.map((p) => (
-            <p>{p}</p>
-          ))}
-        </div>
-        <div class="scenes">
-          {sceneImgs.map((s, i) => (
+        <div class="stunts">
+          {stunts.map((s, i) => (
             <Photo
               class="reveal"
               src={s.src}
-              alt={s.alt}
-              ai
-              aspect="4 / 3"
+              alt={t.alt.stunts[i]}
+              ai={s.ai}
               focus={s.focus}
-              caption={t.story.scenes[i]}
-              sizes="(min-width: 64rem) 33vw, 100vw"
+              aspect="4 / 5"
+              sizes="(min-width: 64rem) 25vw, 50vw"
             />
           ))}
         </div>
-        <p class="story__note reveal">{t.story.sceneNote}</p>
+        <p class="claim reveal">{t.film.claim}</p>
+
+        <header class="head head--small reveal">
+          <h3>{t.film.storyTitle}</h3>
+          <p>{t.film.storyText}</p>
+        </header>
+        <div class="scenes">
+          {scenes.map((s, i) => (
+            <Photo
+              class="reveal"
+              src={s.src}
+              alt={t.alt.scenes[i]}
+              ai
+              aspect="4 / 3"
+              focus={s.focus}
+              caption={t.film.scenes[i]}
+              sizes="(min-width: 64rem) 33vw, 85vw"
+            />
+          ))}
+        </div>
       </div>
     </section>
 
-    <!-- ACT IV · THE TROUPE -->
-    <section class="act act--night troupe" id="the-troupe" aria-labelledby="troupe-h">
-      <div class="troupe__hero">
-        <Photo src={smoke} alt={t.alt.smoke} focus="60% 50%" fill sizes="100vw" />
-        <div class="wrap troupe__hero-text">
-          <p class="act-mark reveal">{actMark(3)}</p>
-          <h2 id="troupe-h" class="reveal">
-            {t.troupe.title}
-          </h2>
-          <p class="reveal">{t.troupe.text}</p>
+    <!-- YOUR BOATS ARE THE STAGE -->
+    <section class="stage" id="partner" aria-labelledby="stage-h">
+      <Photo src={handshake} alt={t.alt.handshake} ai focus="62% 45%" fill sizes="100vw" />
+      <div class="wrap stage__text">
+        <p class="act-mark">{t.stage.kicker}</p>
+        <h2 id="stage-h">{t.stage.title}</h2>
+        <p>{t.stage.text}</p>
+      </div>
+    </section>
+
+    <!-- YOUR CAMPAIGN -->
+    <section class="act campaign" aria-labelledby="campaign-h">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="act-mark">{t.campaign.kicker}</p>
+          <h2 id="campaign-h">{t.campaign.title}</h2>
+          <p class="lead">{t.campaign.text}</p>
+        </header>
+        <Photo
+          class="campaign__img reveal"
+          src={brandSail}
+          alt={t.alt.brandSail}
+          ai
+          aspect="16 / 9"
+          focus="40% 60%"
+          sizes="(min-width: 76rem) 76rem, 100vw"
+        />
+        <ul class="perks">
+          {t.campaign.items.map((it, i) => (
+            <li class="reveal">
+              <span class="perks__no">0{i + 1}</span>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- REACH -->
+    <section class="act act--night reach" aria-labelledby="reach-h">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="act-mark">{t.reach.kicker}</p>
+          <h2 id="reach-h">{t.reach.title}</h2>
+        </header>
+        <ul class="stats">
+          {t.reach.items.map((it) => (
+            <li class="reveal">
+              <p class="stats__big">
+                {it.big} <span>{it.label}</span>
+              </p>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="reach__fest reveal">{t.reach.festivals}</p>
+
+        <div class="social">
+          <Photo
+            class="social__img reveal"
+            src={phone}
+            alt={t.alt.phone}
+            ai
+            aspect="1 / 1"
+            focus="55% 62%"
+            sizes="(min-width: 64rem) 34vw, 100vw"
+          />
+          <div class="social__text reveal">
+            <h3>{t.reach.socialTitle}</h3>
+            <ol>
+              {t.reach.social.map((s) => (
+                <li>
+                  <span>{s.when}</span>
+                  <p>{s.title}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
+    </section>
 
+    <!-- TICKETS -->
+    <section class="act act--paper2 tickets-sec" aria-labelledby="tickets-h">
       <div class="wrap">
-        <h3 class="troupe__sub reveal">{t.troupe.helmTitle}</h3>
+        <header class="head reveal">
+          <h2 id="tickets-h">{t.tickets.title}</h2>
+          <ul class="looking">
+            {t.tickets.looking.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+        </header>
+        <Tickets t={t} ctaHref="#proposal" />
+      </div>
+    </section>
+
+    <!-- SAFE HANDS -->
+    <section class="act" aria-label={t.safe.title}>
+      <div class="wrap reveal">
+        <SafeHands t={t} headingLevel="h2" />
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="act act--night team" aria-labelledby="team-h">
+      <div class="wrap">
+        <header class="head reveal">
+          <h2 id="team-h">{t.team.title}</h2>
+          <p class="lead">{t.team.text}</p>
+        </header>
         <div class="people">
-          {t.troupe.people.map((p, i) => (
+          {t.team.people.map((p, i) => (
             <article class="person reveal">
               <Photo
                 src={i === 0 ? manu : valeria}
                 alt={i === 0 ? t.alt.manu : t.alt.valeria}
-                aspect="4 / 5"
+                aspect="1 / 1"
                 focus={i === 0 ? '50% 30%' : '45% 40%'}
-                sizes="(min-width: 52rem) 22vw, 45vw"
+                sizes="(min-width: 52rem) 12rem, 7rem"
               />
-              <div class="person__text">
+              <div>
                 <p class="person__role">{p.role}</p>
-                <h4>{p.name}</h4>
+                <h3>{p.name}</h3>
                 <p>{p.bio}</p>
                 {i === 0 && (
                   <p class="person__links">
@@ -305,166 +260,63 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
             </article>
           ))}
         </div>
+        <p class="crew reveal">
+          {t.team.crew.map((c, i) => (
+            <span>
+              {c}
+              {i < t.team.crew.length - 1 && <em aria-hidden="true"> · </em>}
+            </span>
+          ))}
+        </p>
+        <p class="crew__note reveal">{t.team.crewNote}</p>
 
-        <div class="crew reveal">
-          <h3 class="troupe__sub">{t.troupe.crewTitle}</h3>
-          <p class="crew__count">
-            {t.troupe.crewCount.map((c, i) => (
-              <span>
-                <strong>{c.n}</strong> {c.label}
-                {i < t.troupe.crewCount.length - 1 && <em aria-hidden="true"> · </em>}
-              </span>
-            ))}
-          </p>
-          <p class="crew__text">{t.troupe.crewText}</p>
-          <p class="crew__soon">{t.troupe.crewSoon}</p>
-        </div>
-
+        <h3 class="work__title reveal">{t.team.workTitle}</h3>
         <div class="work">
-          <header class="work__head reveal">
-            <h3 class="troupe__sub">{t.troupe.workTitle}</h3>
-            <p class="muted">{t.troupe.workText}</p>
-          </header>
-          {works.map((w) => (
-            <article class="work__item reveal">
+          {works.map((w, i) => (
+            <div class="work__item reveal">
               <VideoEmbed
                 provider={w.video.provider}
                 id={w.video.id}
                 title={w.video.title}
                 poster={w.poster}
-                posterAlt={w.posterAlt}
-                playLabel={t.troupe.play}
-                consent={t.troupe.videoConsent(providerName(w.video.provider))}
+                posterAlt={w.alt}
+                playLabel={t.team.play}
+                consent={t.team.videoConsent(providerName(w.video.provider))}
+                sizes="(min-width: 64rem) 33vw, 100vw"
               />
-              <div class="work__text">
-                <h4>{w.title}</h4>
-                <p>{w.text}</p>
-                {w.stills.length > 0 && (
-                  <div class="work__stills">
-                    {w.stills.map((s, i) => (
-                      <Photo
-                        src={s}
-                        alt={w.stillsAlt[i]}
-                        aspect="16 / 9"
-                        sizes="160px"
-                        quality={75}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT V · COME ABOARD -->
-    <section class="act aboard" id="come-aboard" aria-labelledby="aboard-h">
-      <div class="aboard__opener">
-        <Photo src={handshake} alt={t.alt.handshake} ai focus="62% 45%" fill sizes="100vw" />
-        <div class="wrap aboard__opener-text">
-          <p class="act-mark">{actMark(4)}</p>
-          <h2 id="aboard-h">{t.aboard.title}</h2>
-        </div>
-      </div>
-
-      <div class="wrap aboard__stage">
-        <div class="prose reveal">
-          <p class="lead">{t.aboard.lead}</p>
-          <p>{t.aboard.stageText}</p>
-        </div>
-        <Photo
-          class="reveal"
-          src={boatsWide}
-          alt={t.alt.boatsWide}
-          ai
-          aspect="16 / 10"
-          focus="45% 55%"
-          sizes="(min-width: 64rem) 50vw, 100vw"
-        />
-      </div>
-
-      <div class="wrap">
-        <div class="wanted reveal">
-          <h3>{t.aboard.lookingTitle}</h3>
-          <ul>
-            {t.aboard.looking.map((l) => (
-              <li>{l}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="act-head aboard__tickets-head reveal">
-          <h3 class="aboard__h3">{t.aboard.ticketsTitle}</h3>
-        </div>
-        <Tickets t={t} />
-
-        <div class="aboard__safe reveal">
-          <SafeHands t={t} />
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT VI · THE VOYAGE -->
-    <section class="act voyage" id="the-voyage" aria-labelledby="voyage-h">
-      <div class="wrap">
-        <header class="act-head reveal">
-          <p class="act-mark">{actMark(5)}</p>
-          <h2 id="voyage-h">{t.voyage.title}</h2>
-        </header>
-        <div class="reveal">
-          <Timeline t={t} />
-        </div>
-      </div>
-    </section>
-
-    <section class="act act--night festivals" aria-labelledby="fest-h">
-      <div class="wrap festivals__grid">
-        <div class="festivals__intro">
-          <h2 id="fest-h" class="reveal">
-            {t.voyage.festivalsTitle}
-          </h2>
-          <p class="reveal">{t.voyage.festivalsText}</p>
-          <Photo
-            class="reveal festivals__img"
-            src={cinema}
-            alt={t.alt.cinema}
-            ai
-            aspect="16 / 9"
-            sizes="(min-width: 64rem) 45vw, 100vw"
-          />
-        </div>
-        <div class="festivals__list">
-          <div class="main-target reveal">
-            <p class="main-target__k">{t.voyage.mainTarget}</p>
-            <p class="main-target__name">{t.voyage.mainName}</p>
-            <p>{t.voyage.mainText}</p>
-          </div>
-          {t.voyage.groups.map((g) => (
-            <div class="fest-group reveal">
-              <h3>{g.title}</h3>
-              <ul>
-                {g.items.map(([name, note]) => (
-                  <li>
-                    <strong>{name}</strong>
-                    <span>{note}</span>
-                  </li>
-                ))}
-              </ul>
+              <p>
+                <strong>{t.team.works[i].title}</strong> · {t.team.works[i].text}
+              </p>
             </div>
           ))}
-          <p class="festivals__note reveal">{t.voyage.targetsNote}</p>
         </div>
       </div>
     </section>
 
-    <!-- ACT VII · FINALE -->
-    <section class="finale" id="finale" aria-labelledby="finale-h">
+    <!-- VOYAGE -->
+    <section class="act voyage" aria-labelledby="voyage-h">
+      <div class="wrap">
+        <header class="head reveal">
+          <h2 id="voyage-h">{t.voyage.title}</h2>
+        </header>
+        <ol class="steps">
+          {t.voyage.steps.map((s, i) => (
+            <li class:list={['reveal', { 'is-now': i === 0 }]}>
+              <span class="steps__when">{s.when}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              {i === 0 && <span class="steps__now">{t.voyage.now}</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <section class="finale" aria-labelledby="finale-h">
       <div class="finale__hero">
         <Photo src={jugglers} alt={t.alt.jugglers} ai focus="50% 55%" fill sizes="100vw" />
         <div class="wrap finale__line">
-          <p class="act-mark">{actMark(6)}</p>
           <h2 id="finale-h">{t.finale.line}</h2>
         </div>
       </div>
@@ -473,604 +325,429 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
           <div class="finale__intro">
             <h3 class="reveal">{t.finale.formTitle}</h3>
             <p class="lead reveal">{t.finale.formLead}</p>
-            <div class="direct reveal">
-              <p class="direct__k">{t.finale.directTitle}</p>
-              <p class="direct__name">
-                {site.contact.person} · {site.contact.role}
-              </p>
-              <p>
-                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-              </p>
-            </div>
+            <p class="direct reveal">
+              {t.finale.direct} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            </p>
           </div>
-          <div class="finale__form reveal">
+          <div class="reveal">
             <ProposalForm t={t} />
           </div>
         </div>
       </div>
     </section>
   </main>
-  <Footer t={t} langSwitch base={t.base ? `${t.base}/` : ''} />
+  <Footer t={t} langSwitch />
 </BaseLayout>
 
 <style>
-  .person__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
-    font-size: var(--t-sm);
-    font-weight: 600;
+  /* ---------- shared heads ---------- */
+  .head {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 44rem;
+    margin-bottom: var(--s-7);
   }
-  /* ---------- I · Idea ---------- */
-  .idea__grid {
+  .head h2 {
+    font-size: var(--t-3xl);
+    line-height: 1.02;
+  }
+  .head--small {
+    margin-top: var(--s-section);
+    margin-bottom: var(--s-6);
+  }
+  .head--small h3 {
+    font-size: var(--t-2xl);
+  }
+  .act--night .head p:not(.act-mark) {
+    color: var(--c-on-night-soft);
+  }
+
+  /* ---------- film ---------- */
+  .stunts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-2);
+  }
+  @media (min-width: 64rem) {
+    .stunts {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s-3);
+    }
+  }
+  .claim {
+    margin-top: var(--s-7);
+    font-family: var(--f-display);
+    font-size: var(--t-3xl);
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--c-gold);
+    text-align: center;
+  }
+  /* swipe rows on phones, grids on desktop */
+  .scenes,
+  .work {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: var(--s-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--s-2);
+    scrollbar-width: none;
+  }
+  .scenes::-webkit-scrollbar,
+  .work::-webkit-scrollbar {
+    display: none;
+  }
+  .scenes > :global(*),
+  .work > :global(*) {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 56rem) {
+    .scenes,
+    .work {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: visible;
+      gap: var(--s-5);
+    }
+  }
+
+  /* ---------- stage (full-bleed) ---------- */
+  .stage {
+    position: relative;
+    min-height: min(92vh, 56rem);
+    display: grid;
+    align-items: end;
+    color: var(--c-on-night);
+    background: var(--c-night);
+    isolation: isolate;
+  }
+  .stage > :global(figure) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(15 13 11 / 0.88), rgb(15 13 11 / 0.2) 55%, transparent);
+  }
+  .stage__text {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-section) var(--s-8);
+    max-width: 44rem;
+    margin-left: max(var(--gutter), (100% - var(--max-w)) / 2);
+  }
+  .stage__text .act-mark {
+    color: var(--c-gold);
+  }
+  .stage__text h2 {
+    font-size: var(--t-3xl);
+    line-height: 1.02;
+  }
+  .stage__text p:not(.act-mark) {
+    font-size: var(--t-lg);
+  }
+
+  /* ---------- campaign ---------- */
+  .perks {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-7);
+    display: grid;
+    gap: var(--s-6);
+  }
+  @media (min-width: 48rem) {
+    .perks {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 72rem) {
+    .perks {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .perks li {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    padding-top: var(--s-4);
+    border-top: 2px solid var(--c-ink);
+  }
+  .perks__no {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    color: var(--c-red);
+  }
+  .perks h3 {
+    font-size: var(--t-xl);
+  }
+  .perks p {
+    color: var(--c-ink-soft);
+  }
+
+  /* ---------- reach ---------- */
+  .stats {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-7);
+  }
+  @media (min-width: 56rem) {
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-6);
+    }
+  }
+  .stats li {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+  .stats__big {
+    font-family: var(--f-display);
+    font-size: clamp(3.6rem, 2.4rem + 5vw, 6.5rem);
+    line-height: 0.9;
+    color: var(--c-gold);
+  }
+  .stats__big span {
+    display: block;
+    margin-top: var(--s-2);
+    font-family: var(--f-text);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-on-night);
+  }
+  .stats li > p:last-child {
+    color: var(--c-on-night-soft);
+    max-width: 22rem;
+  }
+  .reach__fest {
+    margin-top: var(--s-7);
+    padding-top: var(--s-5);
+    border-top: 1px solid rgb(243 236 224 / 0.15);
+    font-size: var(--t-sm);
+    color: var(--c-on-night-soft);
+    max-width: 52rem;
+  }
+  .social {
+    margin-top: var(--s-section);
     display: grid;
     gap: var(--s-7);
     align-items: center;
   }
   @media (min-width: 64rem) {
-    .idea__grid {
-      grid-template-columns: 7fr 5fr;
+    .social {
+      grid-template-columns: 5fr 7fr;
       gap: var(--s-8);
     }
   }
-  .idea__blocks {
+  .social__text h3 {
+    font-size: var(--t-2xl);
+    margin-bottom: var(--s-6);
+  }
+  .social__text ol {
     list-style: none;
     padding: 0;
     display: grid;
-    gap: var(--s-6);
-  }
-  .idea__blocks li {
-    display: grid;
-    grid-template-columns: 3rem 1fr;
-    column-gap: var(--s-4);
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--c-paper-3);
-  }
-  .idea__no {
-    grid-row: span 2;
-    font-family: var(--f-display);
-    font-style: italic;
-    font-size: var(--t-xl);
-    color: var(--c-red);
-    line-height: 1;
-  }
-  .idea__blocks h3 {
-    font-size: var(--t-xl);
-    margin-bottom: var(--s-2);
-  }
-  .idea__blocks p {
-    color: var(--c-ink-soft);
-    max-width: 36rem;
-  }
-
-  /* ---------- II · Stunts ---------- */
-  .stunts__intro {
-    display: grid;
     gap: var(--s-5);
-    margin-bottom: var(--s-7);
   }
-  .stunts__intro .act-head {
-    margin-bottom: 0;
-  }
-  @media (min-width: 64rem) {
-    .stunts__intro {
-      grid-template-columns: 5fr 7fr;
-      align-items: end;
-    }
-  }
-  .mosaic {
+  .social__text li {
     display: grid;
-    gap: 6px;
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: clamp(9rem, 28vw, 14rem);
-    grid-template-areas: 'a a' 'a a' 'b c' 'b d' 'e e' 'f f';
+    gap: var(--s-1);
+    padding-left: var(--s-5);
+    border-left: 2px solid var(--c-gold);
   }
-  @media (min-width: 52rem) {
-    .mosaic {
-      grid-template-columns: repeat(4, 1fr);
-      grid-auto-rows: clamp(10rem, 16vw, 15rem);
-      grid-template-areas: 'a a b c' 'a a b d' 'e e f f';
-      gap: 10px;
-    }
-  }
-  .mosaic :global(.mosaic__item--a) {
-    grid-area: a;
-  }
-  .mosaic :global(.mosaic__item--b) {
-    grid-area: b;
-  }
-  .mosaic :global(.mosaic__item--c) {
-    grid-area: c;
-  }
-  .mosaic :global(.mosaic__item--d) {
-    grid-area: d;
-  }
-  .mosaic :global(.mosaic__item--e) {
-    grid-area: e;
-  }
-  .mosaic :global(.mosaic__item--f) {
-    grid-area: f;
-  }
-  .stunts__claim {
-    margin-top: var(--s-7);
-    text-align: center;
-    font-family: var(--f-display);
-    font-weight: var(--display-weight);
-    font-variation-settings: var(--display-variation);
-    font-style: italic;
-    font-size: var(--t-3xl);
+  .social__text li span {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--c-gold);
   }
-
-  /* ---------- III · Story ---------- */
-  .story {
-    padding-top: 0;
-  }
-  .story :global(.story__hero .photo__frame) {
-    aspect-ratio: 4 / 5;
-    max-height: 92svh;
-  }
-  @media (min-width: 40rem) {
-    .story :global(.story__hero .photo__frame) {
-      aspect-ratio: 16 / 8;
-    }
-  }
-  .story__curtain {
-    display: grid;
-    gap: var(--s-4);
-    padding-top: var(--s-7);
-  }
-  @media (min-width: 64rem) {
-    .story__curtain {
-      grid-template-columns: 5fr 7fr;
-      gap: var(--s-8);
-      align-items: start;
-    }
-  }
-  .story__curtain .act-head {
-    margin-bottom: 0;
-  }
-  .story__scenes {
-    margin-top: var(--s-8);
-    padding-top: var(--s-7);
-    border-top: 1px solid var(--c-paper-3);
-  }
-  .story__h3 {
-    font-size: var(--t-2xl);
-  }
-  .scenes {
-    display: grid;
-    gap: var(--s-6) var(--s-5);
-    margin-top: var(--s-7);
-  }
-  @media (min-width: 48rem) {
-    .scenes {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .story__note {
-    margin-top: var(--s-7);
-    text-align: center;
-    font-family: var(--f-display);
-    font-style: italic;
-    font-size: var(--t-xl);
-    max-width: 40rem;
-    margin-inline: auto;
-  }
-
-  /* ---------- IV · Troupe ---------- */
-  .troupe {
-    padding-top: 0;
-  }
-  .troupe__hero {
-    position: relative;
-    min-height: min(88svh, 52rem);
-    display: grid;
-    align-items: end;
-    margin-bottom: var(--s-8);
-  }
-  .troupe__hero :global(.photo) {
-    position: absolute;
-    inset: 0;
-  }
-  .troupe__hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, var(--c-night) 0%, rgb(15 13 11 / 0.6) 35%, transparent 70%);
-  }
-  /* on phones the text block reaches far up into the bright smoke → longer, denser scrim */
-  @media (max-width: 47.99rem) {
-    .troupe__hero::after {
-      background: linear-gradient(
-        0deg,
-        var(--c-night) 0%,
-        rgb(15 13 11 / 0.78) 45%,
-        rgb(15 13 11 / 0.35) 70%,
-        transparent 90%
-      );
-    }
-  }
-  .troupe__hero-text {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: var(--s-4);
-    padding-bottom: var(--s-6);
-  }
-  .troupe__hero-text h2 {
-    font-size: var(--t-3xl);
-  }
-  .troupe__hero-text p:last-child {
-    max-width: 38rem;
-    color: var(--c-on-night);
+  .social__text li p {
     font-size: var(--t-lg);
   }
-  .troupe__sub {
-    font-size: var(--t-2xl);
-    margin-bottom: var(--s-5);
+
+  /* ---------- tickets ---------- */
+  .looking {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
   }
+  .looking li {
+    padding: 0.4em 0.9em;
+    border: 1px solid var(--c-ink);
+    border-radius: 999px;
+    font-size: var(--t-sm);
+  }
+
+  /* ---------- team ---------- */
   .people {
     display: grid;
-    gap: var(--s-7);
+    gap: var(--s-6);
   }
-  @media (min-width: 52rem) {
+  @media (min-width: 56rem) {
     .people {
       grid-template-columns: 1fr 1fr;
+      gap: var(--s-7);
     }
   }
   .person {
     display: grid;
-    grid-template-columns: minmax(8rem, 2fr) 3fr;
+    grid-template-columns: 7rem 1fr;
     gap: var(--s-5);
     align-items: start;
   }
-  @media (max-width: 30rem) {
+  @media (min-width: 52rem) {
     .person {
-      grid-template-columns: 1fr;
-    }
-    .person :global(.photo__frame) {
-      aspect-ratio: 1 / 1;
+      grid-template-columns: 10rem 1fr;
     }
   }
-  .person :global(img) {
-    filter: grayscale(1) contrast(1.05);
+  .person :global(figure) {
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .person h3 {
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-2);
+  }
+  .person p {
+    color: var(--c-on-night-soft);
   }
   .person__role {
     font-size: var(--t-xs);
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--c-gold);
+    color: var(--c-gold) !important;
   }
-  .person h4 {
-    font-size: var(--t-xl);
-    margin: var(--s-1) 0 var(--s-3);
-  }
-  .person__text p:last-child {
-    color: var(--c-on-night-soft);
-    font-size: var(--t-sm);
-  }
-  .crew {
-    margin-top: var(--s-8);
-    padding-block: var(--s-7);
-    border-block: 1px solid rgb(243 236 224 / 0.15);
-    text-align: center;
-    display: grid;
-    justify-items: center;
-    gap: var(--s-4);
-  }
-  .crew__count {
-    font-family: var(--f-display);
-    font-size: var(--t-2xl);
-    line-height: 1.3;
-    max-width: 44rem;
-    /* the items sit side by side without whitespace → flex gives them wrap points */
+  .person__links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.3em;
+    gap: var(--s-2) var(--s-4);
+    margin-top: var(--s-2);
+    font-size: var(--t-sm);
+    font-weight: 600;
   }
-  .crew__count > span {
-    white-space: nowrap;
+  .person__links a {
+    color: var(--c-on-night);
   }
-  .crew__count strong {
+  .crew {
+    margin-top: var(--s-7);
+    font-family: var(--f-display);
+    font-size: var(--t-xl);
+  }
+  .crew em {
     color: var(--c-gold);
-    font-weight: var(--display-weight);
-  }
-  .crew__count em {
-    color: var(--c-red);
     font-style: normal;
   }
-  .crew__text {
-    max-width: 36rem;
+  .crew__note {
     color: var(--c-on-night-soft);
+    margin-top: var(--s-2);
   }
-  .crew__soon {
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--c-gold);
-    padding: 0.4em 1em;
-    border: 1px dashed rgb(201 154 58 / 0.6);
-    border-radius: 999px;
-  }
-  .work {
-    margin-top: var(--s-8);
-    display: grid;
-    gap: var(--s-7);
+  .work__title {
+    margin-top: var(--s-section);
+    margin-bottom: var(--s-5);
+    font-size: var(--t-2xl);
   }
   .work__item {
     display: grid;
-    gap: var(--s-5);
-    align-items: center;
-  }
-  @media (min-width: 52rem) {
-    .work__item {
-      grid-template-columns: 7fr 5fr;
-      gap: var(--s-7);
-    }
-  }
-  .work__text {
-    display: grid;
     gap: var(--s-3);
   }
-  .work__text h4 {
-    font-size: var(--t-xl);
-    letter-spacing: 0.06em;
-  }
-  .work__text > p {
+  .work__item p {
     color: var(--c-on-night-soft);
+    font-size: var(--t-sm);
   }
-  .work__stills {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    margin-top: var(--s-2);
+  .work__item strong {
+    color: var(--c-on-night);
   }
 
-  /* ---------- V · Come aboard ---------- */
-  .aboard {
-    padding-top: 0;
+  /* ---------- voyage ---------- */
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-6);
   }
-  .aboard__opener {
+  @media (min-width: 56rem) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s-5);
+    }
+  }
+  .steps li {
     position: relative;
-    min-height: min(80svh, 46rem);
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    padding-top: var(--s-5);
+    border-top: 2px solid var(--c-paper-3);
+  }
+  .steps li.is-now {
+    border-top-color: var(--c-red);
+  }
+  .steps__when {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    color: var(--c-red);
+  }
+  .steps h3 {
+    font-size: var(--t-xl);
+  }
+  .steps p {
+    color: var(--c-ink-soft);
+  }
+  .steps__now {
+    justify-self: start;
+    margin-top: var(--s-2);
+    padding: 0.25em 0.7em;
+    border-radius: 999px;
+    background: var(--c-red-deep);
+    color: var(--c-paper);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- finale ---------- */
+  .finale__hero {
+    position: relative;
+    min-height: min(85vh, 50rem);
     display: grid;
     align-items: end;
     color: var(--c-on-night);
+    background: var(--c-night);
+    isolation: isolate;
   }
-  .aboard__opener :global(.photo) {
+  .finale__hero > :global(figure) {
     position: absolute;
     inset: 0;
-  }
-  .aboard__opener::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      0deg,
-      rgb(15 13 11 / 0.8) 0%,
-      rgb(15 13 11 / 0.2) 40%,
-      transparent 60%
-    );
-  }
-  .aboard__opener-text {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: var(--s-3);
-    padding-bottom: var(--s-7);
-  }
-  .aboard__opener-text .act-mark {
-    color: var(--c-gold);
-  }
-  .aboard__opener-text h2 {
-    font-size: var(--t-hero);
-  }
-  .aboard__stage {
-    display: grid;
-    gap: var(--s-6);
-    align-items: center;
-    padding-block: var(--s-8);
-  }
-  @media (min-width: 64rem) {
-    .aboard__stage {
-      grid-template-columns: 5fr 7fr;
-      gap: var(--s-8);
-    }
-  }
-  .wanted {
-    position: relative;
-    max-width: 52rem;
-    margin: 0 auto var(--s-8);
-    padding: var(--s-6) clamp(1.25rem, 4vw, 3.5rem);
-    border: 1px solid var(--c-ink);
-    outline: 1px solid var(--c-ink);
-    outline-offset: 5px;
-    text-align: center;
-  }
-  .wanted h3 {
-    font-size: var(--t-2xl);
-    margin-bottom: var(--s-4);
-  }
-  .wanted ul {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--s-3);
-  }
-  .wanted li {
-    font-size: var(--t-lg);
-  }
-  .wanted li + li::before {
-    content: '✦';
-    display: block;
-    margin-bottom: var(--s-3);
-    font-size: 0.7rem;
-    color: var(--c-red);
-  }
-  .wanted li:last-child {
-    font-family: var(--f-display);
-    font-style: italic;
-  }
-  .aboard__tickets-head {
-    margin-bottom: var(--s-5);
-    text-align: center;
-    justify-items: center;
-  }
-  .aboard__h3 {
-    font-size: var(--t-3xl);
-  }
-  .aboard__safe {
-    margin-top: var(--s-8);
-  }
-
-  /* ---------- VI · Voyage / Festivals ---------- */
-  .voyage {
-    border-top: 1px solid var(--c-paper-3);
-  }
-  .festivals__grid {
-    display: grid;
-    gap: var(--s-7);
-  }
-  @media (min-width: 64rem) {
-    .festivals__grid {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s-8);
-    }
-  }
-  .festivals__intro {
-    display: grid;
-    gap: var(--s-5);
-    align-content: start;
-  }
-  .festivals__intro h2 {
-    font-size: var(--t-3xl);
-  }
-  .festivals__intro > p {
-    color: var(--c-on-night-soft);
-  }
-  .festivals__list {
-    display: grid;
-    gap: var(--s-6);
-    align-content: start;
-  }
-  .main-target {
-    padding: var(--s-5);
-    border: 1px solid var(--c-gold);
-    border-radius: var(--r-md);
-  }
-  .main-target__k {
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--c-gold);
-  }
-  .main-target__name {
-    margin: var(--s-2) 0;
-    font-family: var(--f-display);
-    font-weight: var(--display-weight);
-    font-size: var(--t-2xl);
-    line-height: 1.1;
-  }
-  .fest-group h3 {
-    font-family: var(--f-text);
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--c-gold);
-    margin-bottom: var(--s-3);
-  }
-  .fest-group ul {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--s-3);
-  }
-  .fest-group li {
-    display: grid;
-    padding-bottom: var(--s-3);
-    border-bottom: 1px solid rgb(243 236 224 / 0.12);
-  }
-  .fest-group span {
-    font-size: var(--t-sm);
-    color: var(--c-on-night-soft);
-  }
-  .festivals__note {
-    font-size: var(--t-sm);
-    font-style: italic;
-    color: var(--c-on-night-soft);
-  }
-
-  /* ---------- VII · Finale ---------- */
-  .finale__hero {
-    position: relative;
-    min-height: min(90svh, 54rem);
-    display: grid;
-    align-items: start;
-    color: var(--c-on-night);
-  }
-  .finale__hero :global(.photo) {
-    position: absolute;
-    inset: 0;
+    z-index: -1;
   }
   .finale__hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgb(15 13 11 / 0.65) 0%,
-      rgb(15 13 11 / 0.15) 40%,
-      transparent 60%
-    );
-  }
-  /* Phones: a portrait crop of this wide image shows only the gap between the jugglers.
-     Stack instead: line on night, then the image as a square that keeps both bows + clubs. */
-  @media (max-width: 47.99rem) {
-    .finale__hero {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: var(--c-night);
-    }
-    .finale__hero::after {
-      display: none;
-    }
-    .finale__hero :global(.photo) {
-      position: relative;
-      inset: auto;
-      order: 2;
-      height: auto;
-    }
-    .finale__hero :global(.photo__frame) {
-      height: auto;
-      aspect-ratio: 1 / 1;
-    }
-    .finale__line {
-      padding-bottom: var(--s-7);
-    }
+    z-index: -1;
+    background: linear-gradient(to top, rgb(15 13 11 / 0.8), transparent 60%);
   }
   .finale__line {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    justify-items: center;
-    gap: var(--s-4);
-    padding-top: var(--s-8);
-    text-align: center;
-  }
-  .finale__line .act-mark {
-    color: var(--c-gold);
+    padding-block: var(--s-8);
   }
   .finale__line h2 {
-    max-width: 18ch;
+    max-width: 22ch;
     font-size: var(--t-3xl);
-    text-shadow: 0 2px 24px rgb(15 13 11 / 0.4);
+    line-height: 1.05;
   }
   .finale__grid {
     display: grid;
@@ -1088,24 +765,9 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
     align-content: start;
   }
   .finale__intro h3 {
-    font-size: var(--t-3xl);
+    font-size: var(--t-2xl);
   }
   .direct {
-    margin-top: var(--s-5);
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--c-paper-3);
-    display: grid;
-    gap: var(--s-1);
-  }
-  .direct__k {
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--c-red);
-    margin-bottom: var(--s-2);
-  }
-  .direct__name {
-    font-weight: 700;
+    color: var(--c-ink-soft);
   }
 </style>

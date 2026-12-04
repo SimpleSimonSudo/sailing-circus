@@ -1,4 +1,8 @@
 ---
+/**
+ * Minimal bar: wordmark · language · one CTA. No act menu (v2: fewer decisions).
+ * Transparent over the hero, compact sticky bar after the first screen.
+ */
 import Wordmark from './Wordmark.astro';
 import RingMark from './RingMark.astro';
 import type { Dict } from '../content/en';
@@ -6,37 +10,23 @@ import { altLangPath } from '../content/i18n';
 
 interface Props {
   t: Dict;
-  /** base path for act anchors, e.g. "/" on sub pages, "" on the home page */
-  base?: string;
   ctaHref?: string;
   /** start transparent on top of a dark hero */
   overHero?: boolean;
   /** show the EN/DE switch (only on pages that exist in both languages) */
   langSwitch?: boolean;
 }
-const { t, base = '', ctaHref = '#come-aboard', overHero = true, langSwitch = false } = Astro.props;
+const { t, ctaHref = '#partner', overHero = true, langSwitch = false } = Astro.props;
 const altHref = langSwitch ? altLangPath(Astro.url.pathname) : null;
 const altLang = t.lang === 'de' ? 'en' : 'de';
 ---
 
 <header class:list={['nav', { 'nav--over': overHero }]} data-nav>
   <div class="nav__bar">
-    <a class="nav__brand" href={base || '#top'} aria-label={t.ui.home}>
+    <a class="nav__brand" href={`${t.base}/`} aria-label={t.ui.home}>
       <RingMark size={22} class="nav__ring" />
       <Wordmark variant="inline" as="span" />
     </a>
-    <nav class="nav__acts" aria-label={t.ui.actsLabel}>
-      <ol>
-        {t.nav.acts.map((a) => (
-          <li>
-            <a href={`${base}#${a.id}`} data-act-link={a.id}>
-              <span class="nav__num">{a.num}</span>
-              {a.label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
     {altHref && (
       <a
         class="nav__lang"
@@ -51,104 +41,16 @@ const altLang = t.lang === 'de' ? 'en' : 'de';
     <a class="btn nav__cta" href={ctaHref}>
       {t.nav.cta}
     </a>
-    <button
-      class="nav__burger"
-      type="button"
-      aria-expanded="false"
-      aria-controls="programme"
-      data-menu-open
-    >
-      <span class="visually-hidden">{t.nav.menu}</span>
-      <span class="nav__burger-lines" aria-hidden="true"></span>
-    </button>
-  </div>
-
-  <div class="menu" id="programme" hidden data-menu>
-    <div class="menu__inner">
-      <p class="menu__head">{t.nav.programme}</p>
-      <ol class="menu__list">
-        {t.nav.acts.map((a) => (
-          <li>
-            <a href={`${base}#${a.id}`} data-menu-link>
-              <span class="menu__num">
-                {t.ui.act} {a.num}
-              </span>
-              <span class="menu__label">{a.label}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <a class="btn menu__cta" href={ctaHref} data-menu-link>
-        {t.nav.cta}
-      </a>
-      {altHref && (
-        <a class="menu__lang" href={altHref} hreflang={altLang} lang={altLang}>
-          {t.ui.langSwitchLabel}
-        </a>
-      )}
-      <button class="menu__close" type="button" data-menu-close>
-        {t.nav.close} ✕
-      </button>
-    </div>
   </div>
 </header>
 
 <script>
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   if (nav) {
-    // compact sticky bar once the visitor scrolls past the first screen
     const onScroll = () =>
       nav.classList.toggle('is-stuck', window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-
-    // highlight the act currently on screen
-    const links = new Map<string, HTMLElement>();
-    nav
-      .querySelectorAll<HTMLElement>('[data-act-link]')
-      .forEach((l) => links.set(l.dataset.actLink!, l));
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          const link = links.get(e.target.id);
-          if (e.isIntersecting) {
-            links.forEach((l) => l.removeAttribute('aria-current'));
-            link?.setAttribute('aria-current', 'true');
-          } else {
-            // leaving an act (e.g. scrolling back up into the hero) clears its mark
-            link?.removeAttribute('aria-current');
-          }
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    links.forEach((_, id) => {
-      const s = document.getElementById(id);
-      if (s) io.observe(s);
-    });
-
-    // mobile programme overlay
-    const menu = nav.querySelector<HTMLElement>('[data-menu]')!;
-    const openBtn = nav.querySelector<HTMLButtonElement>('[data-menu-open]')!;
-    const setOpen = (open: boolean) => {
-      menu.hidden = !open;
-      openBtn.setAttribute('aria-expanded', String(open));
-      document.documentElement.classList.toggle('menu-open', open);
-      if (open) menu.querySelector<HTMLElement>('a')?.focus();
-      else openBtn.focus({ preventScroll: true });
-    };
-    openBtn.addEventListener('click', () => setOpen(true));
-    nav.querySelector('[data-menu-close]')?.addEventListener('click', () => setOpen(false));
-    menu.querySelectorAll('[data-menu-link]').forEach((l) =>
-      l.addEventListener('click', () => {
-        menu.hidden = true;
-        openBtn.setAttribute('aria-expanded', 'false');
-        document.documentElement.classList.remove('menu-open');
-      }),
-    );
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hidden) setOpen(false);
-    });
   }
 </script>
 
@@ -165,7 +67,7 @@ const altLang = t.lang === 'de' ? 'en' : 'de';
   .nav__bar {
     display: flex;
     align-items: center;
-    gap: var(--s-5);
+    gap: var(--s-4);
     width: min(100% - 2 * var(--gutter), 90rem);
     margin-inline: auto;
     padding-block: calc(var(--s-4) + env(safe-area-inset-top)) var(--s-4);
@@ -203,53 +105,6 @@ const altLang = t.lang === 'de' ? 'en' : 'de';
   .nav--over:not(.is-stuck) .nav__ring {
     color: var(--c-gold);
   }
-  .nav__acts {
-    display: none;
-  }
-  .nav__acts ol {
-    display: flex;
-    gap: clamp(0.6rem, 1.2vw, 1.4rem);
-    list-style: none;
-    padding: 0;
-  }
-  .nav__acts a {
-    position: relative;
-    display: inline-flex;
-    gap: 0.4em;
-    padding-block: 0.4em;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .nav__num {
-    font-family: var(--f-display);
-    font-style: italic;
-    color: var(--c-red);
-  }
-  .nav--over:not(.is-stuck) .nav__num {
-    color: var(--c-gold);
-  }
-  .nav__acts a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--d-med) var(--ease-out);
-  }
-  .nav__acts a:hover::after,
-  .nav__acts a[aria-current]::after {
-    transform: scaleX(1);
-  }
-  .nav__acts a:hover {
-    color: inherit;
-  }
   .nav__lang {
     display: inline-grid;
     place-items: center;
@@ -263,11 +118,6 @@ const altLang = t.lang === 'de' ? 'en' : 'de';
   .nav__lang:hover {
     color: var(--c-red);
   }
-  .menu__lang {
-    font-size: var(--t-sm);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-  }
   .nav__cta {
     display: none;
     min-height: 40px;
@@ -277,159 +127,20 @@ const altLang = t.lang === 'de' ? 'en' : 'de';
   .nav.is-stuck .nav__cta {
     display: inline-flex;
   }
-  .nav__burger {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-  }
-  .nav__burger-lines,
-  .nav__burger-lines::before,
-  .nav__burger-lines::after {
-    display: block;
-    width: 16px;
-    height: 1.5px;
-    background: currentColor;
-  }
-  .nav__burger-lines {
-    position: relative;
-  }
-  .nav__burger-lines::before,
-  .nav__burger-lines::after {
-    content: '';
-    position: absolute;
-    left: 0;
-  }
-  .nav__burger-lines::before {
-    top: -5px;
-  }
-  .nav__burger-lines::after {
-    top: 5px;
-  }
-  .nav__cta {
-    white-space: nowrap;
-  }
-  /* Phones, sticky bar: wordmark + CTA + burger don't fit side by side →
-     keep the ring mark as brand, the CTA stays visible (conversion first). */
+  /* small phones, sticky: ring mark only, so the CTA fits */
   @media (max-width: 29.99rem) {
-    .nav.is-stuck .nav__bar {
-      gap: var(--s-3);
-    }
     .nav.is-stuck .nav__brand :global(.wordmark) {
       display: none;
     }
-    .nav.is-stuck .nav__ring {
-      width: 30px;
-      height: 30px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav.is-stuck {
+      animation: none;
     }
   }
-  @media (min-width: 40rem) {
-    .nav__cta {
-      display: inline-flex;
-    }
-    .nav--over:not(.is-stuck) .nav__cta {
-      --btn-bg: transparent;
-      border-color: currentColor;
-    }
-  }
-  @media (min-width: 78rem) {
-    .nav__acts {
-      display: block;
-    }
-    .nav__burger {
+  @media print {
+    .nav {
       display: none;
     }
-  }
-
-  /* Programme overlay (mobile) */
-  .menu {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    overflow-y: auto;
-    background:
-      linear-gradient(var(--c-paper), var(--c-paper)) padding-box,
-      var(--c-paper);
-    color: var(--c-ink);
-    animation: menu-in var(--d-med) var(--ease-out);
-  }
-  .menu[hidden] {
-    display: none;
-  }
-  @keyframes menu-in {
-    from {
-      opacity: 0;
-      transform: translateY(-12px);
-    }
-  }
-  .menu::before {
-    content: '';
-    display: block;
-    height: 8px;
-    background: var(--stripes);
-  }
-  .menu__inner {
-    display: grid;
-    gap: var(--s-5);
-    width: min(100% - 2 * var(--gutter), 32rem);
-    margin-inline: auto;
-    padding-block: var(--s-6) var(--s-7);
-  }
-  .menu__head {
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    text-align: center;
-    padding-bottom: var(--s-3);
-    border-bottom: 1px solid var(--c-ink);
-  }
-  .menu__list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-  }
-  .menu__list a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--s-4);
-    padding-block: 0.7rem;
-    border-bottom: 1px dotted var(--c-paper-3);
-    text-decoration: none;
-  }
-  .menu__num {
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--c-red);
-  }
-  .menu__label {
-    font-family: var(--f-display);
-    font-weight: var(--display-weight);
-    font-variation-settings: var(--display-variation);
-    font-size: var(--t-xl);
-  }
-  .menu__cta {
-    justify-self: center;
-  }
-  .menu__close {
-    justify-self: center;
-    background: none;
-    border: 0;
-    padding: var(--s-3);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  :global(html.menu-open) {
-    overflow: hidden;
   }
 </style>
