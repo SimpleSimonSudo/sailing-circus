@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && tsc -p worker && astro build",
+    "build": "astro check && tsc -p worker && astro build && node scripts/strip-design.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",

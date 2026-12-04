@@ -4,6 +4,7 @@ import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import { site } from '../content/site';
+import { enPath } from '../content/i18n';
 
 interface Props {
   title?: string;
@@ -14,6 +15,8 @@ interface Props {
   curtain?: boolean;
   /** absolute path of the Open Graph image in /public */
   ogImage?: string;
+  /** page exists in EN and DE → hreflang alternates */
+  i18n?: boolean;
 }
 const {
   title,
@@ -22,8 +25,13 @@ const {
   noindex = false,
   curtain = false,
   ogImage = '/og/og-home.jpg',
+  i18n = false,
 } = Astro.props;
-const fullTitle = title ? `${title} · ${site.title}` : `${site.title} – a short documentary`;
+const enHref = new URL(enPath(Astro.url.pathname), site.url).href;
+const deHref = new URL(`/de${enPath(Astro.url.pathname)}`, site.url).href;
+const fullTitle = title
+  ? `${title} · ${site.title}`
+  : `${site.title} – ${lang === 'de' ? 'ein kurzer Dokumentarfilm' : 'a short documentary'}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 
@@ -35,6 +43,9 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {i18n && <link rel="alternate" hreflang="en" href={enHref} />}
+    {i18n && <link rel="alternate" hreflang="de" href={deHref} />}
+    {i18n && <link rel="alternate" hreflang="x-default" href={enHref} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#f6f1e7" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -47,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:image" content={new URL(ogImage, site.url).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.title} – ${site.tagline}`} />
+    <meta property="og:image:alt" content={`${site.title} – ${description}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       document.documentElement.classList.add('js');

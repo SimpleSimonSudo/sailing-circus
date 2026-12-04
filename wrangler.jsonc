@@ -10,7 +10,7 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     // the worker only runs for these paths – everything else is pure static
-    "run_worker_first": ["/api/*", "/partner", "/partner/"],
+    "run_worker_first": ["/api/*", "/partner", "/partner/", "/de/partner", "/de/partner/"],
   },
   // Custom domains: wrangler deploy creates the DNS records (A/AAAA, proxied) + certificate.
   // The zone must be on Cloudflare and must not hold other A/AAAA/CNAME records for these names.

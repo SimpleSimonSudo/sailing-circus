@@ -1,16 +1,6 @@
 ---
-// Target of the no-JS form submission (303 redirect from the worker).
-import SimpleLayout from '../../layouts/SimpleLayout.astro';
-import { en as t } from '../../content/en';
+import Thanks from '../../views/Thanks.astro';
+import { en } from '../../content/en';
 ---
 
-<SimpleLayout title={t.form.successTitle} noindex>
-  <p class="act-mark">Admit one</p>
-  <h1>{t.form.successTitle}</h1>
-  <p>{t.form.successText}</p>
-  <p>
-    <a class="btn" href="/">
-      Back on board
-    </a>
-  </p>
-</SimpleLayout>
+<Thanks t={en} />

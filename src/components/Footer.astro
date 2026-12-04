@@ -3,12 +3,16 @@ import Wordmark from './Wordmark.astro';
 import RingMark from './RingMark.astro';
 import type { Dict } from '../content/en';
 import { site } from '../content/site';
+import { altLangPath } from '../content/i18n';
 
 interface Props {
   t: Dict;
   base?: string;
+  langSwitch?: boolean;
 }
-const { t, base = '/' } = Astro.props;
+const { t, base = '/', langSwitch = false } = Astro.props;
+const altHref = langSwitch ? altLangPath(Astro.url.pathname) : null;
+const altLang = t.lang === 'de' ? 'en' : 'de';
 const year = new Date().getFullYear();
 ---
 
@@ -18,10 +22,10 @@ const year = new Date().getFullYear();
     <div class="foot__brand">
       <RingMark size={34} class="foot__ring" />
       <Wordmark variant="inline" as="div" />
-      <p class="foot__tag">{site.tagline}</p>
+      <p class="foot__tag">{t.meta.tagline}</p>
       <p class="foot__prod">{site.production}</p>
     </div>
-    <nav class="foot__col" aria-label="Programme">
+    <nav class="foot__col" aria-label={t.nav.programme}>
       <ol>
         {t.nav.acts.map((a) => (
           <li>
@@ -33,16 +37,25 @@ const year = new Date().getFullYear();
       </ol>
     </nav>
     <div class="foot__col">
-      <p class="foot__h">Contact</p>
+      <p class="foot__h">{t.footer.contact}</p>
       <p>
         {site.contact.person}
         <br />
         <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
       </p>
-      <p class="foot__h">Info</p>
+      <ul>
+        {Object.values(site.links).map((l) => (
+          <li>
+            <a href={l.url} rel="noopener" target="_blank">
+              {l.label} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="foot__h">{t.footer.info}</p>
       <ul>
         <li>
-          <a href="/partner/">{t.footer.partner}</a>
+          <a href={`${t.base}/partner/`}>{t.footer.partner}</a>
         </li>
         <li>
           <a href="/impressum/">{t.footer.legal}</a>
@@ -50,6 +63,13 @@ const year = new Date().getFullYear();
         <li>
           <a href="/datenschutz/">{t.footer.privacy}</a>
         </li>
+        {altHref && (
+          <li>
+            <a href={altHref} hreflang={altLang} lang={altLang}>
+              {t.ui.langSwitchLabel}
+            </a>
+          </li>
+        )}
       </ul>
     </div>
   </div>

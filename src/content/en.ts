@@ -6,7 +6,18 @@
 import { site } from './site';
 
 export const en = {
-  lang: 'en' as const,
+  lang: 'en' as 'en' | 'de',
+  /** path prefix of this language ('' for English, '/de' for German) */
+  base: '',
+  ui: {
+    act: 'Act',
+    home: 'The Sailing Circus – home',
+    actsLabel: 'Acts',
+    aiLabel: 'AI concept',
+    yourTicket: 'Your ticket',
+    langSwitch: 'DE',
+    langSwitchLabel: 'Deutsche Version',
+  },
   nav: {
     acts: [
       { id: 'the-idea', num: 'I', label: 'The Idea' },
@@ -25,6 +36,7 @@ export const en = {
 
   hero: {
     shooting: `Shooting ${site.shoot.whereEn}`,
+    dates: site.shoot.labelEn as string,
     ctaPrimary: 'Become a partner',
     ctaSecondary: 'Discover the film',
   },
@@ -187,24 +199,28 @@ export const en = {
     safeLead: 'Your boats come back the way they left.',
     safe: [
       {
+        icon: 'rigging',
         title: 'Rigging',
         text: 'An experienced rigger installs the trapeze, approved with you in advance. No permanent changes to the boat.',
       },
       {
+        icon: 'fire',
         title: 'Fire',
         text: 'No fire spinning on or near the boats. Torches and fire breathing follow a safety plan with a dedicated safety person, agreed with you in advance.',
       },
       {
+        icon: 'insurance',
         title: 'Insurance',
         text: 'Production and accident insurance covering all stunts, plus the standard deposit.',
       },
-      { title: 'Crew', text: 'Three experienced skippers on board at all times.' },
+      { icon: 'crew', title: 'Crew', text: 'Three experienced skippers on board at all times.' },
     ],
   },
 
   voyage: {
     title: 'From script to screen',
     timetable: 'Timetable',
+    item: 'Item',
     youAreHere: 'You are here',
     festivalsTitle: 'Festivals',
     festivalsText: `We are making the film for a festival run in ${site.film.festivalRun}, with the International Ocean Film Tour as our main goal. Alongside it, we're aiming for festivals in three worlds: the ocean, short film and the circus.`,
@@ -240,6 +256,7 @@ export const en = {
     line: 'Come aboard and help us bring a little joy to the world.',
     formTitle: 'Send me the full proposal',
     formLead: "Tell us who you are and we'll send you the complete partnership proposal.",
+    mailSubject: 'Partnership proposal – The Sailing Circus',
     directTitle: 'Or talk to us directly',
   },
 
@@ -270,6 +287,10 @@ export const en = {
     errorText: 'Something went overboard. Please try again or write to us directly:',
   },
 
+  meta: {
+    tagline: site.tagline as string,
+  },
+
   partner: {
     metaTitle: 'For partners',
     metaDescription:
@@ -286,7 +307,66 @@ export const en = {
     moreText: 'The stunts, the story, the troupe and the festival plan – all on one page.',
   },
 
+  pages: {
+    thanksKicker: 'Admit one',
+    backOnBoard: 'Back on board',
+    errorTitle: 'Something went overboard.',
+    tryAgain: 'Try again',
+    lostTitle: 'This clown fell overboard.',
+    lostText: "The page you were looking for has drifted off. Let's get you back on deck.",
+  },
+
+  alt: {
+    hero: 'Two sailboats side by side on calm water at golden hour; between their masts an aerial artist hangs in a ring above the sea.',
+    clownPointing:
+      'A clown with a red nose and ruffled collar stands on a sailboat and points ahead, sails and sea behind her.',
+    stunts: [
+      'A fire artist seen from above, spinning a burning hoop at night.',
+      'A performer swings a fire hoop in a bright arc against the night.',
+      'Two acrobats balance on a stand-up paddle board in front of an anchored sailboat.',
+      'A man on a paddle board holds a burning torch at dusk, towed by a sailboat.',
+      'An acrobat stands on a partner’s shoulders between white sun sails, arms raised.',
+      'Juggling balls fly against a bright sky above a performer.',
+    ],
+    fisheye:
+      'A clown with a red nose and ruffled collar punches towards the camera on the deck of a sailboat; the crew works on the rigging behind her.',
+    scenes: [
+      'Clowns on a weathered sailboat moored between large white luxury yachts.',
+      'Two clowns face each other by torchlight in a harbor at night.',
+      'A clown juggles clubs and rings under water among fish.',
+    ],
+    smoke: 'Fire artists in thick smoke at night, flames glowing orange through the haze.',
+    manu: 'Black-and-white portrait of Manuel Schneider.',
+    valeria:
+      'Black-and-white stage photo of Valeria Alegria with a red clown nose, laughing, one hand raised.',
+    ignisPoster: 'Still from IGNIS: two torches burning in a dark forest.',
+    ignisStills: [
+      'Still from IGNIS: fire reflected in a mirror.',
+      'Still from IGNIS: a face in darkness.',
+      'Still from IGNIS: a figure above a sea of clouds.',
+    ],
+    kindlingPoster: 'Still from KINDLING: two small fires reflected on a mountain lake at night.',
+    kindlingStills: [
+      'Still from KINDLING: a dancer lying in a forest clearing.',
+      'Still from KINDLING: hair lit in red light.',
+      'Still from KINDLING: a brush painting on skin.',
+      'Still from KINDLING: fire in the dark.',
+    ],
+    showreelPoster: 'Title card of Manuel Schneider’s Showreel 2026 over snow.',
+    handshake:
+      'On a jetty, a clown in a striped costume bows and shakes hands with a smiling boat owner; crew carry luggage onto a sailboat.',
+    boatsWide:
+      'Wide view: two sailboats sail side by side into the evening sun, a ring rigged between their masts.',
+    cinema:
+      'A full cinema audience watches a screen showing two sailboats with a ring rigged between them.',
+    jugglers:
+      'Two jugglers in striped costumes stand on the bows of two sailboats and throw clubs to each other against the setting sun.',
+    fireHands: 'Hands held over a flame close to calm water, mirrored in the surface.',
+  },
+
   footer: {
+    contact: 'Contact',
+    info: 'Info',
     aiNote:
       'Images marked “AI concept” are generated visuals showing the intended look of the film.',
     legal: 'Legal notice',

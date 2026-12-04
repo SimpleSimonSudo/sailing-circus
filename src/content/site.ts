@@ -69,7 +69,7 @@ export const site = {
     city: '86391 Stadtbergen',
     country: 'Deutschland',
     // UID / VAT ID: only if one exists – leave empty otherwise.
-    vatId: '',
+    vatId: 'ATU83024914',
     purpose:
       'Informationen über das Filmprojekt „The Sailing Circus“ und Anbahnung von Partnerschaften.',
     // shows a visible "draft" banner on the legal pages until reviewed
@@ -81,6 +81,20 @@ export const site = {
     curtain: false,
     // third ticket "Crew partner" for brands without boats (approved 2026-12-04)
     supplierTicket: true,
+  },
+
+  // public links (footer + Manu's bio)
+  links: {
+    instagram: {
+      label: 'Instagram',
+      handle: '@manuel.visual',
+      url: 'https://www.instagram.com/manuel.visual/',
+    },
+    portfolio: {
+      label: 'Portfolio',
+      handle: 'manuelvisual.myportfolio.com',
+      url: 'https://manuelvisual.myportfolio.com/',
+    },
   },
 
   videos: {

@@ -2,6 +2,7 @@
 import Wordmark from './Wordmark.astro';
 import RingMark from './RingMark.astro';
 import type { Dict } from '../content/en';
+import { altLangPath } from '../content/i18n';
 
 interface Props {
   t: Dict;
@@ -10,17 +11,21 @@ interface Props {
   ctaHref?: string;
   /** start transparent on top of a dark hero */
   overHero?: boolean;
+  /** show the EN/DE switch (only on pages that exist in both languages) */
+  langSwitch?: boolean;
 }
-const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
+const { t, base = '', ctaHref = '#come-aboard', overHero = true, langSwitch = false } = Astro.props;
+const altHref = langSwitch ? altLangPath(Astro.url.pathname) : null;
+const altLang = t.lang === 'de' ? 'en' : 'de';
 ---
 
 <header class:list={['nav', { 'nav--over': overHero }]} data-nav>
   <div class="nav__bar">
-    <a class="nav__brand" href={base || '#top'} aria-label="The Sailing Circus – home">
+    <a class="nav__brand" href={base || '#top'} aria-label={t.ui.home}>
       <RingMark size={22} class="nav__ring" />
       <Wordmark variant="inline" as="span" />
     </a>
-    <nav class="nav__acts" aria-label="Acts">
+    <nav class="nav__acts" aria-label={t.ui.actsLabel}>
       <ol>
         {t.nav.acts.map((a) => (
           <li>
@@ -32,6 +37,17 @@ const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
         ))}
       </ol>
     </nav>
+    {altHref && (
+      <a
+        class="nav__lang"
+        href={altHref}
+        hreflang={altLang}
+        lang={altLang}
+        aria-label={t.ui.langSwitchLabel}
+      >
+        {t.ui.langSwitch}
+      </a>
+    )}
     <a class="btn nav__cta" href={ctaHref}>
       {t.nav.cta}
     </a>
@@ -54,7 +70,9 @@ const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
         {t.nav.acts.map((a) => (
           <li>
             <a href={`${base}#${a.id}`} data-menu-link>
-              <span class="menu__num">Act {a.num}</span>
+              <span class="menu__num">
+                {t.ui.act} {a.num}
+              </span>
               <span class="menu__label">{a.label}</span>
             </a>
           </li>
@@ -63,6 +81,11 @@ const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
       <a class="btn menu__cta" href={ctaHref} data-menu-link>
         {t.nav.cta}
       </a>
+      {altHref && (
+        <a class="menu__lang" href={altHref} hreflang={altLang} lang={altLang}>
+          {t.ui.langSwitchLabel}
+        </a>
+      )}
       <button class="menu__close" type="button" data-menu-close>
         {t.nav.close} ✕
       </button>
@@ -226,6 +249,24 @@ const { t, base = '', ctaHref = '#come-aboard', overHero = true } = Astro.props;
   }
   .nav__acts a:hover {
     color: inherit;
+  }
+  .nav__lang {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+  }
+  .nav__lang:hover {
+    color: var(--c-red);
+  }
+  .menu__lang {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
   }
   .nav__cta {
     display: none;

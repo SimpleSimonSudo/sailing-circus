@@ -1,14 +1,19 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import RingMark from '../components/RingMark.astro';
+import { en } from '../content/en';
+import { de } from '../content/de';
 ---
 
 <SimpleLayout title="Man overboard" noindex>
   <div class="lost">
     <RingMark size={88} class="lost__ring" />
     <p class="act-mark">Error 404</p>
-    <h1>This clown fell overboard.</h1>
-    <p>The page you were looking for has drifted off. Let's get you back on deck.</p>
+    <h1>{en.pages.lostTitle}</h1>
+    <p>{en.pages.lostText}</p>
+    <p lang="de" class="muted">
+      {de.pages.lostTitle} <a href="/de/">{de.pages.backOnBoard}</a>
+    </p>
     <div class="lost__ctas">
       <a class="btn" href="/">
         Back on board

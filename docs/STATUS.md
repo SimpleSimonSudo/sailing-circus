@@ -1,6 +1,6 @@
 # Projektstatus – Übergabe
 
-Stand: **2026-12-04** (Ende Session 2). Beim nächsten Start zuerst diese Datei lesen.
+Stand: **2026-12-04** (Ende Session 3). Beim nächsten Start zuerst diese Datei lesen.
 
 ## Wo wir stehen
 
@@ -20,23 +20,24 @@ Stand: **2026-12-04** (Ende Session 2). Beim nächsten Start zuerst diese Datei 
 DNS-Zone (Cloudflare): siehe `docs/DEPLOY.md` Abschnitt D1. **Mailpostfach contact@sailing-circus.at
 bleibt bei Variomedia (Paket „Basic“ nicht kündigen).**
 
+## Session 3 (2026-12-04) – erledigt
+
+- Impressum final (UID ATU83024914, kein Entwurfs-Banner), Einwilligungstext v2026-12-04, Datenschutz ergänzt
+  (Variomedia, Analytics-Skript). **To-do Auftraggeber:** AVV mit Variomedia im Kundenbereich abschließen.
+- Drittes Ticket „Crew partner“ live.
+- **Phase 3 (Deutsch) gebaut:** `/de/`, `/de/partner/`, `/de/thank-you/`, Sprachumschalter (Nav, Menü, Footer),
+  hreflang + x-default, DE-OG-Bilder, Sitemap mit DE, Worker für `/de/partner` + DE-Redirects.
+- `/design/` aus dem Produktions-Build entfernt. Instagram/Portfolio im Footer.
+
 ## Nächste Schritte (Reihenfolge)
 
-1. ✅ Erledigt 2026-12-04: www → Hauptdomain (Redirect Rule), Always Use HTTPS, DMARC (`p=none`),
-   Web Analytics (automatische Einbindung durch Cloudflare).
-2. **Freigaben vom Auftraggeber einholen** (blockieren den offiziellen Launch):
-   - Impressum-Daten: „Manuel Schneider, c/o Simon Schneider, Pappelweg 8, 86391 Stadtbergen“ ok?
-     Kontakt nur per E-Mail (keine Telefonnummer). Danach `site.legal.draft = false` (entfernt Entwurfs-Banner).
-   - Einwilligungstext im Formular (`src/content/en.ts` → `form.consent`).
-   - Datenschutz-Entwurf prüfen (`/datenschutz`) – Mail-Hoster **Variomedia** ergänzen; bei Web Analytics
-     erwähnen, dass das Skript von Cloudflare geladen wird (IP-Adresse wird dabei verarbeitet).
-   - `worker/partners.json` mit echten Slugs/Firmennamen für die Briefe befüllen
-     (Testeintrag `test-charter` dann entfernen).
-3. **Vor dem Launch:** `/design/` aus dem Produktions-Build nehmen (noch öffentlich erreichbar, noindex).
-4. **Phase 3 – Deutsch** (`/de/`, `src/content/de.ts`, Sprachumschalter, hreflang, DE-OG-Bilder).
-5. Danach Phase 4 (`/press`) und Phase 5 (Feinschliff): CSS inline (`build.inlineStylesheets`, ~0,4 s),
-   Font-Fallback-Metriken (CLS 0,045 auf `/partner`), Font-Preload/Subsetting, CSP, Lighthouse ≥ 95,
-   neuer Vorhang-Entwurf. Hero-Bild: höher aufgelöstes Original anfragen (nur 1376 px breit → auf Handys weich).
+1. Auftraggeber liest die DE-Texte gegen (`src/content/de.ts` bzw. https://sailing-circus.at/de/).
+2. **Phase 3b – HR + IT:** zuerst nur `/hr/partner/` und `/it/partner/` (Charterfirmen). Dafür `hr.ts`/`it.ts`
+   als `Dict`, Locales in `astro.config.mjs`, Worker-Routen + `run_worker_first`, Rechtstexte bleiben DE.
+   Die Übersetzungen sollte idealerweise eine Muttersprachlerin oder ein Muttersprachler gegenlesen.
+3. Phase 4 (`/press`), Phase 5 (Feinschliff): CSS inline, Font-Fallback-Metriken, CSP, Lighthouse ≥ 95,
+   neuer Vorhang-Entwurf, höher aufgelöstes Hero-Bild.
+4. Offen beim Auftraggeber: Crew-Fotos/Namen, Crew-Zahlen (Skipper/Artists), Hero-Bild, Vorhang-Feedback.
 
 Offene Fragen im Detail: `docs/OPEN_QUESTIONS.md`.
 

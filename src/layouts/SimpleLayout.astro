@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { en as t } from '../content/en';
+import { dicts } from '../content/i18n';
 
 interface Props {
   title: string;
@@ -12,10 +12,12 @@ interface Props {
   draft?: boolean;
 }
 const { title, description, noindex = false, lang = 'en', draft = false } = Astro.props;
+const t = dicts[lang];
+const home = `${t.base}/`;
 ---
 
 <BaseLayout title={title} description={description} noindex={noindex} lang={lang}>
-  <Nav t={t} base="/" ctaHref="/partner/#proposal" overHero={false} />
+  <Nav t={t} base={home} ctaHref={`${t.base}/partner/#proposal`} overHero={false} />
   <main id="main" class="simple">
     <div class="wrap simple__inner">
       {draft && (
@@ -26,7 +28,7 @@ const { title, description, noindex = false, lang = 'en', draft = false } = Astr
       <slot />
     </div>
   </main>
-  <Footer t={t} base="/" />
+  <Footer t={t} base={home} />
 </BaseLayout>
 
 <style>

@@ -35,3 +35,28 @@
 - Hero-„AI concept“-Label über den Scrim gelegt (war kaum lesbar); dichterer Scrim hinter „Who we are“ auf Handys.
 - Scroll-Spy entfernt die Markierung beim Verlassen eines Akts; Wortmarke mit echten Leerzeichen (a11y/SEO).
 - `interest-cohort` aus Permissions-Policy entfernt (veraltet, Konsolenwarnung).
+
+## 2026-12-04 – Session 3: Freigaben + Phase 3 (Deutsch)
+
+- **Impressum final** (Entwurfs-Banner weg): Medieninhaber Manuel Schneider c/o Simon Schneider, UID ATU83024914.
+  **Steuernummer bewusst nicht veröffentlicht**: verlangt weder § 5 ECG noch § 25 MedienG (UID reicht), unnötige Angabe.
+- **Einwilligungstext** in der Fassung des Auftraggebers („… I understand that I can withdraw my consent at any time.“),
+  Version `2026-12-04`; DE analog.
+- **Datenschutz**: Variomedia ergänzt. Grund: Dort liegen alle Formularanfragen und Mails, also echte Verarbeitung personenbezogener Daten.
+  Analytics-Abschnitt nennt jetzt das von Cloudflare geladene Skript + IP-Verarbeitung; Einleitung sagt
+  „keine Nutzerprofile“ statt „keine Tracking-Tools“ (sonst Widerspruch zur Analytics).
+- **Drittes Ticket „Crew partner“** (Nº 0003) für Marken ohne Boote: volle Breite, ohne Streifen, CTA
+  „Let's talk“ wählt im Formular „Gear & props“ vor. Leistungen bewusst nur eine Teilmenge der Partner-Option
+  (Einsatz der Ausrüstung in Fotos/Footage, Abspann, Social, Screenings) + „Paket nach Beitrag“: keine neuen Versprechen.
+- **Kein öffentliches Proposal-PDF**, keine Bestätigungsmail (Code vorhanden, aus: `SEND_CONFIRMATION`).
+- **Briefe/QR-Personalisierung zurückgestellt** (erst Mails): Funktion bleibt, Testeintrag bleibt harmlos.
+- **i18n-Architektur**: Seiten als Views (`src/views/Home.astro`, `Partner.astro`, `Thanks.astro`), die ein
+  Wörterbuch `t` bekommen; `src/pages/*` und `src/pages/de/*` sind dünne Wrapper. `de.ts` ist als `Dict` typisiert,
+  also bricht der Build, wenn eine Übersetzung fehlt. Alt-Texte stehen jetzt im Wörterbuch (`t.alt`).
+- **Rechtstexte nur auf Deutsch** (`/impressum`, `/datenschutz`), keine `/de/`-Kopien, Sprachumschalter dort ausgeblendet.
+- **404 zweisprachig** in einer Datei (statisches Hosting liefert genau eine 404.html).
+- Act-Namen DE: Die Idee · Die Stunts · Die Geschichte · Die Truppe · An Bord · Die Reise · Finale.
+  „Admit one“ bleibt Englisch (Ticket-Motiv, wie gedruckte Karte); „AI concept“ → „KI-Konzept“.
+- Worker: `/de/partner` personalisiert ebenfalls; No-JS-Redirect nach Sprache (`/de/thank-you/`).
+- **`/design/` nicht mehr im Produktions-Build** (`scripts/strip-design.mjs`); OG-Bilder jetzt mit `npm run dev` rendern.
+- Instagram + Portfolio von Manu im Footer und an seiner Bio-Karte.

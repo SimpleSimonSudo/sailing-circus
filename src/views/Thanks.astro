@@ -1,0 +1,38 @@
+---
+// Target of the no-JS form submission (303 redirect from the worker).
+import SimpleLayout from '../layouts/SimpleLayout.astro';
+import type { Dict } from '../content/en';
+import { site } from '../content/site';
+
+interface Props {
+  t: Dict;
+  error?: boolean;
+}
+const { t, error = false } = Astro.props;
+---
+
+{error ? (
+  <SimpleLayout title={t.pages.errorTitle} lang={t.lang} noindex>
+    <p class="act-mark">Oops</p>
+    <h1>{t.pages.errorTitle}</h1>
+    <p>
+      {t.form.errorText} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+    </p>
+    <p>
+      <a class="btn btn--ghost" href={`${t.base}/partner/#proposal`}>
+        {t.pages.tryAgain}
+      </a>
+    </p>
+  </SimpleLayout>
+) : (
+  <SimpleLayout title={t.form.successTitle} lang={t.lang} noindex>
+    <p class="act-mark">{t.pages.thanksKicker}</p>
+    <h1>{t.form.successTitle}</h1>
+    <p>{t.form.successText}</p>
+    <p>
+      <a class="btn" href={`${t.base}/`}>
+        {t.pages.backOnBoard}
+      </a>
+    </p>
+  </SimpleLayout>
+)}

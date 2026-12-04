@@ -52,7 +52,9 @@ widths.push(src.width);
       priority={priority}
       loading={priority ? 'eager' : 'lazy'}
     />
-    {ai && <span class="ai-label">AI concept</span>}
+    {ai && (
+      <span class="ai-label">{Astro.currentLocale === 'de' ? 'KI-Konzept' : 'AI concept'}</span>
+    )}
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

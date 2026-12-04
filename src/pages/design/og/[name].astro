@@ -9,14 +9,23 @@ import jugglers from '../../../assets/images/ai/jugglers-on-bows.jpg';
 
 export function getStaticPaths() {
   return [
-    { params: { name: 'og-home' }, props: { img: 'boats', kicker: site.production } },
+    { params: { name: 'og-home' }, props: { img: 'boats', kicker: site.production, de: false } },
     {
       params: { name: 'og-partner' },
-      props: { img: 'jugglers', kicker: 'Partnership proposal · Admit one' },
+      props: { img: 'jugglers', kicker: 'Partnership proposal · Admit one', de: false },
+    },
+    { params: { name: 'og-home-de' }, props: { img: 'boats', kicker: site.production, de: true } },
+    {
+      params: { name: 'og-partner-de' },
+      props: { img: 'jugglers', kicker: 'Partnerschafts-Proposal · Admit one', de: true },
     },
   ];
 }
-const { img, kicker } = Astro.props as { img: 'boats' | 'jugglers'; kicker: string };
+const { img, kicker, de } = Astro.props as {
+  img: 'boats' | 'jugglers';
+  kicker: string;
+  de: boolean;
+};
 ---
 
 <BaseLayout title="OG" noindex>
@@ -34,9 +43,11 @@ const { img, kicker } = Astro.props as { img: 'boats' | 'jugglers'; kicker: stri
     <div class="og__text">
       <p class="og__k">{kicker}</p>
       <Wordmark class="og__wm" />
-      <p class="og__meta">Shooting at sea · {site.shoot.labelEn}</p>
+      <p class="og__meta">
+        {de ? `Dreh auf See · ${site.shoot.labelDe}` : `Shooting at sea · ${site.shoot.labelEn}`}
+      </p>
     </div>
-    <span class="og__ai">AI concept</span>
+    <span class="og__ai">{de ? 'KI-Konzept' : 'AI concept'}</span>
   </div>
 </BaseLayout>
 

@@ -3,7 +3,7 @@
  * Responsive timetable: Gantt grid on desktop, vertical list on mobile.
  * "You are here" marker from the build date.
  */
-import { MONTHS, YEAR_OF, timeline, monthIndex } from '../content/timeline';
+import { MONTHS, MONTHS_DE, YEAR_OF, timeline, monthIndex } from '../content/timeline';
 import type { Dict } from '../content/en';
 
 interface Props {
@@ -11,6 +11,8 @@ interface Props {
 }
 const { t } = Astro.props;
 const now = monthIndex();
+const de = t.lang === 'de';
+const months = de ? MONTHS_DE : MONTHS;
 const cols = MONTHS.length;
 // mobile: show the "You are here" badge only once (first active row)
 let badgeShown = false;
@@ -21,9 +23,9 @@ let badgeShown = false;
   <div class="gantt" role="table" aria-label={t.voyage.timetable}>
     <div class="gantt__head" role="row">
       <span class="gantt__corner" role="columnheader">
-        <span class="visually-hidden">Item</span>
+        <span class="visually-hidden">{t.voyage.item}</span>
       </span>
-      {MONTHS.map((m, i) => (
+      {months.map((m, i) => (
         <span class="gantt__month" role="columnheader">
           {m}
           {(i === 0 || i === 1) && <small>{YEAR_OF(i)}</small>}
@@ -33,17 +35,21 @@ let badgeShown = false;
     {timeline.map((g) => (
       <div class="gantt__group" role="rowgroup" data-phase={g.phase}>
         <div class="gantt__phase" role="row">
-          <span role="rowheader">{g.title}</span>
+          <span role="rowheader">{de ? g.titleDe : g.title}</span>
         </div>
         {g.rows.map((r) => (
           <div class="gantt__row" role="row">
             <span class="gantt__label" role="rowheader">
-              {r.label}
+              {de ? r.labelDe : r.label}
             </span>
             <span class="gantt__track" role="cell">
-              <span class="visually-hidden">{r.when}</span>
+              <span class="visually-hidden">{de ? r.whenDe : r.when}</span>
               {r.spans.map(([a, b]) => (
-                <span class="gantt__bar" style={`grid-column:${a + 1} / ${b + 2}`} title={r.when} />
+                <span
+                  class="gantt__bar"
+                  style={`grid-column:${a + 1} / ${b + 2}`}
+                  title={de ? r.whenDe : r.when}
+                />
               ))}
             </span>
           </div>
@@ -61,7 +67,7 @@ let badgeShown = false;
   <ol class="vlist">
     {timeline.map((g) => (
       <li class="vlist__group" data-phase={g.phase}>
-        <h3 class="vlist__phase">{g.title}</h3>
+        <h3 class="vlist__phase">{de ? g.titleDe : g.title}</h3>
         <ul>
           {g.rows.map((r) => {
             const active = now !== null && r.spans.some(([a, b]) => now >= a && now <= b);
@@ -69,8 +75,8 @@ let badgeShown = false;
             if (badge) badgeShown = true;
             return (
               <li class:list={['vlist__row', { 'is-now': active }]}>
-                <span class="vlist__when">{r.when}</span>
-                <span class="vlist__label">{r.label}</span>
+                <span class="vlist__when">{de ? r.whenDe : r.when}</span>
+                <span class="vlist__label">{de ? r.labelDe : r.label}</span>
                 {badge && <span class="vlist__now">{t.voyage.youAreHere}</span>}
               </li>
             );

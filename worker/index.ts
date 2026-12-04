@@ -51,7 +51,7 @@ export default {
 
     if (url.pathname === '/api/proposal') return handleProposal(request, env, url);
 
-    if (url.pathname === '/partner' || url.pathname === '/partner/') {
+    if (/^\/(de\/)?partner\/?$/.test(url.pathname)) {
       return handlePartner(request, env, url);
     }
 
@@ -64,7 +64,8 @@ export default {
 // ---------------------------------------------------------------------------
 async function handlePartner(request: Request, env: Env, url: URL): Promise<Response> {
   const slugParam = url.searchParams.get('for');
-  const assetUrl = new URL('/partner/', url.origin);
+  const de = url.pathname.startsWith('/de/');
+  const assetUrl = new URL(de ? '/de/partner/' : '/partner/', url.origin);
   const asset = await env.ASSETS.fetch(new Request(assetUrl, { headers: request.headers }));
   if (!slugParam) return withHeaders(asset);
 
@@ -105,7 +106,13 @@ const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 
 type Result = { ok: true } | { ok: false; error: string; fields?: string[] };
 
-function reply(request: Request, url: URL, status: number, body: Result): Response {
+function reply(
+  request: Request,
+  url: URL,
+  status: number,
+  body: Result,
+  lang: 'en' | 'de' = 'en',
+): Response {
   const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
   if (wantsJson) {
     return withHeaders(
@@ -115,7 +122,8 @@ function reply(request: Request, url: URL, status: number, body: Result): Respon
       }),
     );
   }
-  const target = body.ok ? '/thank-you/' : '/thank-you/error/';
+  const prefix = lang === 'de' ? '/de' : '';
+  const target = `${prefix}${body.ok ? '/thank-you/' : '/thank-you/error/'}`;
   return withHeaders(Response.redirect(new URL(target, url.origin).href, 303));
 }
 
@@ -139,8 +147,10 @@ async function handleProposal(request: Request, env: Env, url: URL): Promise<Res
     return reply(request, url, 400, { ok: false, error: 'bad_request' });
   }
 
+  const lang: 'en' | 'de' = clean(form.get('lang'), 5) === 'de' ? 'de' : 'en';
+
   // honeypot → pretend success, send nothing
-  if (clean(form.get('website'), 200)) return reply(request, url, 200, { ok: true });
+  if (clean(form.get('website'), 200)) return reply(request, url, 200, { ok: true }, lang);
 
   const data = {
     name: oneLine(clean(form.get('name'), 120)),
@@ -152,7 +162,7 @@ async function handleProposal(request: Request, env: Env, url: URL): Promise<Res
     consent: clean(form.get('consent'), 10),
     consentVersion: oneLine(clean(form.get('consent_version'), 40)),
     consentText: oneLine(clean(form.get('consent_text'), 400)),
-    lang: clean(form.get('lang'), 5) === 'de' ? 'de' : 'en',
+    lang,
     slug: clean(form.get('for'), 60).toLowerCase(),
   };
 
@@ -162,17 +172,17 @@ async function handleProposal(request: Request, env: Env, url: URL): Promise<Res
   if (!EMAIL_RE.test(data.email)) missing.push('email');
   if (data.consent !== 'yes') missing.push('consent');
   if (missing.length)
-    return reply(request, url, 422, { ok: false, error: 'invalid', fields: missing });
+    return reply(request, url, 422, { ok: false, error: 'invalid', fields: missing }, lang);
 
   // Turnstile (only enforced when a secret is configured)
   if (env.TURNSTILE_SECRET_KEY) {
     const token = clean(form.get('cf-turnstile-response'), 2048);
     const ok = token && (await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, request));
-    if (!ok) return reply(request, url, 400, { ok: false, error: 'turnstile' });
+    if (!ok) return reply(request, url, 400, { ok: false, error: 'turnstile' }, lang);
   }
 
   if (!env.RESEND_API_KEY) {
-    return reply(request, url, 503, { ok: false, error: 'not_configured' });
+    return reply(request, url, 503, { ok: false, error: 'not_configured' }, lang);
   }
 
   const partner = partnerName(data.slug);
@@ -208,7 +218,7 @@ async function handleProposal(request: Request, env: Env, url: URL): Promise<Res
     subject: oneLine(`Proposal request: ${data.company} – ${data.name}`).slice(0, 200),
     text,
   });
-  if (!sent) return reply(request, url, 502, { ok: false, error: 'send_failed' });
+  if (!sent) return reply(request, url, 502, { ok: false, error: 'send_failed' }, lang);
 
   if (env.SEND_CONFIRMATION === 'true') {
     const de = data.lang === 'de';
@@ -225,7 +235,7 @@ async function handleProposal(request: Request, env: Env, url: URL): Promise<Res
     });
   }
 
-  return reply(request, url, 200, { ok: true });
+  return reply(request, url, 200, { ok: true }, lang);
 }
 
 async function verifyTurnstile(token: string, secret: string, request: Request): Promise<boolean> {

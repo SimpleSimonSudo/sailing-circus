@@ -18,7 +18,7 @@ const { t } = Astro.props;
 const f = t.form;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const CONSENT_VERSION = '2026-12-04';
-const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent('Partnership proposal – The Sailing Circus')}`;
+const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(t.finale.mailSubject)}`;
 ---
 
 <form
@@ -143,7 +143,7 @@ const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent('Partn
 
 <div class="pform-success" data-success hidden tabindex="-1">
   <p class="pform-success__stamp" aria-hidden="true">
-    Admit one
+    {t.aboard.admit}
   </p>
   <h3>{f.successTitle}</h3>
   <p>{f.successText}</p>

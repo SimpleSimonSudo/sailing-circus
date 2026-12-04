@@ -9,10 +9,10 @@ interface Props {
 }
 const { t, headingLevel: H = 'h3' } = Astro.props;
 const icons: Record<string, string> = {
-  Rigging: 'M12 3v6m0 0a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-7-6h14',
-  Fire: 'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z',
-  Insurance: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Zm-3 9 2 2 4-4',
-  Crew: 'M12 3v15m0 0c-3 0-6-1.5-7-4m7 4c3 0 6-1.5 7-4M8 7h8M12 21v0',
+  rigging: 'M12 3v6m0 0a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-7-6h14',
+  fire: 'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z',
+  insurance: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Zm-3 9 2 2 4-4',
+  crew: 'M12 3v15m0 0c-3 0-6-1.5-7-4m7 4c3 0 6-1.5 7-4M8 7h8M12 21v0',
 };
 ---
 
@@ -20,7 +20,7 @@ const icons: Record<string, string> = {
   <div class="safe__media">
     <Photo
       src={fireHands}
-      alt="Hands held over a flame close to calm water, mirrored in the surface."
+      alt={t.alt.fireHands}
       sizes="(min-width: 64rem) 40vw, 100vw"
       focus="50% 50%"
       fill
@@ -44,7 +44,7 @@ const icons: Record<string, string> = {
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d={icons[s.title] ?? icons.Crew} />
+              <path d={icons[s.icon] ?? icons.crew} />
             </svg>
             {s.title}
           </dt>
