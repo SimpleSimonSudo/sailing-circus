@@ -1,6 +1,6 @@
 # Projektstatus – Übergabe
 
-Stand: **2026-12-04** (Ende Session 3). Beim nächsten Start zuerst diese Datei lesen.
+Stand: **2026-12-04** (Ende Session 4). Beim nächsten Start zuerst diese Datei lesen.
 
 ## Wo wir stehen
 
@@ -34,6 +34,16 @@ bleibt bei Variomedia (Paket „Basic“ nicht kündigen).**
 Startseite komplett neu: eine Seite, kurz, Sponsor-Benefit im Zentrum. `/partner` leitet auf `/#partner` um.
 Details: DECISIONS.md „v2 nach Feedback von Manu“. Inhalte aus `slide_decs/…_V2.pptx`.
 
+## v2.3–v2.5 (2026-12-04, Abend)
+
+- Hero-Bild jetzt aus `HeroBild_Close_4k.png` (3200 px, scharf auch auf großen Screens).
+- Stunts: erstes Bild = Luftartistin im Ring von oben (`aerial-hoop-above-boats`).
+- Narrated scenes: Unterwasser-Jongleur → Truppe im Schlauchboot am Strand (`clowns-dinghy-beach`).
+- Hero: Ring-Icon über dem Titel entfernt, Titel höhenabhängig skaliert → Artistin im Ring überall frei
+  (Messung: `npm run shots:hero`, Details DECISIONS.md v2.5).
+- Ungenutzt in STILLS: `magnific_put-the-girl-in-the-hoop-into-the-foreground_…png` (Ring-Variante, näher) und
+  `HeroBild_4k.png` (weite Totale, als `boats-aerial-ring-wide` Reserve).
+
 ## Nächste Schritte (Reihenfolge)
 
 1. Manu + Auftraggeber schauen v2 am Handy an; Texte gegenlesen (`src/content/en.ts`, `de.ts`).
@@ -41,8 +51,8 @@ Details: DECISIONS.md „v2 nach Feedback von Manu“. Inhalte aus `slide_decs/�
    als `Dict`, Locales in `astro.config.mjs`, Worker-Routen + `run_worker_first`, Rechtstexte bleiben DE.
    Die Übersetzungen sollte idealerweise eine Muttersprachlerin oder ein Muttersprachler gegenlesen.
 3. Phase 4 (`/press`), Phase 5 (Feinschliff): CSS inline, Font-Fallback-Metriken, CSP, Lighthouse ≥ 95,
-   neuer Vorhang-Entwurf, höher aufgelöstes Hero-Bild.
-4. Offen beim Auftraggeber: Crew-Fotos/Namen, Crew-Zahlen (Skipper/Artists), Hero-Bild, Vorhang-Feedback.
+   neuer Vorhang-Entwurf.
+4. Offen beim Auftraggeber: Crew-Fotos/Namen, Crew-Zahlen (Skipper/Artists), Vorhang-Feedback.
 
 Offene Fragen im Detail: `docs/OPEN_QUESTIONS.md`.
 
