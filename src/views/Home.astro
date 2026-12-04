@@ -16,15 +16,16 @@ import type { Dict } from '../content/en';
 import { site } from '../content/site';
 
 import heroImg from '../assets/images/ai/boats-aerial-ring.jpg';
-import hoopAbove from '../assets/images/real/fire-hoop-from-above.jpg';
-import shoulderStand from '../assets/images/real/acro-shoulder-stand-sails.jpg';
-import hoopPortrait from '../assets/images/real/fire-hoop-portrait.jpg';
+import ringWide from '../assets/images/ai/boats-aerial-ring-wide.jpg';
+import torchSup from '../assets/images/ai/fire-torch-sup.jpg';
+import underwater from '../assets/images/ai/clown-underwater-fish.jpg';
 import hippie from '../assets/images/ai/hippie-boat-yachts.jpg';
 import torchNight from '../assets/images/ai/clowns-torch-night.jpg';
 import underwaterJuggling from '../assets/images/ai/clown-underwater-juggling.jpg';
 import handshake from '../assets/images/ai/clown-handshake-harbour.jpg';
 import brandSail from '../assets/images/ai/brand-sail-handstand.jpg';
 import phone from '../assets/images/ai/phone-filming-juggler.jpg';
+import cinema from '../assets/images/ai/cinema-screening.jpg';
 import manu from '../assets/images/crew/manuel-schneider.jpg';
 import valeria from '../assets/images/crew/valeria-alegria.jpg';
 import ignis3 from '../assets/images/work/ignis-3-torches.jpg';
@@ -75,42 +76,29 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
       <div class="wrap">
         <header class="head reveal">
           <p class="act-mark">{t.film.kicker}</p>
-          <h2 id="film-h">{t.film.title}</h2>
-          <p class="lead">{t.film.text}</p>
+          <h2 id="film-h">{t.stunts.title}</h2>
+          <p class="lead">
+            {t.film.text} {t.stunts.text}
+          </p>
         </header>
       </div>
-      <!-- three real photos, each at full size and uncropped (v2.1) -->
-      <div class="stunts">
-        <Photo
-          class="stunts__a reveal"
-          src={hoopAbove}
-          alt={t.alt.stunts[0]}
-          sizes="100vw"
-          quality={90}
-        />
-        <Photo
-          class="stunts__b reveal"
-          src={shoulderStand}
-          alt={t.alt.stunts[1]}
-          focus="24% 50%"
-          sizes="100vw"
-          quality={90}
-        />
-        <div class="wrap stunts__pair">
+      <!-- masts · fire on a surfboard · under water: 3 uncropped AI stills (1376 px → shown ≤ 1/3 width) -->
+      <div class="wrap stunts">
+        {[ringWide, torchSup, underwater].map((src, i) => (
           <Photo
-            class="stunts__c reveal"
-            src={hoopPortrait}
-            alt={t.alt.stunts[2]}
-            sizes="(min-width: 56rem) 40vw, 100vw"
+            class="reveal"
+            src={src}
+            alt={t.alt.stunts[i]}
+            ai
+            sizes="(min-width: 56rem) 30vw, 100vw"
             quality={90}
           />
-          <p class="claim reveal">{t.film.claim}</p>
-        </div>
+        ))}
       </div>
       <div class="wrap">
         <header class="head head--small reveal">
-          <h3>{t.film.storyTitle}</h3>
-          <p>{t.film.storyText}</p>
+          <h3>{t.scenes.title}</h3>
+          <p>{t.scenes.text}</p>
         </header>
         <div class="scenes">
           {scenes.map((s, i) => (
@@ -121,7 +109,7 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
               ai
               aspect="4 / 3"
               focus={s.focus}
-              caption={t.film.scenes[i]}
+              caption={t.scenes.captions[i] || undefined}
               sizes="(min-width: 64rem) 33vw, 85vw"
             />
           ))}
@@ -143,7 +131,6 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
     <section class="act campaign" aria-labelledby="campaign-h">
       <div class="wrap">
         <header class="head reveal">
-          <p class="act-mark">{t.campaign.kicker}</p>
           <h2 id="campaign-h">{t.campaign.title}</h2>
           <p class="lead">{t.campaign.text}</p>
         </header>
@@ -168,47 +155,57 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
       </div>
     </section>
 
-    <!-- REACH -->
-    <section class="act act--night reach" aria-labelledby="reach-h">
-      <div class="wrap">
-        <header class="head reveal">
-          <p class="act-mark">{t.reach.kicker}</p>
-          <h2 id="reach-h">{t.reach.title}</h2>
-        </header>
-        <ul class="stats">
-          {t.reach.items.map((it) => (
-            <li class="reveal">
-              <p class="stats__big">
-                {it.big} <span>{it.label}</span>
-              </p>
-              <p>{it.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="reach__fest reveal">{t.reach.festivals}</p>
-
-        <div class="social">
-          <Photo
-            class="social__img reveal"
-            src={phone}
-            alt={t.alt.phone}
-            ai
-            aspect="1 / 1"
-            focus="55% 62%"
-            sizes="(min-width: 64rem) 34vw, 100vw"
-          />
-          <div class="social__text reveal">
-            <h3>{t.reach.socialTitle}</h3>
-            <ol>
-              {t.reach.social.map((s) => (
-                <li>
-                  <span>{s.when}</span>
-                  <p>{s.title}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+    <!-- SOCIAL MEDIA -->
+    <section class="act act--night social-sec" aria-labelledby="social-h">
+      <div class="wrap social">
+        <Photo
+          class="social__img reveal"
+          src={phone}
+          alt={t.alt.phone}
+          ai
+          aspect="1 / 1"
+          focus="55% 62%"
+          sizes="(min-width: 64rem) 34vw, 100vw"
+        />
+        <div class="social__text reveal">
+          <h2 id="social-h">{t.social.title}</h2>
+          <p class="social__intro">{t.social.text}</p>
+          <ol>
+            {t.social.steps.map((st) => (
+              <li>
+                <span>{st.when}</span>
+                <p>
+                  <strong>{st.title}.</strong> {st.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p class="reach">
+            <span class="reach__big">{t.social.reach}</span>
+            <span class="reach__text">{t.social.reachText}</span>
+          </p>
         </div>
+      </div>
+    </section>
+
+    <!-- FILM FESTIVALS (goals, never promised) -->
+    <section class="act festivals" aria-labelledby="fest-h">
+      <div class="wrap fest">
+        <div class="fest__text reveal">
+          <h2 id="fest-h">{t.festivals.title}</h2>
+          <p>{t.festivals.text}</p>
+          <p class="fest__note">{t.festivals.note}</p>
+          <h3>{t.festivals.beyondTitle}</h3>
+          <p>{t.festivals.beyondText}</p>
+        </div>
+        <Photo
+          class="reveal"
+          src={cinema}
+          alt={t.alt.cinema}
+          ai
+          aspect="4 / 3"
+          sizes="(min-width: 64rem) 45vw, 100vw"
+        />
       </div>
     </section>
 
@@ -217,6 +214,7 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
       <div class="wrap">
         <header class="head reveal">
           <h2 id="tickets-h">{t.tickets.title}</h2>
+          <p class="looking__k">{t.tickets.lookingTitle}</p>
           <ul class="looking">
             {t.tickets.looking.map((l) => (
               <li>{l}</li>
@@ -268,15 +266,7 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
             </article>
           ))}
         </div>
-        <p class="crew reveal">
-          {t.team.crew.map((c, i) => (
-            <span>
-              {c}
-              {i < t.team.crew.length - 1 && <em aria-hidden="true"> · </em>}
-            </span>
-          ))}
-        </p>
-        <p class="crew__note reveal">{t.team.crewNote}</p>
+        <p class="crew reveal">{t.team.crewText}</p>
 
         <h3 class="work__title reveal">{t.team.workTitle}</h3>
         <div class="work">
@@ -373,39 +363,12 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
   /* ---------- film ---------- */
   .stunts {
     display: grid;
-    gap: var(--s-2);
-  }
-  /* phones: the panorama gets a little more height, centred on the acrobat */
-  .stunts :global(.stunts__b .photo__frame) {
-    aspect-ratio: 4 / 3;
-  }
-  @media (min-width: 40rem) {
-    .stunts :global(.stunts__b .photo__frame) {
-      aspect-ratio: auto;
-    }
-  }
-  .stunts__pair {
-    display: grid;
-    gap: var(--s-6);
-    align-items: center;
-    margin-top: var(--s-6);
+    gap: var(--s-3);
   }
   @media (min-width: 56rem) {
     .stunts {
-      gap: var(--s-3);
+      grid-template-columns: repeat(3, 1fr);
     }
-    .stunts__pair {
-      grid-template-columns: 5fr 7fr;
-      gap: var(--s-8);
-    }
-  }
-  .claim {
-    font-family: var(--f-display);
-    font-size: var(--t-3xl);
-    font-style: italic;
-    line-height: 1.05;
-    color: var(--c-gold);
-    text-align: center;
   }
   /* swipe rows on phones, grids on desktop */
   .scenes,
@@ -514,54 +477,8 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
     color: var(--c-ink-soft);
   }
 
-  /* ---------- reach ---------- */
-  .stats {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--s-7);
-  }
-  @media (min-width: 56rem) {
-    .stats {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--s-6);
-    }
-  }
-  .stats li {
-    display: grid;
-    gap: var(--s-3);
-    align-content: start;
-  }
-  .stats__big {
-    font-family: var(--f-display);
-    font-size: clamp(3.6rem, 2.4rem + 5vw, 6.5rem);
-    line-height: 0.9;
-    color: var(--c-gold);
-  }
-  .stats__big span {
-    display: block;
-    margin-top: var(--s-2);
-    font-family: var(--f-text);
-    font-size: var(--t-sm);
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--c-on-night);
-  }
-  .stats li > p:last-child {
-    color: var(--c-on-night-soft);
-    max-width: 22rem;
-  }
-  .reach__fest {
-    margin-top: var(--s-7);
-    padding-top: var(--s-5);
-    border-top: 1px solid rgb(243 236 224 / 0.15);
-    font-size: var(--t-sm);
-    color: var(--c-on-night-soft);
-    max-width: 52rem;
-  }
+  /* ---------- social media ---------- */
   .social {
-    margin-top: var(--s-section);
     display: grid;
     gap: var(--s-7);
     align-items: center;
@@ -572,15 +489,22 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
       gap: var(--s-8);
     }
   }
-  .social__text h3 {
-    font-size: var(--t-2xl);
-    margin-bottom: var(--s-6);
+  .social__text h2,
+  .fest__text h2 {
+    font-size: var(--t-3xl);
+    line-height: 1.02;
+  }
+  .social__intro {
+    margin-top: var(--s-4);
+    color: var(--c-on-night-soft);
+    max-width: 34rem;
   }
   .social__text ol {
     list-style: none;
     padding: 0;
+    margin-top: var(--s-6);
     display: grid;
-    gap: var(--s-5);
+    gap: var(--s-4);
   }
   .social__text li {
     display: grid;
@@ -596,10 +520,79 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
     color: var(--c-gold);
   }
   .social__text li p {
-    font-size: var(--t-lg);
+    color: var(--c-on-night-soft);
+  }
+  .social__text li strong {
+    color: var(--c-on-night);
+  }
+  .reach {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    margin-top: var(--s-7);
+  }
+  .reach__big {
+    font-family: var(--f-display);
+    font-size: clamp(3.4rem, 2.4rem + 4vw, 5.5rem);
+    line-height: 0.9;
+    color: var(--c-gold);
+  }
+  .reach__text {
+    max-width: 16rem;
+    color: var(--c-on-night-soft);
+    font-size: var(--t-sm);
+  }
+
+  /* ---------- festivals ---------- */
+  .fest {
+    display: grid;
+    gap: var(--s-7);
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .fest {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--s-8);
+    }
+  }
+  .fest__text {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .fest__text > p {
+    color: var(--c-ink-soft);
+    max-width: 40rem;
+  }
+  .fest__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--t-sm);
+  }
+  .fest__list span {
+    display: inline-block;
+    min-width: 11rem;
+    font-weight: 700;
+    color: var(--c-red);
+  }
+  .fest__note {
+    font-size: var(--t-sm);
+    font-style: italic;
+  }
+  .fest__text h3 {
+    margin-top: var(--s-4);
+    font-size: var(--t-xl);
   }
 
   /* ---------- tickets ---------- */
+  .looking__k {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-red);
+  }
   .looking {
     list-style: none;
     padding: 0;
@@ -668,15 +661,7 @@ const providerName = (p: string) => (p === 'youtube' ? 'YouTube' : 'Vimeo');
   .crew {
     margin-top: var(--s-7);
     font-family: var(--f-display);
-    font-size: var(--t-xl);
-  }
-  .crew em {
-    color: var(--c-gold);
-    font-style: normal;
-  }
-  .crew__note {
-    color: var(--c-on-night-soft);
-    margin-top: var(--s-2);
+    font-size: var(--t-lg);
   }
   .work__title {
     margin-top: var(--s-section);

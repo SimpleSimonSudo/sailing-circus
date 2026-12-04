@@ -28,7 +28,7 @@ const icons: Record<string, string> = {
   </div>
   <div class="safe__body">
     <H class="safe__title">{t.safe.title}</H>
-    <p class="safe__lead">{t.safe.lead}</p>
+    {t.safe.lead && <p class="safe__lead">{t.safe.lead}</p>}
     <dl class="safe__list">
       {t.safe.items.map((s) => (
         <div class="safe__item">

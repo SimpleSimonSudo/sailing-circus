@@ -1,9 +1,12 @@
 /**
- * Deutsche Website-Texte (v2). Gleiche Struktur wie en.ts (TypeScript prüft das).
- * Anrede: Sie. Fakten kommen aus site.ts. Festival- und Markennamen bleiben im Original.
+ * Deutsche Website-Texte (v2.2): orientiert sich an den Folien (Partnership Proposal V2).
+ * Gleiche Struktur wie en.ts (TypeScript prüft das). Anrede: Sie. Fakten kommen aus site.ts.
  */
 import { site } from './site';
 import type { Dict } from './en';
+
+const tagline =
+  'Ein kurzer Dokumentarfilm über eine Truppe von Artistinnen und Artisten, die in See sticht, um die Manege aufs Meer zu bringen.';
 
 export const de: Dict = {
   lang: 'de',
@@ -17,12 +20,7 @@ export const de: Dict = {
   },
   nav: { cta: 'Partner werden' },
 
-  meta: {
-    tagline:
-      'Ein kurzer Dokumentarfilm über eine Truppe von Artistinnen und Artisten, die in See sticht, um die Manege aufs Meer zu bringen.',
-    description:
-      'Eine Zirkustruppe sticht im Sommer 2027 in See und macht zwei Segelboote zur Manege. Ein kurzer Dokumentarfilm und eine Kampagne für Ihre Marke.',
-  },
+  meta: { tagline, description: tagline },
 
   hero: {
     shooting: `Dreh ${site.shoot.whereDe}`,
@@ -32,82 +30,108 @@ export const de: Dict = {
 
   film: {
     kicker: 'Der Film',
-    title: 'Echte Stunts. Mitten auf dem Meer.',
-    text: `Ein kurzer Dokumentarfilm, ${site.film.lengthDe} lang. Unsere Artisten hängen an den Masten, jonglieren mit Feuer auf dem Surfboard und performen unter Wasser.`,
-    claim: 'Jeder Stunt ist echt.',
-    storyTitle: 'Und eine Geschichte dazu.',
-    storyText:
-      'Inszenierte Szenen und ein Erzähler bringen den Humor. Die Geschichte schreiben wir mit einem preisgekrönten Drehbuchautor.',
-    scenes: [
-      'Ein Hippie-Boot voller Clowns in einem Hafen voller Luxusyachten.',
-      'Ein Hafen bei Nacht und ein Plan, auf den nur Clowns kommen.',
-      'Unter Wasser geht die Show weiter.',
-    ],
+    text: `Ein stilisierter Dokumentarfilm von ${site.film.lengthDe} über unsere Truppe aus Zirkusartisten, die aufs Meer hinaussegelt und ihre Boote zur Manege macht.`,
+  },
+
+  stunts: {
+    title: 'Die Stunts',
+    text: 'Unsere Artisten hängen an den Masten, jonglieren mit Feuer auf dem Surfboard und performen unter Wasser.',
+  },
+
+  scenes: {
+    title: 'Erzählte Szenen',
+    text: 'Inszenierte Szenen bringen Humor und Struktur. Die Geschichte entwickeln wir mit einem preisgekrönten Drehbuchautor.',
+    captions: ['', '', ''],
   },
 
   stage: {
     kicker: 'Die Partnerschaft',
-    title: 'Ihre Boote sind die Bühne.',
-    text: 'Die Boote sind Zuhause, Probenraum und Manege der Truppe. Ihre Flotte ist in jedem Kapitel des Films zu sehen.',
+    title: 'Ihre Boote als Bühne',
+    text: 'Die Boote sind Zuhause, Probenraum und Manege der Truppe. Ihre Flotte ist in jedem Kapitel des Films zu sehen: Seite an Seite unter Segeln, mit Trapez aufgeriggt oder im Hintergrund einer Feuershow.',
   },
 
   campaign: {
-    kicker: 'Was Sie davon haben',
-    title: 'Eine Kampagne nur für Ihre Flotte.',
-    text: 'Während wir den Film drehen, drehen wir Ihre Kampagne. Ihre Boote werden zur schwimmenden Manege. Solche Bilder bekommt kein gewöhnliches Boots-Shooting.',
+    title: 'Ihre eigene Kampagne',
+    text: 'Während wir den Film drehen, entsteht eine Kampagne nur für Ihre Flotte. Ihre Boote werden zur schwimmenden Manege, festgehalten auf eine Art, die kein gewöhnliches Boots-Shooting bieten kann.',
     items: [
       {
         title: 'Brand-Film',
-        text: '60 bis 90 Sekunden aus der Reise geschnitten, Ihre Marke im Mittelpunkt.',
+        text: 'Ihr eigener kurzer Film, 60 bis 90 Sekunden, aus der Reise geschnitten.',
       },
       { title: 'Social Content', text: 'Reels und Clips im Hochformat, fertig zum Posten.' },
       {
         title: 'Fotografie',
-        text: 'Hochwertige Bilder für Website, Katalog und Buchungsplattformen.',
+        text: 'Hochwertige Bilder von Bord für Web, Print und Kampagnen.',
       },
       {
         title: 'Gemeinsam entwickelt',
-        text: 'Die Idee entwickeln wir mit Ihnen, bevor wir ablegen.',
+        text: 'Die Idee entwickeln wir vor dem Dreh gemeinsam mit Ihnen.',
       },
     ],
   },
 
-  reach: {
-    kicker: 'Ihre Boote auf der Leinwand',
-    title: 'Sichtbar weit über den Hafen hinaus.',
-    items: [
+  social: {
+    title: 'Social Media',
+    text: 'Artisten, Filmemacher, Freunde und Segler verfolgen unsere Arbeit und teilen sie.',
+    steps: [
       {
-        big: '300+',
-        label: 'Städte',
-        text: 'Die International Ocean Film Tour ist unser Hauptziel für 2028: 7 Länder, Kinos in ganz Europa.',
+        when: 'Juni – Juli 2027',
+        title: 'Während des Drehs',
+        text: 'Tägliche Stories von Bord, Ihre Marke verlinkt.',
       },
       {
-        big: '7k+',
-        label: 'Follower',
-        text: 'Auf den Kanälen der Crew, und dabei ist erst die Hälfte der Crew an Bord.',
+        when: 'Herbst 2027',
+        title: 'Nach dem Dreh',
+        text: 'Fotos und Reels von der Reise.',
       },
       {
-        big: 'TV',
-        label: '& Streaming',
-        text: 'Nach den Festivals bieten wir den Film Sendern an, zuerst Red Bull TV und ServusTV.',
+        when: '2028',
+        title: 'Zur Veröffentlichung',
+        text: 'Teaser, Trailer und Behind-the-Scenes-Clips rund um die Premiere.',
       },
     ],
-    festivals:
-      'Außerdem auf unserer Liste: CINEMARE Kiel, Ocean Film Festival San Francisco, VIENNA SHORTS, Odense, Diagonale und Circus & Film Köln.',
-    socialTitle: 'Ihre Marke, die ganze Reise lang verlinkt.',
-    social: [
-      { when: 'Juni – Juli 2027', title: 'Tägliche Stories von Bord, bereit zum Teilen.' },
-      { when: 'Herbst 2027', title: 'Fotos und Reels von der Reise.' },
-      { when: '2028', title: 'Teaser, Trailer und Behind the Scenes rund um die Premiere.' },
+    reachLabel: 'Unsere Reichweite heute',
+    reach: site.reach.followers,
+    reachText: 'Follower, und dabei ist erst die Hälfte unserer Crew an Bord.',
+  },
+
+  festivals: {
+    title: 'Filmfestivals',
+    text: 'Wir machen den Film für eine Festivalauswertung 2028. Hauptziel ist die International Ocean Film Tour mit Vorführungen in über 300 Städten in 7 Ländern.',
+    note: 'Das sind unsere Ziele. Eine Festivalauswahl kann man nicht versprechen.',
+    groups: [
+      {
+        title: 'Meeresfilmfestivals',
+        items: [
+          ['CINEMARE Kiel', 'Europas größtes jährliches Meeresfilmfestival'],
+          [
+            'International Ocean Film Festival San Francisco',
+            'Partnerfestival von CINEMARE in den USA',
+          ],
+        ],
+      },
+      {
+        title: 'Kurzfilmfestivals',
+        items: [
+          ['VIENNA SHORTS', 'Qualifizierend für Oscar, BAFTA und EFA'],
+          ['Odense International Film Festival', 'Dänemarks ältestes Filmfestival'],
+          ['Diagonale', 'Das Festival des österreichischen Films'],
+        ],
+      },
+      { title: 'Zirkus', items: [['Circus & Film network', 'Köln']] },
     ],
+    beyondTitle: 'Nach den Festivals',
+    beyondText:
+      'Nach der Festivalauswertung bieten wir den Film Sendern und Streaming-Plattformen an, zuerst Red Bull TV und ServusTV.',
   },
 
   tickets: {
-    title: 'Zwei Wege an Bord.',
+    title: 'Was Sie bekommen',
+    lookingTitle: 'Was wir suchen',
     looking: [
       `Zwei Segelboote ab ${site.boats.minLengthFt} ft, idealerweise baugleich`,
       site.shoot.labelDe,
-      'Außen gelebt, innen solide. Charakter schlägt Hochglanz.',
+      'Ein Boot mit Geschichte: außen gelebt, innen solide. Charme und Charakter sind uns wichtiger als Hochglanz.',
     ],
     admit: 'Admit one',
     you: 'für Sie',
@@ -118,14 +142,14 @@ export const de: Dict = {
         name: 'Hauptpartner',
         sub: 'Boote vollständig gestellt',
         perks: [
-          'Ihr eigener Brand-Film',
-          'Eigene Aufnahmen Ihrer Flotte: Drohne, unter Segeln, Details, Innenräume',
+          'Brand-Film',
           '20–30 Fotos für Website, Katalog und Buchungsplattformen',
           '2–3 Social Clips',
+          'Eigene Aufnahmen Ihrer Flotte: Drohne, unter Segeln, Details und Innenräume',
           'Eigene Titelkarte im Abspann',
-          `Erwähnung auf unseren Social-Media-Kanälen (${site.reach.followers} Follower)`,
-          'Ihr Name bei all unseren Vorführungen',
-          'Bonus: Sichtbarkeit auf Festivals, falls ausgewählt',
+          `Sichtbarkeit auf den Social-Media-Kanälen von Crew und Artisten (${site.reach.followers} Follower)`,
+          'Sichtbarkeit bei unseren eigenen Vorführungen des Films',
+          'Bonus: Sichtbarkeit auf Festivals, falls der Film ausgewählt wird',
         ],
       },
       {
@@ -133,100 +157,102 @@ export const de: Dict = {
         name: 'Partner',
         sub: 'Boote zum reduzierten Preis',
         perks: [
-          'Aufnahmen und Fotos Ihrer Flotte vom Dreh',
+          'Ausgewählte Aufnahmen und Fotos Ihrer Flotte, entstanden während des Drehs',
           '1–2 Social Clips',
           'Nennung im Abspann',
-          `Erwähnung auf unseren Social-Media-Kanälen (${site.reach.followers} Follower)`,
-          'Ihr Name bei all unseren Vorführungen',
-          'Bonus: Sichtbarkeit auf Festivals, falls ausgewählt',
+          `Sichtbarkeit auf den Social-Media-Kanälen von Crew und Artisten (${site.reach.followers} Follower)`,
+          'Sichtbarkeit bei unseren eigenen Vorführungen des Films',
+          'Bonus: Sichtbarkeit auf Festivals, falls der Film ausgewählt wird',
         ],
       },
     ],
     supplier: {
-      name: 'Keine Boote?',
-      text: 'Ausrüstung, Requisiten oder andere Unterstützung sind genauso willkommen. Wir schnüren ein Paket rund um Ihren Beitrag.',
+      name: 'Crew-Partner',
+      text: 'Keine Boote, aber Ausrüstung, Requisiten oder andere Unterstützung? Auch willkommen an Bord.',
       cta: 'Sprechen wir darüber',
     },
   },
 
   safe: {
-    title: 'In sicheren Händen.',
-    lead: 'Ihre Boote kommen so zurück, wie sie losgefahren sind.',
+    title: 'In sicheren Händen',
+    lead: '',
     items: [
       {
         icon: 'rigging',
         title: 'Rigging',
-        text: 'Ein Profi-Rigger baut das Trapez ein, mit Ihnen abgestimmt. Keine dauerhaften Veränderungen.',
+        text: 'Ein erfahrener Rigger baut das Trapez ein, vorab mit Ihnen abgestimmt. Keine dauerhaften Veränderungen.',
       },
       {
         icon: 'fire',
         title: 'Feuer',
-        text: 'Kein Feuer-Spinning auf oder neben den Booten. Sicherheitsplan und eigene Sicherheitsperson.',
+        text: 'Kein Feuer-Spinning auf oder neben den Booten. Fackeln folgen einem Sicherheitsplan mit Sicherheitsperson.',
       },
       {
         icon: 'insurance',
         title: 'Versicherung',
-        text: 'Produktions- und Unfallversicherung, dazu die übliche Kaution.',
+        text: 'Produktions- und Unfallversicherung für alle Stunts, dazu die übliche Kaution.',
       },
-      { icon: 'crew', title: 'Skipper', text: 'Zwei erfahrene Skipper sind jederzeit an Bord.' },
+      { icon: 'crew', title: 'Crew', text: 'Zwei erfahrene Skipper sind jederzeit an Bord.' },
     ],
   },
 
   team: {
-    title: 'Wer wir sind.',
-    text: 'Filmemacher und Zirkusartisten, die meisten von uns aus Innsbruck.',
+    title: 'Wer wir sind',
+    text: 'In unserem Team kommen Filmemacher und Zirkusartisten aus aller Welt zusammen, die meisten von uns leben in Innsbruck.',
+    helmTitle: 'Am Steuer',
     people: [
       {
         name: 'Manuel Schneider',
         role: 'Head of Film',
-        bio: 'Skifilme in Crews für Red Bull und The North Face. Drei Monate auf See mit Sea Shepherd, an Bord für Kamera und Drohne zuständig.',
+        bio: 'Skifilm-Produktion in Crews für Red Bull und The North Face, drei Monate mit Sea Shepherd auf See, an Bord für Kamera und Drohne zuständig.',
       },
       {
         name: 'Valeria Alegria',
         role: 'Head of Circus',
-        bio: 'Feuer, Multi-Hoop, Clownerie und physisches Theater. Gründerin von Innsfire, auf Bühnen in Europa und Argentinien.',
+        bio: 'Internationale Performerin und Gründerin von Innsfire. Feuer, Multi-Hula-Hoop, Clownerie und physisches Theater.',
       },
     ],
-    crew: [
-      `${site.crew.skippers} Skipper`,
-      `${site.crew.artists} Artisten`,
-      'ein Regisseur',
-      'ein Drehbuchautor',
-    ],
-    crewNote: 'Die Kerncrew ist an Bord und schon an der Arbeit.',
-    workTitle: 'Was wir schon gemacht haben',
+    crewTitle: 'Die Crew',
+    crewText:
+      'Die Kerncrew ist an Bord: zwei Skipper, drei Artisten, ein Regisseur und ein Drehbuchautor.',
+    workTitle: 'Unsere Arbeiten',
+    workText:
+      'Wir haben schon zusammen gearbeitet. Ein kleiner Einblick in das, was bereits entstanden ist.',
     works: [
-      { key: 'ignis', title: 'IGNIS', text: 'Kurzfilm' },
-      { key: 'kindling', title: 'KINDLING', text: 'Kurzfilm' },
+      {
+        key: 'ignis',
+        title: 'IGNIS',
+        text: 'Kurzfilm',
+      },
+      {
+        key: 'kindling',
+        title: 'KINDLING',
+        text: 'Kurzfilm',
+      },
       { key: 'showreel', title: 'Showreel 2026', text: 'Manuel Schneider' },
     ],
     play: 'Abspielen',
-    videoConsent: (provider: string) =>
-      `Beim Abspielen wird das Video von ${provider} geladen. ${provider} kann dabei Daten wie Ihre IP-Adresse verarbeiten.`,
+    videoConsent: (provider: string) => `Lädt den Player von ${provider} erst beim Klick.`,
   },
 
   voyage: {
-    title: 'Die Reise.',
+    title: 'Vom Drehbuch auf die Leinwand',
     steps: [
       {
-        when: 'Jetzt – Juni 2027',
-        title: 'Drehbuch, Crew, Stunts',
-        text: 'Story, Partner, Kostüme und Proben.',
+        when: 'Dez. 2026 – Juni 2027',
+        title: 'Vorproduktion',
+        text: 'Drehbuch, Förderungen, Partner, Crew, Proben.',
       },
-      {
-        when: '21. Juni – 4. Juli 2027',
-        title: 'Dreh auf See',
-        text: 'Zwei Wochen, zwei Boote, ein Zirkus.',
-      },
+      { when: '21. Juni – 4. Juli 2027', title: 'Dreh', text: 'Dreh auf See.' },
       {
         when: 'Juli – Dez. 2027',
-        title: 'Ihre Kampagne',
+        title: 'Postproduktion',
         text: 'Fotos im Juli, Brand-Film und Clips bis Dezember.',
       },
       {
-        when: 'Dez. 2027 – 2028',
-        title: 'Premiere & Festivals',
-        text: 'Premiere in Innsbruck, danach die Festivals.',
+        when: 'Okt. 2027 – 2028',
+        title: 'Festivals & Release',
+        text: 'Premiere in Innsbruck, Festivals, Online-Release.',
       },
     ],
     now: 'Sie sind hier',
@@ -234,10 +260,10 @@ export const de: Dict = {
 
   finale: {
     line: 'Kommen Sie an Bord und helfen Sie uns, ein bisschen Freude in die Welt zu bringen.',
-    formTitle: 'Das ganze Proposal anfordern.',
+    formTitle: 'Senden Sie mir das Proposal',
     formLead:
-      'Sagen Sie uns, wer Sie sind. Wir schicken Ihnen alles, meist innerhalb weniger Tage.',
-    direct: 'Oder schreiben Sie an',
+      'Hinterlassen Sie Ihre Daten, und wir schicken Ihnen das vollständige Partnerschafts-Proposal per E-Mail.',
+    direct: 'Kontakt: Manuel Schneider,',
     mailSubject: 'Partnerschafts-Proposal – The Sailing Circus',
   },
 
@@ -245,7 +271,7 @@ export const de: Dict = {
     name: 'Name',
     company: 'Firma',
     email: 'E-Mail',
-    message: 'Möchten Sie uns noch etwas sagen?',
+    message: 'Nachricht',
     optional: 'optional',
     consent:
       'Ich möchte das Partnerschafts-Proposal erhalten und per E-Mail zu The Sailing Circus kontaktiert werden. Mir ist bewusst, dass ich meine Einwilligung jederzeit widerrufen kann.',
@@ -261,7 +287,6 @@ export const de: Dict = {
     errorText:
       'Da ist etwas über Bord gegangen. Bitte versuchen Sie es noch einmal oder schreiben Sie uns:',
   },
-
   pages: {
     thanksKicker: 'Admit one',
     backOnBoard: 'Zurück an Bord',
@@ -270,13 +295,12 @@ export const de: Dict = {
     lostTitle: 'Dieser Clown ist über Bord gegangen.',
     lostText: 'Die gesuchte Seite ist abgetrieben. Wir holen Sie zurück an Deck.',
   },
-
   alt: {
     hero: 'Zwei Segelboote liegen im goldenen Abendlicht nebeneinander auf ruhigem Wasser; zwischen ihren Masten hängt eine Luftartistin in einem Ring über dem Meer.',
     stunts: [
-      'Eine Feuerartistin von oben, sie lässt nachts einen brennenden Reifen kreisen.',
-      'Ein Akrobat steht zwischen weißen Sonnensegeln auf den Schultern seines Partners, die Arme erhoben.',
-      'Eine Artistin schwingt einen Feuerreifen in einem hellen Bogen durch die Nacht.',
+      'Zwei Segelboote segeln Seite an Seite in die Abendsonne, zwischen ihren Masten eine Luftartistin im Ring.',
+      'Ein Mann auf einem Paddleboard hält in der Dämmerung eine brennende Fackel, gezogen von einem Segelboot.',
+      'Eine Clownin im gestreiften Kostüm schwimmt unter Wasser zwischen Fischen.',
     ],
     scenes: [
       'Clowns auf einem verwitterten Segelboot, das zwischen großen weißen Luxusyachten festgemacht hat.',
@@ -307,7 +331,7 @@ export const de: Dict = {
     contact: 'Kontakt',
     info: 'Info',
     aiNote:
-      'Mit „KI-Konzept“ gekennzeichnete Bilder sind KI-generierte Visualisierungen, die den geplanten Look des Films zeigen.',
+      'Mit „KI-Konzept“ gekennzeichnete Bilder sind KI-generierte Konzeptbilder, die den geplanten Look des Films zeigen.',
     legal: 'Impressum',
     privacy: 'Datenschutz',
   },

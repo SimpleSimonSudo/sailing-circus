@@ -1,6 +1,6 @@
 /**
- * English website copy (v2, Dec 2026): short, headline-led, sponsor benefit first.
- * Source: Partnership Proposal V2 (slide_decs/). Facts come from site.ts.
+ * English website copy (v2.2): wording follows the Partnership Proposal V2 slides
+ * (slide_decs/), only lightly shortened. Facts come from site.ts.
  * de.ts has the same shape (typed as Dict, so a missing translation breaks the build).
  */
 import { site } from './site';
@@ -20,8 +20,7 @@ export const en = {
 
   meta: {
     tagline: site.tagline as string,
-    description:
-      'A circus troupe sets sail in summer 2027 and turns two sailboats into a circus ring. A short documentary, and a campaign for your brand.',
+    description: site.tagline as string,
   },
 
   hero: {
@@ -31,80 +30,112 @@ export const en = {
   },
 
   film: {
-    kicker: 'The film',
-    title: 'Real stunts. Out at sea.',
-    text: `A short documentary, ${site.film.lengthEn} long. Our artists hang from the masts, juggle fire on a surfboard and perform under water.`,
-    claim: 'Every stunt is real.',
-    storyTitle: 'And a story to tell.',
-    storyText:
-      'Scripted scenes and a narrator bring the humor. We are writing the story with an award-winning screenwriter.',
-    scenes: [
-      'A hippie boat full of clowns in a harbor of luxury yachts.',
-      'A harbor at night and a plan only clowns could come up with.',
-      'Down below, the show goes on.',
-    ],
+    kicker: 'The movie',
+    text: `A stylized documentary of ${site.film.lengthEn} about our troupe of circus artists sailing out to sea and turning their boats into a circus ring.`,
+  },
+
+  stunts: {
+    title: 'The stunts',
+    text: 'Our performers hang from the masts, juggle fire on a surfboard and perform under water.',
+  },
+
+  scenes: {
+    title: 'Narrated scenes',
+    text: 'Scripted scenes bring humor and structure. We are developing the storyline with an award-winning screenwriter.',
+    captions: ['', '', ''],
   },
 
   stage: {
     kicker: 'The partnership',
-    title: 'Your boats are the stage.',
-    text: "The boats are the troupe's home, rehearsal space and circus ring. Your fleet is in every chapter of the film.",
+    title: 'Your boats as the stage',
+    text: "The boats are the troupe's home, rehearsal space and circus ring. Your fleet appears in every chapter of the film: sailing side by side, rigged for the trapeze or in the background of a fire show.",
   },
 
   campaign: {
-    kicker: "What's in it for you",
-    title: 'A campaign made only for your fleet.',
-    text: 'While we shoot the film, we shoot your campaign. Your boats become a floating circus stage. Pictures no regular boat shoot can get.',
+    title: 'Your own unique campaign',
+    text: 'While we shoot the film, we create a campaign made only for your fleet. Your boats become a floating circus stage, captured in a way no regular boat shoot can offer.',
     items: [
       {
         title: 'Brand film',
-        text: '60 to 90 seconds, cut from the voyage, your brand at its heart.',
+        text: 'Your own short film, 60 to 90 seconds, cut from the voyage.',
       },
-      { title: 'Social content', text: 'Reels and clips in vertical format, ready to post.' },
+      {
+        title: 'Social content',
+        text: 'Reels and clips in vertical format, ready to post.',
+      },
       {
         title: 'Photography',
-        text: 'High-end stills for your website, catalogue and booking platforms.',
+        text: 'High-end stills from on board for web, print and campaigns.',
       },
-      { title: 'Shaped with you', text: 'We develop the idea together before we set sail.' },
+      {
+        title: 'Shaped with you',
+        text: 'We develop the idea together with you before the shoot.',
+      },
     ],
   },
 
-  reach: {
-    kicker: 'Your boats on screen',
-    title: 'Seen far beyond the harbor.',
-    items: [
+  social: {
+    title: 'Social media',
+    text: 'Artists, filmmakers, friends and sailors follow our work and share it.',
+    steps: [
       {
-        big: '300+',
-        label: 'cities',
-        text: 'The International Ocean Film Tour is our main goal for 2028: 7 countries, cinemas across Europe.',
+        when: 'June – July 2027',
+        title: 'During the shoot',
+        text: 'Daily stories from on board, your brand tagged.',
       },
       {
-        big: '7k+',
-        label: 'followers',
-        text: "Across the crew's channels today, with only half of the crew on board so far.",
+        when: 'Autumn 2027',
+        title: 'After the shoot',
+        text: 'Photos and reels from the voyage.',
       },
       {
-        big: 'TV',
-        label: '& streaming',
-        text: 'After the festivals we pitch the film to broadcasters, starting with Red Bull TV and ServusTV.',
+        when: '2028',
+        title: 'At release',
+        text: 'Teasers, trailers and behind the scenes around the premiere.',
       },
     ],
-    festivals:
-      'Also on our list: CINEMARE Kiel, Ocean Film Festival San Francisco, VIENNA SHORTS, Odense, Diagonale and Circus & Film Cologne.',
-    socialTitle: 'Your brand, tagged all the way.',
-    social: [
-      { when: 'June – July 2027', title: 'Daily stories from on board, ready to repost.' },
-      { when: 'Autumn 2027', title: 'Photos and reels from the voyage.' },
-      { when: '2028', title: 'Teasers, trailer and behind the scenes around the premiere.' },
+    reachLabel: 'Our reach today',
+    reach: site.reach.followers as string,
+    reachText: 'Followers, with only half of our crew on board so far.',
+  },
+
+  festivals: {
+    title: 'Film festivals',
+    text: 'We are making the film for a festival run in 2028. Our main goal is the International Ocean Film Tour, with screenings in 300+ cities in 7 countries.',
+    note: 'These are our goals. A festival selection cannot be promised.',
+    groups: [
+      {
+        title: 'Ocean film festivals',
+        items: [
+          ['CINEMARE Kiel', "Europe's biggest annual ocean film festival"],
+          [
+            'International Ocean Film Festival San Francisco',
+            "CINEMARE's partner festival in the US",
+          ],
+        ],
+      },
+      {
+        title: 'Short film festivals',
+        items: [
+          ['VIENNA SHORTS', 'Oscar-, BAFTA- and EFA-qualifying'],
+          ['Odense International Film Festival', "Denmark's oldest film festival"],
+          ['Diagonale', 'The festival of Austrian film'],
+        ],
+      },
+      { title: 'Circus', items: [['Circus & Film network', 'Cologne']] },
     ],
+    beyondTitle: 'Beyond festivals',
+    beyondText:
+      'After the festival run, we will pitch the film to broadcasters and streaming platforms, starting with Red Bull TV and ServusTV.',
   },
 
   tickets: {
-    title: 'Two ways on board.',
+    title: 'What you get',
+    lookingTitle: "What we're looking for",
     looking: [
-      `Two sailboats, ${site.boats.minLengthFt} ft or more, ideally the same model`,
+      `Two sailboats of ${site.boats.minLengthFt} ft or more, ideally the same model`,
       site.shoot.labelEn,
-      'Lived-in on the outside, solid on the inside. Character beats shine.',
+      'A boat with some history: lived-in on the outside, solid on the inside. Charm and character matter more to us than shine.',
     ],
     admit: 'Admit one',
     you: 'You',
@@ -115,13 +146,13 @@ export const en = {
         name: 'Main partner',
         sub: 'Boats provided in full',
         perks: [
-          'Your own brand film',
-          'Dedicated footage of your fleet: drone, sailing, details, interior',
+          'Brand film',
           '20–30 photos for website, catalogue and booking platforms',
           '2–3 social clips',
-          'Your own title card in the credits',
-          `Shout-outs on our social channels (${site.reach.followers} followers)`,
-          'Your name at all our screenings',
+          'Dedicated footage of your fleet: drone, sailing, details and interior',
+          'Own title card in the credits',
+          `Exposure on the crew's and artists' social channels (${site.reach.followers} followers)`,
+          'Exposure at our own screenings of the film',
           'Bonus: festival exposure if selected',
         ],
       },
@@ -130,100 +161,105 @@ export const en = {
         name: 'Partner',
         sub: 'Boats at a reduced rate',
         perks: [
-          'Footage and photos of your fleet from the shoot',
+          'Selected footage and photos of your fleet, captured during the shoot',
           '1–2 social clips',
           'Name in the end titles',
-          `Shout-outs on our social channels (${site.reach.followers} followers)`,
-          'Your name at all our screenings',
+          `Exposure on the crew's and artists' social channels (${site.reach.followers} followers)`,
+          'Exposure at our own screenings of the film',
           'Bonus: festival exposure if selected',
         ],
       },
     ],
     supplier: {
-      name: 'No boats?',
-      text: 'Gear, props or other support are just as welcome. We build a package around what you bring.',
+      name: 'Crew partner',
+      text: 'No boats, but gear, props or other support? Welcome on board too.',
       cta: "Let's talk",
     },
   },
 
   safe: {
-    title: 'Safe hands on board.',
-    lead: 'Your boats come back the way they left.',
+    title: 'Safe hands on board',
+    lead: '',
     items: [
       {
         icon: 'rigging',
         title: 'Rigging',
-        text: 'A pro rigger installs the trapeze, agreed with you. No permanent changes.',
+        text: 'An experienced rigger installs the trapeze, approved with you in advance. No permanent changes.',
       },
       {
         icon: 'fire',
         title: 'Fire',
-        text: 'No fire spinning on or near the boats. Safety plan and safety person.',
+        text: 'No fire spinning on or near the boats. Torches follow a safety plan with a safety person.',
       },
       {
         icon: 'insurance',
         title: 'Insurance',
-        text: 'Production and accident insurance, plus the standard deposit.',
+        text: 'Production and accident insurance covering all stunts, plus the standard deposit.',
       },
-      { icon: 'crew', title: 'Skippers', text: 'Two experienced skippers on board at all times.' },
+      {
+        icon: 'crew',
+        title: 'Crew',
+        text: `${site.crew.skippers === 2 ? 'Two' : String(site.crew.skippers)} experienced skippers on board at all times.`,
+      },
     ],
   },
 
   team: {
-    title: 'Who we are.',
-    text: 'Filmmakers and circus artists, most of us based in Innsbruck.',
+    title: 'Who we are',
+    text: 'Our team brings together filmmakers and circus artists from around the world, most of us based in Innsbruck.',
+    helmTitle: 'At the helm',
     people: [
       {
         name: 'Manuel Schneider',
         role: 'Head of Film',
-        bio: 'Ski films with crews for Red Bull and The North Face. Three months at sea with Sea Shepherd as camera and drone operator.',
+        bio: 'Ski film production with crews for Red Bull and The North Face, three months at sea with Sea Shepherd as camera and drone operator.',
       },
       {
         name: 'Valeria Alegria',
         role: 'Head of Circus',
-        bio: 'Fire, multi-hoop, clowning and physical theater. Founder of Innsfire, on stage across Europe and Argentina.',
+        bio: 'International performing artist and founder of Innsfire. Fire, multi-hula hoop, clowning and physical theater.',
       },
     ],
-    crew: [
-      `${site.crew.skippers} skippers`,
-      `${site.crew.artists} artists`,
-      'a director',
-      'a screenwriter',
-    ],
-    crewNote: 'The core crew is on board and already at work.',
-    workTitle: 'What we made before',
+    crewTitle: 'The crew',
+    crewText:
+      'The core crew is on board: two skippers, three artists, a director and a screenwriter.',
+    workTitle: 'Our work',
+    workText: "We've worked together before. Here's a glimpse of what we've already created.",
     works: [
-      { key: 'ignis', title: 'IGNIS', text: 'Short film' },
-      { key: 'kindling', title: 'KINDLING', text: 'Short film' },
+      {
+        key: 'ignis',
+        title: 'IGNIS',
+        text: 'Short film',
+      },
+      {
+        key: 'kindling',
+        title: 'KINDLING',
+        text: 'Short film',
+      },
       { key: 'showreel', title: 'Showreel 2026', text: 'Manuel Schneider' },
     ],
     play: 'Play',
-    videoConsent: (provider: string) =>
-      `Playing loads the video from ${provider}, which may process data such as your IP address.`,
+    videoConsent: (provider: string) => `Loads the player from ${provider} on click.`,
   },
 
   voyage: {
-    title: 'The voyage.',
+    title: 'From script to screen',
     steps: [
       {
-        when: 'Now – June 2027',
-        title: 'Script, crew, stunts',
-        text: 'Story, partners, costumes and rehearsals.',
+        when: 'Dec 2026 – Jun 2027',
+        title: 'Pre-production',
+        text: 'Script, story, funding, partners, crew, rehearsals.',
+      },
+      { when: '21 Jun – 4 Jul 2027', title: 'Shoot', text: 'Shoot at sea.' },
+      {
+        when: 'Jul – Dec 2027',
+        title: 'Post-production',
+        text: 'Sponsor photos in July, brand film and clips by December.',
       },
       {
-        when: '21 June – 4 July 2027',
-        title: 'Shoot at sea',
-        text: 'Two weeks, two boats, one circus.',
-      },
-      {
-        when: 'July – Dec 2027',
-        title: 'Your campaign',
-        text: 'Photos in July, brand film and clips by December.',
-      },
-      {
-        when: 'Dec 2027 – 2028',
-        title: 'Premiere & festivals',
-        text: 'Premiere in Innsbruck, then the festival run.',
+        when: 'Oct 2027 – 2028',
+        title: 'Festivals & release',
+        text: 'Premiere in Innsbruck, festival run, online release.',
       },
     ],
     now: 'You are here',
@@ -231,9 +267,9 @@ export const en = {
 
   finale: {
     line: 'Come aboard and help us bring a little joy to the world.',
-    formTitle: 'Get the full proposal.',
-    formLead: "Tell us who you are. We'll send you everything, usually within a few days.",
-    direct: 'Or write to',
+    formTitle: 'Send me the full proposal',
+    formLead: "Leave your details and we'll send you the full partnership proposal by email.",
+    direct: 'Contact: Manuel Schneider,',
     mailSubject: 'Partnership proposal – The Sailing Circus',
   },
 
@@ -241,7 +277,7 @@ export const en = {
     name: 'Name',
     company: 'Company',
     email: 'Email',
-    message: 'Anything we should know?',
+    message: 'Message',
     optional: 'optional',
     consent:
       "I'd like to receive the partnership proposal and be contacted about The Sailing Circus by email. I understand that I can withdraw my consent at any time.",
@@ -256,7 +292,6 @@ export const en = {
     successText: "We'll be in touch within a few days. Fair winds until then!",
     errorText: 'Something went overboard. Please try again or write to us:',
   },
-
   pages: {
     thanksKicker: 'Admit one',
     backOnBoard: 'Back on board',
@@ -265,13 +300,12 @@ export const en = {
     lostTitle: 'This clown fell overboard.',
     lostText: "The page you were looking for has drifted off. Let's get you back on deck.",
   },
-
   alt: {
     hero: 'Two sailboats side by side on calm water at golden hour; between their masts an aerial artist hangs in a ring above the sea.',
     stunts: [
-      'A fire artist seen from above, spinning a burning hoop at night.',
-      'An acrobat stands on a partner’s shoulders between white sun sails, arms raised.',
-      'A performer swings a fire hoop in a bright arc against the night.',
+      'Two sailboats sail side by side into the evening sun, an aerial artist in a ring rigged between their masts.',
+      'A man on a paddle board holds a burning torch at dusk, towed by a sailboat.',
+      'A clown in a striped costume swims under water among fish.',
     ],
     scenes: [
       'Clowns on a weathered sailboat moored between large white luxury yachts.',
@@ -301,7 +335,7 @@ export const en = {
     contact: 'Contact',
     info: 'Info',
     aiNote:
-      'Images marked “AI concept” are generated visuals showing the intended look of the film.',
+      'Images marked “AI concept” are AI-generated concept images showing the intended look of the film.',
     legal: 'Legal notice',
     privacy: 'Privacy',
   },

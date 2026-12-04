@@ -81,3 +81,11 @@
   unbeschnitten (Feuer-Hoop von oben randlos 3:2, Schulterstand randlos als Panorama, Feuer-Hoop hoch neben
   „Every stunt is real.“), WebP-Qualität 90. Raus: Acro-SUP (Auftraggeber) und Fackel-SUP (KI, nur 1376 px,
   zu weich für Vollbreite). Nebeneffekt: Unter „Every stunt is real.“ stehen jetzt nur echte Bilder.
+- **2026-12-04 (v2.2) Texte nach Folien:** Formulierungen jetzt eng an „Partnership Proposal V2“ (Überschriften
+  wie auf den Folien: The movie, The stunts, Narrated scenes, Your own unique campaign, Social media, Film festivals,
+  Beyond festivals, What you get, Safe hands on board, Who we are, Our work, From script to screen), nur gekürzt.
+  Gesamttext nicht länger als v2 (EN 932 / DE 873 Wörter im Hauptteil).
+  **Social Media und Filmfestivals getrennt**; Festivals ausdrücklich als Ziel („A festival selection cannot be promised.“).
+  „Every stunt is real.“ entfernt. „For your brand“ nennt Brand-Film statt Sponsor-Cut (wie Option 1 auf Folie 9).
+- **Stunt-Bilder wieder KI**, passend zum Folientext: Ring zwischen den Masten, Fackel auf dem SUP, Clownin unter Wasser.
+  Nur 1376 px → unbeschnitten nebeneinander (Desktop) bzw. untereinander (Handy), damit sie scharf bleiben.
