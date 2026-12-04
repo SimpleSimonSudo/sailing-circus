@@ -310,7 +310,7 @@ export const en = {
     scenes: [
       'Clowns on a weathered sailboat moored between large white luxury yachts.',
       'Two clowns face each other by torchlight in a harbor at night.',
-      'A clown juggles clubs and rings under water among fish.',
+      'The circus troupe lands on a beach in a crowded inflatable dinghy: a ringmaster in a top hat, a strongman, clowns and acrobats; their sailboat lies anchored in the bay behind them.',
     ],
     handshake:
       'On a jetty, a clown in a striped costume bows and shakes hands with a smiling boat owner; crew carry luggage onto a sailboat.',

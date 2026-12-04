@@ -305,7 +305,7 @@ export const de: Dict = {
     scenes: [
       'Clowns auf einem verwitterten Segelboot, das zwischen großen weißen Luxusyachten festgemacht hat.',
       'Zwei Clowns stehen sich nachts im Fackelschein in einem Hafen gegenüber.',
-      'Ein Clown jongliert unter Wasser zwischen Fischen mit Keulen und Ringen.',
+      'Die Zirkustruppe landet dicht gedrängt in einem Schlauchboot an einem Strand: ein Zirkusdirektor mit Zylinder, ein Kraftmensch, Clowns und Akrobatinnen; dahinter ankert ihr Segelboot in der Bucht.',
     ],
     handshake:
       'Auf einem Steg verbeugt sich eine Clownin im gestreiften Kostüm und schüttelt einem lächelnden Bootsbesitzer die Hand; die Crew trägt Gepäck auf ein Segelboot.',

@@ -93,3 +93,5 @@
   1376 px, gleiches Motiv/gleicher Ausschnitt → Fokuspunkte bleiben). Erstes Stunts-Bild: statt der weiten
   Boots-Ring-Totale (doppelte das Hero-Motiv) jetzt die **Luftartistin im Ring von oben** zwischen zwei Booten
   (`aerial-hoop-above-boats`, 2560 px, KI). Die Totale ist ebenfalls in 4k neu erzeugt und bleibt als Reserve.
+- **2026-12-04 (v2.4) Narrated scenes:** Unterwasser-Jongleur durch **Truppe im Schlauchboot am Strand**
+  (`clowns-dinghy-beach`) ersetzt – sonst zwei tauchende Clowns übereinander (Stunts + Scenes). Auftraggeber.
